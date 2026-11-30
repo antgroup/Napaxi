@@ -273,7 +273,15 @@ def _bind(d, spec, timeout):
                     return el
                 # Flutter TextField hints land in `hint`, which u2 Selector
                 # rejects; xpath is the supported escape hatch (u2_smoke L35).
-                x = d.xpath("//*[@hint=%s]" % _xpath_literal(val))
+                # Flutter plain Semantics labels (dialogs, popups) expose the
+                # string via content-desc only — text= never hits those, which
+                # is what stranded the switch_engine dialog on v3 (C/D red).
+                # Probe hint + exact desc + desc-prefix in one xpath pass; a
+                # miss costs one poll cycle instead of one per probe.
+                x = d.xpath(
+                    "//*[@hint=%s or @content-desc=%s or starts-with(@content-desc, %s)]"
+                    % (_xpath_literal(val), _xpath_literal(val), _xpath_literal(val))
+                )
                 if x.exists:
                     return x
             time.sleep(0.5)
