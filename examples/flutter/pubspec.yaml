@@ -31,7 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
   file_picker: ^11.0.3
-  flutter_secure_storage: ^9.2.4
+  flutter_secure_storage: ^10.3.4
   flutter_highlight: ^0.7.0
   crypto: ^3.0.8
   gpt_markdown: ^1.4.1
