@@ -70,8 +70,14 @@ fn warm_directive_includes_focus_and_previous_summary() {
         compaction_warm_directive_test(Some("prior summary body"), None, Some("refactor X"));
     assert!(directive.contains("Focus:"));
     assert!(directive.contains("refactor X"));
-    assert!(directive.contains("Previous summary:"));
+    // 前瞻 (N) — `Previous summary:` + `redacted_preview(..., 6_000)` 字符
+    // 裁剪路径已替换为 in-place checkpoint update；warm directive 现以
+    // `Prior checkpoint (update in place, do not re-summarize)` 全量喂回
+    // 上一轮 checkpoint（仅脱敏，不字符裁剪）。
+    assert!(!directive.contains("Previous summary:"));
+    assert!(directive.contains("Prior checkpoint (update in place, do not re-summarize):"));
     assert!(directive.contains("prior summary body"));
+    assert!(directive.contains("Update note:"));
 }
 
 #[test]

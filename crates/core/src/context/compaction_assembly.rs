@@ -29,7 +29,7 @@ use crate::types::{ContextEngineConfig, PlatformLlmConfig};
 
 use super::compaction::{
     adaptive_chunk_token_budget, compact_text_preview, effective_oversized_threshold,
-    redacted_preview, session_message_tokens, tool_summary_items,
+    redact_credentials_in_text, redacted_preview, session_message_tokens, tool_summary_items,
 };
 
 /// Per-message bounded metadata collected in a single pass — no `content`
@@ -292,11 +292,22 @@ pub(super) fn render_chunk_prompt(
     if let Some(focus) = focus.filter(|value| !value.trim().is_empty()) {
         sections.push(format!("Focus:\n{}", redacted_preview(focus, 1_200)));
     }
+    // 前瞻 (N) — in-place checkpoint update（OpenClaw #213437 防遗忘加固）：
+    // 镜像 `compaction_user_prompt` 的写法：不再把上一轮 summary 当作
+    // 待 summarize 的文本喂回（去除 `redacted_preview(summary, 6_000)` 字符裁
+    // 剪 + 再 summarize 损失累积路径），改为把上一轮 checkpoint 全量喂回
+    // （仅过 `redact_credentials_in_text`，不字符裁剪），要求模型原地增订
+    // 而非重新总结。
     if let Some(summary) = previous_summary.filter(|value| !value.trim().is_empty()) {
+        let prior_checkpoint = redact_credentials_in_text(summary);
         sections.push(format!(
-            "Previous summary:\n{}",
-            redacted_preview(summary, 6_000)
+            "Prior checkpoint (update in place, do not re-summarize):\n{}",
+            prior_checkpoint
         ));
+        sections.push(
+            "Update note: Preserve all prior decisions/identifiers/constraints that are still relevant; append new ones; mark superseded items as superseded. Do not paraphrase the prior checkpoint to fit; if coverage is too large, return only the updated checkpoint."
+                .to_string(),
+        );
     }
     let mut message_lines: Vec<String> = Vec::new();
     // `idx` indexes both `facts` and `transcript.message(idx)`; an iterator
