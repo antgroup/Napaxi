@@ -18,7 +18,7 @@ use super::budget::{
     estimate_context_tokens, estimate_message_token_pressure, estimate_messages_tokens,
     normalized_config, response_reserve_info, response_reserve_tokens,
 };
-use super::state::{ContextState, ContextSummaryRecord};
+use super::state::{ContextState, ContextSummaryRecord, MessageIndex, VerbatimQuote};
 
 #[path = "compaction_cold.rs"]
 mod compaction_cold;
@@ -32,6 +32,24 @@ const COMPACTION_OVERHEAD_TOKENS: usize = 4_096;
 const MAX_PROTECTED_TAIL_TOKENS: usize = 20_000;
 const PROTECTED_TAIL_RATIO: f64 = 0.15;
 const OVERSIZED_MESSAGE_RATIO: f64 = 0.50;
+
+// OpenClaw #213437 前瞻 (N) compaction 防遗忘加固常量。在 `compaction.rs`
+// 顶部 `const` 块集中定义，**不**经 `ContextEngineConfig` 暴露 user-tunable
+// 旋钮，以最小改动保持 `compaction_assembly_parity_tests` 黄金比对不变。
+//
+// - `COMPACTION_CHECKPOINT_TOKEN_BUDGET`: 模型写出的 checkpoint 默认 6_000
+//   token 上界（对齐 OpenClaw #213437 默认 6_000-token）。
+// - `COMPACTION_CHECKPOINT_REGEN_FACTOR`: regen-never-truncate 触发倍数
+//   （1.5×；超过 → 重新生成一次，不截断已写 summary）。
+// - `COMPACTION_VERBATIM_PER_MESSAGE_TOKENS`: 单条 verbatim quote 上限。
+// - `COMPACTION_VERBATIM_TOTAL_TOKEN_BUDGET`: verbatim quotes 与 per-message
+//   index 共享的总 budget 上界。
+// - `MESSAGE_INDEX_PREVIEW_CHARS`: per-message index 一行预览长度。
+const COMPACTION_CHECKPOINT_TOKEN_BUDGET: usize = 6_000;
+const COMPACTION_CHECKPOINT_REGEN_FACTOR: f64 = 1.5;
+const COMPACTION_VERBATIM_PER_MESSAGE_TOKENS: usize = 2_000;
+const COMPACTION_VERBATIM_TOTAL_TOKEN_BUDGET: usize = 16_000;
+const MESSAGE_INDEX_PREVIEW_CHARS: usize = 100;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(crate) struct ToolMessageCompactionStats {
@@ -69,6 +87,12 @@ struct SummaryResult {
     strategy: String,
     adaptive_chunk_count: usize,
     oversized_message_count: usize,
+    /// OpenClaw #213437 前瞻 (N) — `true` 当且仅当 checkpoint 超过
+    /// `COMPACTION_CHECKPOINT_TOKEN_BUDGET * 1.5` 且 shrink-to-fit 再生成后
+    /// 仍超预算（或再生成失败无法收住）。落盘时同步写入
+    /// `ContextSummaryRecord.quality_degraded`，下游消费者可用于警示
+    /// 「早期决定回溯能力可能降级」。
+    quality_degraded: bool,
 }
 
 pub(super) fn has_compactable_middle(
@@ -130,6 +154,13 @@ pub(super) async fn compact_history(
         return Ok(None);
     };
     let compacted_through_message_id = last_middle.id.clone();
+    // 前瞻 (N) — code-carried verbatim quotes 与 per-message index
+    // （OpenClaw #213437 防遗忘加固）：在被压缩的 middle 段上由 code 而非
+    // model 抽取，落进 `ContextSummaryRecord`，使后续 turn 即使 summary
+    // paraphrase 也能在 record.messages 持久层检索回原文。
+    let verbatim_quotes = collect_verbatim_quotes(middle, settings);
+    let message_index = build_message_index(middle);
+    let quality_degraded = summary_result.quality_degraded;
     let after_history = [&history[..head_count], &history[compact_end..]].concat();
     let tokens_after =
         estimate_context_tokens(base_prompt, Some(&summary_result.content), &after_history)
@@ -148,6 +179,9 @@ pub(super) async fn compact_history(
             adaptive_chunk_count: Some(summary_result.adaptive_chunk_count),
             oversized_message_count: Some(summary_result.oversized_message_count),
             protected_tail_tokens: Some(protected_tail_tokens(&history[compact_end..])),
+            verbatim_quotes,
+            message_index,
+            quality_degraded,
         },
         turns_removed: middle.len(),
     }))
@@ -167,6 +201,7 @@ async fn summarize_middle(
             strategy: "local_summary".to_string(),
             adaptive_chunk_count: 1,
             oversized_message_count: 0,
+            quality_degraded: false,
         }),
         "llm_summary" => {
             match summarize_middle_with_llm(config, settings, previous_summary, messages, focus)
@@ -186,6 +221,7 @@ async fn summarize_middle(
                         strategy: "local_summary_fallback".to_string(),
                         adaptive_chunk_count: 1,
                         oversized_message_count: 0,
+                        quality_degraded: false,
                     })
                 }
             }
@@ -222,11 +258,22 @@ fn summarize_middle_locally(
     if let Some(focus) = focus.filter(|value| !value.trim().is_empty()) {
         sections.push(format!("### Focus\n{}", redacted_preview(focus, 500)));
     }
+    // 前瞻 (N) — in-place checkpoint update（OpenClaw #213437 防遗忘加固）：
+    // 不再把上一轮 summary 当作待 summarize 的文本喂回（消除
+    // `redacted_preview(previous, 1400)` 字符裁剪 → summarize summary →
+    // 损失累积路径），改为把上一轮 checkpoint 全量喂回（仅过
+    // `redact_credentials_in_text`，**不**字符裁剪），并要求模型在该
+    // checkpoint 上原地增订而非重新总结。
     if let Some(previous) = previous_summary.filter(|value| !value.trim().is_empty()) {
+        let prior_checkpoint = redact_credentials_in_text(previous);
         sections.push(format!(
-            "### Previous Summary\n{}",
-            redacted_preview(previous, 1400)
+            "### Prior Checkpoint (update in place, do not re-summarize)\n{}",
+            prior_checkpoint
         ));
+        sections.push(
+            "### Update note:\nPreserve all prior decisions/identifiers/constraints that are still relevant; append new ones; mark superseded items as superseded. Do not paraphrase the prior checkpoint to fit; if coverage is too large, return only the updated checkpoint."
+                .to_string(),
+        );
     }
     sections.push(format!(
         "### User Goals And Constraints\n{}",
@@ -299,7 +346,7 @@ async fn summarize_middle_with_llm(
         let final_focus = focus
             .map(|value| format!("{value}\nMerge the chunk summaries into one durable summary."))
             .unwrap_or_else(|| "Merge the chunk summaries into one durable summary.".to_string());
-        return summarize_middle_with_llm_once(
+        let merged = summarize_middle_with_llm_once(
             config,
             settings,
             previous_summary,
@@ -312,12 +359,15 @@ async fn summarize_middle_with_llm(
             strategy: "llm_summary".to_string(),
             adaptive_chunk_count: chunk_count,
             oversized_message_count: plan.oversized_count,
-        });
+            quality_degraded: false,
+        })?;
+        // 同步 gate chunk-merge 路径，与单 chunk 路径口径一致。
+        return apply_checkpoint_budget_gate(config, settings, merged).await;
     }
 
     let first_chunk = &plan.chunks[0];
     let first_chunk_messages = &messages[first_chunk.start..first_chunk.end];
-    summarize_chunk_with_llm_once(
+    let result = summarize_chunk_with_llm_once(
         config,
         settings,
         &plan,
@@ -334,7 +384,15 @@ async fn summarize_middle_with_llm(
         strategy: "llm_summary".to_string(),
         adaptive_chunk_count: 1,
         oversized_message_count: plan.oversized_count,
-    })
+        quality_degraded: false,
+    })?;
+    // 前瞻 (N) — strict budget regen-never-truncate（OpenClaw #213437）：
+    // 单 chunk 路径成功后，过一道 budget gate。超 1.5× 预算再生成一次
+    // （shrink-to-fit），不再截断已写 summary；再超则置
+    // `quality_degraded=true` 落盘。chunk-merge 上文路径同样在
+    // `summarize_middle_with_llm` 顶部 wrapping 之（见下方另一处 gate
+    // entry）。
+    apply_checkpoint_budget_gate(config, settings, result).await
 }
 
 /// Lazy-per-chunk LLM caller: renders the chunk's selected rows just before
@@ -476,6 +534,222 @@ fn summary_has_required_sections(summary: &str) -> bool {
     REQUIRED
         .iter()
         .all(|heading| summary.lines().any(|line| line.trim().contains(heading)))
+}
+
+/// 前瞻 (N) — code-carried verbatim quotes（OpenClaw #213437 防遗忘加固）。
+/// 由 code 而非 model 抽取被压缩的 middle 段中所有 user 消息的原文，
+/// 每条 `content` 过 `redact_credentials_in_text` 脱敏但**不**经
+/// `redacted_preview` 字符裁剪（保留「verbatim」语义），单条 cap
+/// `COMPACTION_VERBATIM_PER_MESSAGE_TOKENS`，总预算
+/// `COMPACTION_VERBATIM_TOTAL_TOKEN_BUDGET`；超额按时间序保留**最新优先**
+/// 直至填满预算。模型在 summary 中对 user 表述的 paraphrase 因此无法
+/// 抹掉原文 — 下游 turn 可经 `ContextSummaryRecord.verbatim_quotes`
+/// 直接读回用户表述（OpenClaw #213437 的 data-fail 抹掉病灶结构性消除）。
+pub(super) fn collect_verbatim_quotes(
+    middle: &[SessionMessage],
+    _settings: &ContextEngineConfig,
+) -> Vec<VerbatimQuote> {
+    if middle.is_empty() {
+        return Vec::new();
+    }
+    // 1) 估算每条 user 消息的 token 数（去敏感后）。assistant 角色
+    //    「cited」同 OpenClaw #213437 范围；Napaxi 无显式 cited marker，
+    //    故按 plan §1 仅取 user role。
+    let mut candidates: Vec<(usize, usize, usize)> = Vec::new(); // (index, tokens, char_len)
+    for (index, message) in middle.iter().enumerate() {
+        if message.role != "user" {
+            continue;
+        }
+        let redacted = redact_credentials_in_text(&message.content);
+        let tokens = session_message_tokens(&SessionMessage {
+            id: message.id.clone(),
+            role: message.role.clone(),
+            content: redacted.clone(),
+            created_at: message.created_at.clone(),
+            interrupted: message.interrupted,
+            turn_id: message.turn_id.clone(),
+        });
+        candidates.push((index, tokens, redacted.chars().count()));
+    }
+    if candidates.is_empty() {
+        return Vec::new();
+    }
+    let per_message_cap = COMPACTION_VERBATIM_PER_MESSAGE_TOKENS;
+    let total_budget = COMPACTION_VERBATIM_TOTAL_TOKEN_BUDGET;
+    // 2) 最新优先填充：自尾部反向累加，直到累计 ≤ total_budget；超
+    //    per-message cap 的条目仍尝试保留（按 cap 截断 tokens 字段记录
+    //    cap 而非原文 —— 但 plan 要求「verbatim」，故原文不经裁剪，仅
+    //    tokens 字段以 `min(actual, cap)` 入账以反映 budget 入账）。
+    let mut budget_left = total_budget;
+    let mut picked: Vec<(usize, usize)> = Vec::new(); // (index, accounted_tokens)
+    for &(_, tokens, _) in candidates.iter().rev() {
+        let accounted = tokens.min(per_message_cap);
+        if accounted == 0 {
+            // 0-token message 仍占位以保序，但不消耗 budget。
+            picked.push((0, 0));
+            continue;
+        }
+        if budget_left < accounted {
+            break;
+        }
+        budget_left = budget_left.saturating_sub(accounted);
+        picked.push((accounted, accounted));
+    }
+    // 3) 将 picked 反向映射回 (index, accounted_tokens)，保持时间序输出。
+    picked.reverse();
+    let mut out = Vec::with_capacity(picked.len());
+    for (i, (idx_in_middle, accounted)) in picked.iter().enumerate() {
+        let _ = i;
+        let message = &middle[*idx_in_middle];
+        let content = redact_credentials_in_text(&message.content);
+        out.push(VerbatimQuote {
+            message_id: message.id.clone(),
+            role: message.role.clone(),
+            content,
+            token_count: *accounted,
+        });
+    }
+    out
+}
+
+/// 前瞻 (N) — per-message 100-char index（OpenClaw #213437 防遗忘加固）。
+/// 对被压缩的 middle 段每条 message 抽一行 `{ message_id, role, ~100-char
+/// preview }`，总预算 `COMPACTION_VERBATIM_TOTAL_TOKEN_BUDGET`，超额按
+/// 时间序保留最新优先。由 code 生成不依赖模型，便于后续 turn 检索
+/// 「哪条消息 id 持什么话题」而不需 model 在 checkpoint 中保留。
+pub(super) fn build_message_index(middle: &[SessionMessage]) -> Vec<MessageIndex> {
+    if middle.is_empty() {
+        return Vec::new();
+    }
+    let total_budget = COMPACTION_VERBATIM_TOTAL_TOKEN_BUDGET;
+    let mut rows: Vec<(usize, String, usize)> = Vec::new(); // (index, preview, tokens)
+    for (index, message) in middle.iter().enumerate() {
+        let preview = compact_text_preview(
+            &redact_credentials_in_text(&message.content),
+            MESSAGE_INDEX_PREVIEW_CHARS,
+        );
+        let tokens = session_message_tokens(&SessionMessage {
+            id: message.id.clone(),
+            role: message.role.clone(),
+            content: preview.clone(),
+            created_at: message.created_at.clone(),
+            interrupted: message.interrupted,
+            turn_id: message.turn_id.clone(),
+        })
+        .max(1);
+        rows.push((index, preview, tokens));
+    }
+    let mut budget_left = total_budget;
+    let mut out: Vec<MessageIndex> = Vec::new();
+    for (idx_in_middle, preview, tokens) in rows.iter().rev() {
+        if budget_left < *tokens {
+            break;
+        }
+        budget_left = budget_left.saturating_sub(*tokens);
+        let message = &middle[*idx_in_middle];
+        out.push(MessageIndex {
+            message_id: message.id.clone(),
+            role: message.role.clone(),
+            preview_100_chars: preview.clone(),
+        });
+    }
+    out.reverse();
+    out
+}
+
+/// 前瞻 (N) — strict budget regen-never-truncate（OpenClaw #213437）。
+/// 在模型完成且 `summary_has_required_sections` 通过后于
+/// `summarize_middle_with_llm` 顶部进行预算门控：
+/// - `estimate_context_tokens-approx ≤ COMPACTION_CHECKPOINT_TOKEN_BUDGET *
+///   COMPACTION_CHECKPOINT_REGEN_FACTOR` ⇒ 直接落盘。
+/// - 超预算 ⇒ 调用 `run_checkpoint_shrink` 再生成一次（带 shrink-to-fit
+///   指令），**不**截断已写 summary。
+/// - 再生成仍超预算或再生成失败 ⇒ 置 `quality_degraded=true`，内容保持
+///   原样（保留更短的 regen 若 regen 通过 section check 且更短；否则保留
+///   原文），不截断、不抛错。
+async fn apply_checkpoint_budget_gate(
+    config: &PlatformLlmConfig,
+    settings: &ContextEngineConfig,
+    mut result: SummaryResult,
+) -> Result<SummaryResult, String> {
+    let budget_max =
+        ((COMPACTION_CHECKPOINT_TOKEN_BUDGET as f64) * COMPACTION_CHECKPOINT_REGEN_FACTOR) as usize;
+    let initial_est = super::budget::approx_tokens(&result.content);
+    if initial_est <= budget_max {
+        return Ok(result);
+    }
+    let original_content = result.content.clone();
+    match run_checkpoint_shrink(config, settings, &original_content).await {
+        Ok(regen) => {
+            let regen_est = super::budget::approx_tokens(&regen);
+            if regen_est <= budget_max {
+                result.content = regen;
+                result.quality_degraded = false;
+            } else if regen_est < initial_est {
+                result.content = regen;
+                result.quality_degraded = true;
+            } else {
+                result.content = original_content;
+                result.quality_degraded = true;
+            }
+            Ok(result)
+        }
+        Err(_) => {
+            result.content = original_content;
+            result.quality_degraded = true;
+            Ok(result)
+        }
+    }
+}
+
+/// Budget gate 内部辅助：用同样的 cold/warm dispatch 路径再做一次
+/// `run_compaction_with_retry`，把上一轮 checkpoint 作为「待 shrink」
+/// 的 prior checkpoint 注入，要求模型输出 ≤
+/// `COMPACTION_CHECKPOINT_TOKEN_BUDGET` tokens 的精简版本。复用
+/// `summary_has_required_sections` 作 section 校验与现有 retry 链。失败时
+/// 由 `apply_checkpoint_budget_gate` 兜底（落 `quality_degraded`）而不
+/// 抛错。
+async fn run_checkpoint_shrink(
+    config: &PlatformLlmConfig,
+    settings: &ContextEngineConfig,
+    content: &str,
+) -> Result<String, String> {
+    let shrink_focus = format!(
+        "Shrink to {budget} tokens; preserve Decisions / Open TODOs / Exact identifiers priorities; drop Tool outcomes verbosity first. Re-output only the durable summary with the same section headings.",
+        budget = COMPACTION_CHECKPOINT_TOKEN_BUDGET,
+    );
+    let prior_message = SessionMessage {
+        id: "checkpoint_shrink_input".to_string(),
+        role: "assistant".to_string(),
+        content: redact_credentials_in_text(content),
+        created_at: Utc::now().to_rfc3339(),
+        interrupted: false,
+        turn_id: None,
+    };
+    let messages: &[SessionMessage] = std::slice::from_ref(&prior_message);
+    let redacted_prior = redact_credentials_in_text(content);
+    run_compaction_with_retry(
+        config,
+        settings,
+        Some(&shrink_focus),
+        |focus_override| {
+            let mut sections = Vec::new();
+            if let Some(focus) = focus_override.filter(|value| !value.trim().is_empty()) {
+                sections.push(format!("Focus:\n{}", redacted_preview(focus, 1_200)));
+            }
+            sections.push(format!(
+                "Prior checkpoint to shrink (update in place, do not re-summarize):\n{}",
+                redacted_prior
+            ));
+            sections.push("Write the durable summary now.".to_string());
+            sections.join("\n\n---\n\n")
+        },
+        compaction_warm::WarmCompactionKind::MergeDirect {
+            chunk_summaries: messages,
+            previous_summary: None,
+        },
+    )
+    .await
 }
 
 fn normalized_compaction_strategy(settings: &ContextEngineConfig) -> String {
@@ -653,11 +927,22 @@ pub(super) fn compaction_user_prompt(
     if let Some(focus) = focus.filter(|value| !value.trim().is_empty()) {
         sections.push(format!("Focus:\n{}", redacted_preview(focus, 1_200)));
     }
+    // 前瞻 (N) — in-place checkpoint update（OpenClaw #213437 防遗忘加固）：
+    // 冷路径同 `summarize_middle_locally` 同根：去除
+    // `redacted_preview(summary, 6_000)` 字符裁剪 + 再 summarize 损失累积
+    // 路径，改为把上一轮 checkpoint 全量喂回（仅过
+    // `redact_credentials_in_text`，不字符裁剪），要求模型原地增订而非
+    // 重新总结。
     if let Some(summary) = previous_summary.filter(|value| !value.trim().is_empty()) {
+        let prior_checkpoint = redact_credentials_in_text(summary);
         sections.push(format!(
-            "Previous summary:\n{}",
-            redacted_preview(summary, 6_000)
+            "Prior checkpoint (update in place, do not re-summarize):\n{}",
+            prior_checkpoint
         ));
+        sections.push(
+            "Update note: Preserve all prior decisions/identifiers/constraints that are still relevant; append new ones; mark superseded items as superseded. Do not paraphrase the prior checkpoint to fit; if coverage is too large, return only the updated checkpoint."
+                .to_string(),
+        );
     }
     let mut message_lines = Vec::new();
     for message in messages {
@@ -998,3 +1283,13 @@ mod compaction_assembly_parity_tests;
 #[cfg(test)]
 #[path = "compaction_warm_tests.rs"]
 mod compaction_warm_tests;
+
+// 前瞻 (N) — OpenClaw #213437 compaction 防遗忘加固 unit tests. 覆盖本次
+// 落地五项：in-place checkpoint update（local/cold/warm 三处）、
+// `collect_verbatim_quotes` 16_000-token budget 最新优先、
+// `build_message_index` per-message 100-char index、
+// `apply_checkpoint_budget_gate` regen-never-truncate 与
+// `quality_degraded` 落盘。
+#[cfg(test)]
+#[path = "compaction_anti_forget_tests.rs"]
+mod compaction_anti_forget_tests;

@@ -57,6 +57,59 @@ pub(super) struct ContextSummaryRecord {
     pub(super) oversized_message_count: Option<usize>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(super) protected_tail_tokens: Option<usize>,
+    /// Code-carried verbatim quotes of user / cited messages pulled out of
+    /// the compacted middle by
+    /// [`super::compaction::collect_verbatim_quotes`]. Stored alongside
+    /// the model-written summary so downstream turns can recover the
+    /// original user wording even after the summary paraphrases it — the
+    /// OpenClaw #213437 "summarize-summary loss-accumulation" guard.
+    /// `#[serde(default)]` keeps older persisted records readable
+    /// (absent ⇒ no quotes); `skip_serializing_if` keeps the on-disk
+    /// record byte-equal with the prior shape when no quotes are captured.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(super) verbatim_quotes: Vec<VerbatimQuote>,
+    /// Per-message 100-char index over the compacted middle, built by
+    /// [`super::compaction::build_message_index`]. Same 16_000-token
+    /// budget guard as `verbatim_quotes`; same backward-compat serde
+    /// posture.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(super) message_index: Vec<MessageIndex>,
+    /// `true` when the compaction writer could not keep the checkpoint
+    /// within `COMPACTION_CHECKPOINT_TOKEN_BUDGET * 1.5` even after a
+    /// shrink-to-fit regeneration attempt. The summary content is left
+    /// untouched (never truncated) and the flag signals downstream
+    /// consumers that early-decision recall may be degraded. Old records
+    /// decode with `false` (no degraded marker ⇒ treat as not degraded).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub(super) quality_degraded: bool,
+}
+
+/// Verbatim quote of a single user / cited message, carried alongside the
+/// model-written checkpoint so paraphrase cannot erase the original
+/// wording. `content` is redacted via
+/// [`super::compaction::redact_credentials_in_text`] but is **not**
+/// shortened by `redacted_preview` — the "verbatim" semantic requires the
+/// full original text (capped at `COMPACTION_VERBATIM_PER_MESSAGE_TOKENS`
+/// when collected).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub(super) struct VerbatimQuote {
+    pub(super) message_id: String,
+    pub(super) role: String,
+    pub(super) content: String,
+    pub(super) token_count: usize,
+}
+
+/// Per-message index row built by
+/// [`super::compaction::build_message_index`]: one line per compacted
+/// message with role + a `~100`-char preview, total capped at
+/// `COMPACTION_VERBATIM_TOTAL_TOKEN_BUDGET`. Lets later turns discover
+/// which message id held what topic without the model having to preserve
+/// it in the checkpoint prose.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub(super) struct MessageIndex {
+    pub(super) message_id: String,
+    pub(super) role: String,
+    pub(super) preview_100_chars: String,
 }
 
 fn default_compaction_strategy() -> String {

@@ -180,11 +180,23 @@ fn compaction_warm_directive(
     if let Some(focus) = focus.filter(|value| !value.trim().is_empty()) {
         sections.push(format!("Focus:\n{}", redacted_preview(focus, 1_200)));
     }
+    // 前瞻 (N) — in-place checkpoint update（OpenClaw #213437 防遗忘加固）：
+    // warm directive 同 `compaction.rs::compaction_user_prompt` 同根路径，
+    // 去除 `redacted_preview(summary, 6_000)` 字符裁剪 + summarize summary
+    // 损失累积路径，改为把上一轮 checkpoint 全量喂回（仅过
+    // `redact_credentials_in_text`，**不**字符裁剪），要求模型原地增订
+    // 而非重新总结。保 cache prefix 设计不动（warm 路径仍复用 session
+    // `system_prompt`）。
     if let Some(summary) = previous_summary.filter(|value| !value.trim().is_empty()) {
+        let prior_checkpoint = redact_credentials_in_text(summary);
         sections.push(format!(
-            "Previous summary:\n{}",
-            redacted_preview(summary, 6_000)
+            "Prior checkpoint (update in place, do not re-summarize):\n{}",
+            prior_checkpoint
         ));
+        sections.push(
+            "Update note: Preserve all prior decisions/identifiers/constraints that are still relevant; append new ones; mark superseded items as superseded. Do not paraphrase the prior checkpoint to fit; if coverage is too large, return only the updated checkpoint."
+                .to_string(),
+        );
     }
     if let Some(messages) = chunk_summaries {
         let mut message_lines = Vec::new();
