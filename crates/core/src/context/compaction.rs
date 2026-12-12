@@ -906,6 +906,22 @@ pub(super) fn chunk_messages_by_tokens(
     chunks
 }
 
+/// OpenClaw #4de9b108d7 — compaction summary 语言指令（warm/cold 共享句）。
+///
+/// 让 checkpoint compactor（cold path system prompt）与 branch summarizer
+/// （warm directive）都用"用户自己消息"的语言写 summary，避免被 tool output /
+/// retrieved content 的语言带偏；不重写 headings、identifiers、code 与 quoted
+/// text。原句与 OpenClaw `#4de9b108d7` 逐字对齐，未做转译。句子的后半
+/// "keep headings, identifiers, code and quoted text as they are" 与既有
+/// "Preserve exact identifiers, ..." 行（`compaction_system_prompt()` 内）和
+/// `Update note: Preserve all prior decisions/identifiers/constraints...`
+/// 行（`compaction_user_prompt` / `compaction_warm_directive`）保持并存：
+/// 后两者是额外加固，不替代本句；保留全句是为了 OpenClaw 镜像 substring
+/// 校验直接命中。
+pub(super) const COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE: &str = "Write the summary in the language of the user's own messages, \
+    not that of tool output or retrieved content; keep headings, \
+    identifiers, code and quoted text as they are.";
+
 fn compaction_system_prompt() -> String {
     [
         "You are Napaxi's context compactor.",
@@ -914,6 +930,11 @@ fn compaction_system_prompt() -> String {
         "Do not invent facts. Prefer concrete bullets over prose.",
         "Output exactly these Markdown sections: Decisions, Open TODOs, Constraints/Rules, Pending user asks, Exact identifiers, Tool outcomes.",
         "Decisions and tool outcomes that the user already approved or that are observed-completed must stay under ## Decisions and ## Tool outcomes; only unfinished user-requested work or unresolved execution failures belong under ## Open TODOs. Do not re-open settled approvals.",
+        // OpenClaw #4de9b108d7 — warm/cold two summarizers 共享语言指令。
+        // warm directive 经 `sections.push(compaction_system_prompt())`
+        // 自动继承；cold path 经 `compaction_cold.rs` 的
+        // `summary_config.system_prompt = compaction_system_prompt();` 继承。
+        COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE,
     ]
     .join("\n")
 }
@@ -980,6 +1001,10 @@ pub(super) fn compaction_user_prompt(
             message_lines.join("\n\n")
         }
     ));
+    // OpenClaw #4de9b108d7 — cold path user message 同 system prompt 同句强化，
+    // 与 `compaction_system_prompt()` 中 `COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE`
+    // 是同一共享句。
+    sections.push(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE.to_string());
     sections.push("Write the durable summary now.".to_string());
     sections.join("\n\n---\n\n")
 }

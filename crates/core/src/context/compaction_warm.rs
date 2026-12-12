@@ -176,6 +176,10 @@ fn compaction_warm_directive(
     // required sections even though the session system prompt is unchanged
     // (warm path deliberately keeps the session's prompt to share the cache
     // prefix — see `run_warm_compaction_with_retry`).
+    //
+    // OpenClaw #4de9b108d7 — compaction summary 语言指令（共享句）经
+    // `compaction_system_prompt()` 自动继承，warm directive 因此按"用户自己
+    // 消息"语言写 summary，无需在此重复 push 常量；与 cold path 行为对称。
     sections.push(compaction_system_prompt());
     if let Some(focus) = focus.filter(|value| !value.trim().is_empty()) {
         sections.push(format!("Focus:\n{}", redacted_preview(focus, 1_200)));

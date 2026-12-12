@@ -64,6 +64,17 @@ fn warm_directive_embeds_six_section_heading_instruction() {
     assert!(directive.contains("Write the durable summary now."));
 }
 
+/// OpenClaw #4de9b108d7 — warm directive 经 `sections.push(compaction_system_prompt())`
+/// 共享继承语言指令，与 cold-path 行为对称。
+#[test]
+fn warm_directive_includes_language_directive() {
+    let directive = compaction_warm_directive_test(None, None, None);
+    assert!(
+        directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
+        "warm directive missing language directive: {directive}"
+    );
+}
+
 #[test]
 fn warm_directive_includes_focus_and_previous_summary() {
     let directive =
