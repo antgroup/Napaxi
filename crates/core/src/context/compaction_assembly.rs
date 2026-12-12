@@ -28,8 +28,9 @@ use crate::session::SessionMessage;
 use crate::types::{ContextEngineConfig, PlatformLlmConfig};
 
 use super::compaction::{
-    adaptive_chunk_token_budget, compact_text_preview, effective_oversized_threshold,
-    redact_credentials_in_text, redacted_preview, session_message_tokens, tool_summary_items,
+    COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE, adaptive_chunk_token_budget, compact_text_preview,
+    effective_oversized_threshold, redact_credentials_in_text, redacted_preview,
+    session_message_tokens, tool_summary_items,
 };
 
 /// Per-message bounded metadata collected in a single pass — no `content`
@@ -356,6 +357,9 @@ pub(super) fn render_chunk_prompt(
             message_lines.join("\n\n")
         }
     ));
+    // OpenClaw #4de9b108d7 — cold-path user message 同 `compaction_user_prompt`
+    // 共享语言指令；保持 byte-equal 与 `compaction_user_prompt` 同位插入。
+    sections.push(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE.to_string());
     sections.push("Write the durable summary now.".to_string());
     sections.join("\n\n---\n\n")
 }
