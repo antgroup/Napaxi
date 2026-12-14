@@ -147,6 +147,32 @@ fn compaction_user_prompt_uses_prior_checkpoint_for_cold_path() {
     );
 }
 
+/// OpenClaw #4de9b108d7 — compaction summary 语言指令（共享句）须出现在
+/// cold-path system prompt、cold-path user prompt，并经 `compaction_system_prompt()`
+/// 共享流入 warm directive。三条 substring 断言防回归（一旦被 refactor 误删，
+/// CI 直接命中）。
+#[test]
+fn compaction_system_prompt_includes_language_directive() {
+    let out = compaction_system_prompt();
+    assert!(
+        out.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
+        "compaction_system_prompt missing language directive: {out}"
+    );
+}
+
+#[test]
+fn compaction_user_prompt_includes_language_directive() {
+    let history = vec![
+        msg("u1", "user", "ship the release today"),
+        msg("a1", "assistant", "ok, building now"),
+    ];
+    let out = compaction_user_prompt(None, &history, None);
+    assert!(
+        out.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
+        "compaction_user_prompt missing language directive: {out}"
+    );
+}
+
 /// 3) `collect_verbatim_quotes` returns only user messages and trims by
 /// newest-first within the 16_000-token total budget.
 #[test]
