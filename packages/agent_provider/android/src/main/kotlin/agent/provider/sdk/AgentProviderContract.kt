@@ -19,6 +19,12 @@ object AgentProviderContract {
         "agent.provider.extra.DIAGNOSTICS_REQUEST_JSON"
     const val EXTRA_DIAGNOSTICS_RESULT_JSON =
         "agent.provider.extra.DIAGNOSTICS_RESULT_JSON"
+
+    // 后台双向单次回合（工单 2026121600121741529）
+    const val ACTION_BACKGROUND_TURN = "agent.provider.action.BACKGROUND_TURN"
+    const val EXTRA_BACKGROUND_TURN_REQUEST_JSON = "agent.provider.extra.BACKGROUND_TURN_REQUEST_JSON"
+    const val EXTRA_BACKGROUND_TURN_ACCEPT_JSON = "agent.provider.extra.BACKGROUND_TURN_ACCEPT_JSON"
+    const val EXTRA_BACKGROUND_TURN_FINAL_STATE_JSON = "agent.provider.extra.BACKGROUND_TURN_FINAL_STATE_JSON"
 }
 
 object ActionRisk {
