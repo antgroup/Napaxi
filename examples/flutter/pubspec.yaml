@@ -35,7 +35,7 @@ dependencies:
   flutter_highlight: ^0.7.0
   crypto: ^3.0.8
   gpt_markdown: ^1.4.1
-  http: ^1.6.0
+  http: ^1.7.0
   image_picker: ^1.2.4
   napaxi_flutter:
     path: ../../packages/flutter
