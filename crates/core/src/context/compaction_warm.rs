@@ -72,6 +72,7 @@ pub(crate) async fn run_warm_compaction_with_retry(
     settings: &ContextEngineConfig,
     focus: Option<&str>,
     warm_kind: WarmCompactionKind<'_>,
+    response_language: &str,
 ) -> Result<String, String> {
     #[cfg(test)]
     warm_path_inc();
@@ -81,11 +82,11 @@ pub(crate) async fn run_warm_compaction_with_retry(
     // the session's next normal request's system prompt so the request can
     // share the prompt-cache prefix. The six-section heading instruction is
     // emitted via `compaction_warm_directive` instead (single source of
-    // truth shared with `compaction_system_prompt()`).
+    // truth shared with `compaction_system_prompt(response_language)`).
     summary_config.max_tokens = compaction_max_tokens(config, settings);
 
     let prefix_messages = warm_prefix_messages(&warm_kind);
-    let directive = render_warm_directive(focus, &warm_kind);
+    let directive = render_warm_directive(focus, &warm_kind, response_language);
     let summary =
         run_warm_compaction_llm(&summary_config, settings, prefix_messages, &directive).await?;
     if summary_has_required_sections(&summary) {
@@ -100,7 +101,7 @@ pub(crate) async fn run_warm_compaction_with_retry(
         .unwrap_or_else(|| {
             "Retry with exactly these headings: Decisions, Open TODOs, Constraints/Rules, Pending user asks, Exact identifiers, Tool outcomes.".to_string()
         });
-    let retry_directive = render_warm_directive(Some(&retry_focus), &warm_kind);
+    let retry_directive = render_warm_directive(Some(&retry_focus), &warm_kind, response_language);
     let retry_summary =
         run_warm_compaction_llm(&summary_config, settings, prefix_messages, &retry_directive)
             .await?;
@@ -129,15 +130,24 @@ fn warm_prefix_messages<'a>(warm_kind: &'a WarmCompactionKind<'a>) -> &'a [Sessi
 /// requirement has a single source of truth regardless of whether the LLM
 /// sees `compaction_system_prompt()` via the swapped config system prompt
 /// (cold) or via this trailing directive (warm).
-fn render_warm_directive(focus: Option<&str>, warm_kind: &WarmCompactionKind<'_>) -> String {
+fn render_warm_directive(
+    focus: Option<&str>,
+    warm_kind: &WarmCompactionKind<'_>,
+    response_language: &str,
+) -> String {
     match warm_kind {
         WarmCompactionKind::ChunkPrefix {
             previous_summary, ..
-        } => compaction_warm_directive(*previous_summary, None, focus),
+        } => compaction_warm_directive(*previous_summary, None, focus, response_language),
         WarmCompactionKind::MergeDirect {
             chunk_summaries,
             previous_summary,
-        } => compaction_warm_directive(*previous_summary, Some(chunk_summaries), focus),
+        } => compaction_warm_directive(
+            *previous_summary,
+            Some(chunk_summaries),
+            focus,
+            response_language,
+        ),
     }
 }
 
@@ -154,8 +164,9 @@ pub(crate) fn compaction_warm_directive_test(
     previous_summary: Option<&str>,
     chunk_summaries: Option<&[SessionMessage]>,
     focus: Option<&str>,
+    response_language: &str,
 ) -> String {
-    compaction_warm_directive(previous_summary, chunk_summaries, focus)
+    compaction_warm_directive(previous_summary, chunk_summaries, focus, response_language)
 }
 
 #[cfg(test)]
@@ -170,6 +181,7 @@ fn compaction_warm_directive(
     previous_summary: Option<&str>,
     chunk_summaries: Option<&[SessionMessage]>,
     focus: Option<&str>,
+    response_language: &str,
 ) -> String {
     let mut sections = Vec::new();
     // Embed the six-section heading instruction so the model produces the
@@ -177,10 +189,12 @@ fn compaction_warm_directive(
     // (warm path deliberately keeps the session's prompt to share the cache
     // prefix — see `run_warm_compaction_with_retry`).
     //
-    // OpenClaw #4de9b108d7 — compaction summary 语言指令（共享句）经
-    // `compaction_system_prompt()` 自动继承，warm directive 因此按"用户自己
-    // 消息"语言写 summary，无需在此重复 push 常量；与 cold path 行为对称。
-    sections.push(compaction_system_prompt());
+    // OpenClaw #4de9b108d7 — compaction summary 语言指令（共享句 + 显式
+    // `response_language` 句）经 `compaction_system_prompt(response_language)`
+    // 自动继承，warm directive 因此按"用户自己消息"语言写 summary，无需在此
+    // 重复 push 常量；与 cold path 行为对称。warm 路径不替换 session
+    // system_prompt，前置 cache prefix 保留。
+    sections.push(compaction_system_prompt(response_language));
     if let Some(focus) = focus.filter(|value| !value.trim().is_empty()) {
         sections.push(format!("Focus:\n{}", redacted_preview(focus, 1_200)));
     }

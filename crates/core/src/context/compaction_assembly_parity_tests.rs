@@ -33,7 +33,7 @@ fn legacy_per_chunk_prompts(
     let chunks = chunk_messages_by_tokens(&sanitized, max_chunk);
     chunks
         .iter()
-        .map(|chunk| compaction_user_prompt(None, chunk, focus))
+        .map(|chunk| compaction_user_prompt(None, chunk, focus, "en"))
         .collect()
 }
 
@@ -49,7 +49,7 @@ fn new_per_chunk_prompts(
     let plan = plan_from_facts(&facts, config, settings);
     plan.chunks
         .iter()
-        .map(|chunk| render_chunk_prompt(&plan, chunk, &transcript, &facts, None, focus))
+        .map(|chunk| render_chunk_prompt(&plan, chunk, &transcript, &facts, None, focus, "en"))
         .collect()
 }
 

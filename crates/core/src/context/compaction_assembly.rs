@@ -28,9 +28,10 @@ use crate::session::SessionMessage;
 use crate::types::{ContextEngineConfig, PlatformLlmConfig};
 
 use super::compaction::{
-    COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE, adaptive_chunk_token_budget, compact_text_preview,
+    COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE, COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN,
+    COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH, adaptive_chunk_token_budget, compact_text_preview,
     effective_oversized_threshold, redact_credentials_in_text, redacted_preview,
-    session_message_tokens, tool_summary_items,
+    session_message_tokens, tool_summary_items, uses_chinese_prompt,
 };
 
 /// Per-message bounded metadata collected in a single pass — no `content`
@@ -288,6 +289,7 @@ pub(super) fn render_chunk_prompt(
     facts: &[CompactionFact],
     previous_summary: Option<&str>,
     focus: Option<&str>,
+    response_language: &str,
 ) -> String {
     let mut sections: Vec<String> = Vec::new();
     if let Some(focus) = focus.filter(|value| !value.trim().is_empty()) {
@@ -358,8 +360,18 @@ pub(super) fn render_chunk_prompt(
         }
     ));
     // OpenClaw #4de9b108d7 — cold-path user message 同 `compaction_user_prompt`
-    // 共享语言指令；保持 byte-equal 与 `compaction_user_prompt` 同位插入。
+    // 共享语言指令 + 显式 `response_language` 句；保持 byte-equal 与
+    // `compaction_user_prompt` 同位插入。`response_language` 默认/未设走英文，
+    // 与改前默认行为一致。
     sections.push(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE.to_string());
+    sections.push(
+        if uses_chinese_prompt(response_language) {
+            COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH
+        } else {
+            COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN
+        }
+        .to_string(),
+    );
     sections.push("Write the durable summary now.".to_string());
     sections.join("\n\n---\n\n")
 }
@@ -519,9 +531,14 @@ mod tests {
             &facts,
             None,
             Some("focus hint"),
+            "en",
         );
-        let expected =
-            super::super::compaction::compaction_user_prompt(None, &messages, Some("focus hint"));
+        let expected = super::super::compaction::compaction_user_prompt(
+            None,
+            &messages,
+            Some("focus hint"),
+            "en",
+        );
         assert_eq!(rendered, expected);
     }
 
@@ -539,7 +556,15 @@ mod tests {
         let (facts, transcript) = facts_with_threshold(&messages, threshold);
         let plan = plan_from_facts(&facts, &config, &settings);
         assert!(plan.oversized_count >= 1);
-        let rendered = render_chunk_prompt(&plan, &plan.chunks[0], &transcript, &facts, None, None);
+        let rendered = render_chunk_prompt(
+            &plan,
+            &plan.chunks[0],
+            &transcript,
+            &facts,
+            None,
+            None,
+            "en",
+        );
         assert!(rendered.contains("[oversized message omitted during context compaction:"));
         assert!(
             !rendered.contains(&"O".repeat(80_000)),

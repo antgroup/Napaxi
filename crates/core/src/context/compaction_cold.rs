@@ -24,16 +24,17 @@ pub(super) async fn run_cold_compaction_with_retry<P>(
     settings: &ContextEngineConfig,
     focus: Option<&str>,
     render_prompt: P,
+    response_language: &str,
 ) -> Result<String, String>
 where
     P: Fn(Option<&str>) -> String,
 {
     let mut summary_config = config.clone();
-    // OpenClaw #4de9b108d7 — compaction summary 语言指令（共享句）随
-    // `compaction_system_prompt()` 流入 cold-path system prompt；cold-path
-    // user message 由 `compaction.rs` 中的 `compaction_user_prompt` 独立补一次。
-    // 无需在此重复 push。
-    summary_config.system_prompt = compaction_system_prompt();
+    // OpenClaw #4de9b108d7 — compaction summary 语言指令（共享句 + 显式
+    // `response_language` 句）随 `compaction_system_prompt(response_language)`
+    // 流入 cold-path system prompt；cold-path user message 由 `compaction.rs`
+    // 中的 `compaction_user_prompt` 独立补一次。无需在此重复 push。
+    summary_config.system_prompt = compaction_system_prompt(response_language);
     summary_config.max_tokens = compaction_max_tokens(config, settings);
     if let Some(model) = settings
         .compaction_model
