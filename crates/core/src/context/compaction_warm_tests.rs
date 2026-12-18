@@ -57,28 +57,81 @@ fn warm_config() -> PlatformLlmConfig {
 
 #[test]
 fn warm_directive_embeds_six_section_heading_instruction() {
-    let directive = compaction_warm_directive_test(None, None, None);
-    // Reuses `compaction_system_prompt()` text so the heading instruction is
-    // identical to the cold-path system prompt.
+    let directive = compaction_warm_directive_test(None, None, None, "en");
+    // Reuses `compaction_system_prompt(response_language)` text so the heading
+    // instruction is identical to the cold-path system prompt.
     assert!(directive.contains("Decisions, Open TODOs, Constraints/Rules, Pending user asks, Exact identifiers, Tool outcomes."));
     assert!(directive.contains("Write the durable summary now."));
 }
 
-/// OpenClaw #4de9b108d7 — warm directive 经 `sections.push(compaction_system_prompt())`
+/// OpenClaw #4de9b108d7 — warm directive 经
+/// `sections.push(compaction_system_prompt(response_language))`
 /// 共享继承语言指令，与 cold-path 行为对称。
 #[test]
 fn warm_directive_includes_language_directive() {
-    let directive = compaction_warm_directive_test(None, None, None);
+    let directive = compaction_warm_directive_test(None, None, None, "en");
     assert!(
         directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
         "warm directive missing language directive: {directive}"
+    );
+    // response_language="en" ⇒ English explicit append directive present.
+    assert!(
+        directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "warm directive missing English explicit directive: {directive}"
+    );
+    assert!(
+        !directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "warm directive with en must not contain Chinese directive: {directive}"
+    );
+}
+
+#[test]
+fn warm_directive_uses_chinese_when_response_language_zh() {
+    let directive = compaction_warm_directive_test(None, None, None, "zh");
+    assert!(
+        directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "zh warm directive missing Chinese explicit directive: {directive}"
+    );
+    assert!(
+        !directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "zh warm directive must not contain English explicit directive: {directive}"
+    );
+    assert!(
+        directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
+        "OpenClaw mirror directive must still be present: {directive}"
+    );
+}
+
+#[test]
+fn warm_directive_uses_english_when_response_language_en() {
+    let directive = compaction_warm_directive_test(None, None, None, "en");
+    assert!(
+        directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "en warm directive missing English explicit directive: {directive}"
+    );
+    assert!(
+        !directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "en warm directive must not contain Chinese explicit directive: {directive}"
+    );
+}
+
+#[test]
+fn warm_directive_english_when_response_language_unset() {
+    let directive = compaction_warm_directive_test(None, None, None, "");
+    assert!(
+        directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "empty response_language must fall back to English explicit directive: {directive}"
+    );
+    assert!(
+        !directive.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "empty response_language must not yield Chinese directive: {directive}"
     );
 }
 
 #[test]
 fn warm_directive_includes_focus_and_previous_summary() {
     let directive =
-        compaction_warm_directive_test(Some("prior summary body"), None, Some("refactor X"));
+        compaction_warm_directive_test(Some("prior summary body"), None, Some("refactor X"), "en");
     assert!(directive.contains("Focus:"));
     assert!(directive.contains("refactor X"));
     // 前瞻 (N) — `Previous summary:` + `redacted_preview(..., 6_000)` 字符
@@ -97,7 +150,7 @@ fn warm_directive_folds_chunk_summaries_for_merge_path() {
         message("chunk_1", "assistant", "first chunk summary"),
         message("chunk_2", "assistant", "second chunk summary"),
     ];
-    let directive = compaction_warm_directive_test(None, Some(&chunk_summaries), None);
+    let directive = compaction_warm_directive_test(None, Some(&chunk_summaries), None, "en");
     assert!(directive.contains("Messages to compact:"));
     assert!(directive.contains("first chunk summary"));
     assert!(directive.contains("second chunk summary"));
@@ -107,7 +160,7 @@ fn warm_directive_folds_chunk_summaries_for_merge_path() {
 #[test]
 fn warm_directive_omits_messages_section_for_chunk_path() {
     // Chunk path: messages flow as prefix; directive must NOT render them.
-    let directive = compaction_warm_directive_test(None, None, None);
+    let directive = compaction_warm_directive_test(None, None, None, "en");
     assert!(!directive.contains("Messages to compact:"));
 }
 
@@ -140,11 +193,14 @@ async fn warm_path_taken_when_compaction_model_empty() {
                 &config,
                 &settings,
                 Some("focus"),
-                |focus_override| compaction_user_prompt(None, &history_for_closure, focus_override),
+                |focus_override| {
+                    compaction_user_prompt(None, &history_for_closure, focus_override, "en")
+                },
                 WarmCompactionKind::ChunkPrefix {
                     messages: &history_for_closure,
                     previous_summary: None,
                 },
+                "en",
             ),
         )
         .await
@@ -187,11 +243,14 @@ async fn cold_path_taken_when_compaction_model_set() {
                 &config,
                 &settings,
                 Some("focus"),
-                |focus_override| compaction_user_prompt(None, &history_for_closure, focus_override),
+                |focus_override| {
+                    compaction_user_prompt(None, &history_for_closure, focus_override, "en")
+                },
                 WarmCompactionKind::ChunkPrefix {
                     messages: &history_for_closure,
                     previous_summary: None,
                 },
+                "en",
             ),
         )
         .await
@@ -241,11 +300,14 @@ async fn warm_path_retries_when_first_attempt_misses_required_sections() {
                 &config,
                 &settings,
                 Some("focus"),
-                |focus_override| compaction_user_prompt(None, &history_for_closure, focus_override),
+                |focus_override| {
+                    compaction_user_prompt(None, &history_for_closure, focus_override, "en")
+                },
                 WarmCompactionKind::ChunkPrefix {
                     messages: &history_for_closure,
                     previous_summary: None,
                 },
+                "en",
             ),
         )
         .await
@@ -293,11 +355,14 @@ async fn warm_path_returns_section_error_after_retry_exhausts() {
                 &config,
                 &settings,
                 Some("focus"),
-                |focus_override| compaction_user_prompt(None, &history_for_closure, focus_override),
+                |focus_override| {
+                    compaction_user_prompt(None, &history_for_closure, focus_override, "en")
+                },
                 WarmCompactionKind::ChunkPrefix {
                     messages: &history_for_closure,
                     previous_summary: None,
                 },
+                "en",
             ),
         )
         .await
@@ -334,11 +399,14 @@ async fn warm_path_returns_empty_summary_error() {
             &config,
             &settings,
             Some("focus"),
-            |focus_override| compaction_user_prompt(None, &history_for_closure, focus_override),
+            |focus_override| {
+                compaction_user_prompt(None, &history_for_closure, focus_override, "en")
+            },
             WarmCompactionKind::ChunkPrefix {
                 messages: &history_for_closure,
                 previous_summary: None,
             },
+            "en",
         )
         .await
     })

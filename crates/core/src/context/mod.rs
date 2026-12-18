@@ -358,6 +358,7 @@ where
         base_prompt,
         tokens_before,
         focus,
+        &effective_config.response_language,
     )
     .await?
     else {
