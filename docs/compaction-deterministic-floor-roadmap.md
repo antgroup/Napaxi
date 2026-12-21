@@ -42,6 +42,13 @@
 > `docs/process-hosting-roadmap.md` §4 互锚）。本轮三处均当前不撞 OpenClaw bug、
 > 无新立项归档、无现状缺口需立刻补，仍不引入生产改动，未修改任何 Napaxi 源码
 > （连注释也不改）。
+>
+> 12-15 更新（DIMA 工单 2026121500121717925，OpenClaw 巡检 2026-12-15，第 36 窗）：
+> 增补 12-15 窗 compaction/prompt 前瞻性条目（§6 新增「12-15 新增条目」）。本窗 5+1
+> 主料中 2 项（#216648 / #222714）为 Napaxi via-design 同形态已持 target posture 的
+> ALIGN 双利好，4 项（#222445 / #222464 / #222452 / #218281）为 day-one 备忘仍非
+> 当前 bug；上轮待落地语言句 #4de9b108d7 已随 #167（2026121200121549273）落 main，
+> 本窗一并复证。仍不引入生产改动，未修改任何 Napaxi 源码（连注释也不改）。
 
 ## 1. OpenClaw 修复语义
 
@@ -144,6 +151,14 @@ facts" 在 cold-path 成本不可接受而被回退，**反向验证 Napaxi 单�
   read-only accessor）落到具体 perf 数据（main-thread CPU −95.5%），持久 I/O
   侧（Postgres 批读）与触发计费侧（#203008 常驻开销计入 trigger）延续。本轮
   ground check 4/5 单进程不撞、1 项 #203008 仅落前瞻复检记录（详见 §6）。
+
+- **12-15 第 36 窗：flush-before-compaction（#216648）+ file-path 跨 checkpoint
+  保真（#222714）via-design 双 ALIGN** —— OpenClaw 在「compaction×flush 顺序
+  /lifetime」与「checkpoint 跨 merge 休眠节保真」两轴分裂后补丁；Napaxi turn-prep
+  同步 inline（`crates/core/src/context/mod.rs:330-353`，flush 必在 compact 之前）
+  + `collect_verbatim_quotes` 16_000 预算字段单 owner（`compaction.rs:548/:51`）
+  均起点即持。prompt-cache / keep-warm / 长 session reader 三轴 day-one 备忘
+  见 §6。
 
 ## 6. 不在范围（workitem 已确认非缺口／备忘）
 
@@ -485,6 +500,149 @@ facts" 在 cold-path 成本不可接受而被回退，**反向验证 Napaxi 单�
     与工单"维持只读 ground check，未修改 Napaxi 任何源码"一致。仅借鉴设计思路与边界
     规则，不直接移植代码（OpenClaw MIT vs Napaxi GPL-3.0-or-later，见
     `THIRD-PARTY-LICENSES.md`）。
+
+### 12-15 新增条目（DIMA 工单 2026121500121717925 / OpenClaw 巡检 2026-12-15）
+
+以下锚点行号均在 worktree HEAD 49f3260（origin/main）上逐条 grep/read 复证，非转述。
+
+- **#1 #216648 flush memory before threshold compaction — 无需改（via-design
+  同形态 KEY 证据，(N)/(J) 同根）**
+  - OpenClaw 修复语义：request-boundary compaction 重构后 `reason=threshold`
+    的 compaction 跳过 reply owner 的 pre-compaction memory flush；FIX 把
+    `beforeRecoveryCompaction` 穿进 attempt params 在 threshold summary 之前
+    调用 + attempt abort signal 穿进 threshold checkpoint context（任一
+    lifetime cancel flush）+ flush 结束 reset memory_flushing 操作态。
+  - **Napaxi ground check（HEAD 复证）**：`crates/core/src/context/mod.rs:330`
+    `if settings.pre_compaction_memory_flush {` → `mod.rs:331`
+    `state.last_memory_flush = Some(run_pre_compaction_memory_flush(...))` →
+    `mod.rs:353` `compact_history(...).await` —— turn-prep 同步 inline 单一路径，
+    flush 必在 compact 之前；grep `request.?boundary|reason.*threshold|
+    outsideExecution` 全零，无 threshold/boundary 分裂窗口。同步 `await` 亦无
+    attempt 与 flush detach。
+  - **处置**：无需改（已持 target posture，不加固）。**day-one 条款**：若未来
+    引入 request-boundary compaction 与 threshold 分裂 + attempt 与 flush
+    detach，threshold 分支也接 beforeRecoveryCompaction + attempt abort signal
+    绑 flush lifetime + flush 结束 reset memory_flushing 操作态。
+  - 互链：12-10 #217081 / 12-11 #212810 / 12-13 #214672 / 12-14 #220092。
+
+- **#2 #222714 keep recorded file paths in checkpoints — 无需改（via-design
+  同形态 KEY 证据，(N)/quote-preserve 同根）**
+  - OpenClaw 修复语义：compaction checkpoint 重建时丢已记录的 bounded
+    file-operation section；FIX 从 merged checkpoint details 重建并在 model/
+    quote budget 内预留空间。
+  - **Napaxi ground check（HEAD 复证）**：双层已持 target posture ——
+    (a) prompt 指令层：`crates/core/src/context/compaction.rs:929`
+    `"Preserve exact identifiers, file paths, commands, decisions, constraints,
+    pending asks, and tool outcomes."`（较 #222714 更宽）；(b) 结构化层：
+    `compaction.rs:548` `pub(super) fn collect_verbatim_quotes(` +
+    `compaction.rs:51` `const COMPACTION_VERBATIM_TOTAL_TOKEN_BUDGET: usize =
+    16_000`，verbatim_quotes 为结构化预算字段跨 checkpoint carry（单 owner，
+    无 multi-checkpoint merge 重建丢路径）。
+  - **处置**：无需改（已双层持）。**day-one 条款**：若未来引入 multi-checkpoint
+    merge 重建 section 路径，须在当前 model 与 quote budget 内为 file-operation
+    section 预留空间，不改 context-limit 处理。
+  - 互链：12-09 e073bdd4a6 / 12-10 #216998 / 12-12 #218793 / 12-14 #220092。
+
+- **#3 #222445 keep the prompt prefix stable after a model switch — 需立项
+  （day-one 备忘：`(B)/(K)/prefix-stability` 续扩）**
+  - OpenClaw 修复语义：model switch 时 sizing history 与 prompt admission 用了
+    不同的 prompt series 决策导致 prefix 跳变；FIX 同一 prompt series 决策 +
+    switch 前从 request view 退 stale update（retry 未答 request 时不动 live
+    update）+ warm 用 recorded source prompt boundary + 保 active series +
+    早期 retirement 仅限 typed prompt update。
+  - **Napaxi ground check（HEAD 复证）**：无 runtime model switch 路径——
+    grep `fn switch_model` crates/ 仅 `crates/core/src/types/mobile.rs:38`
+    `/// Allowed models for switch_model validation.` 一条注记（`allowed_models`
+    为验证占注，无消费实现）；provider 由 config 固定（`llm/dispatch.rs` 单层
+    `LlmProviderRoute`），单 series 单 dispatcher sizing/admission 同源——
+    无第二条 series 决策可背离。
+  - **处置 / day-one 条款**：若未来引入运行时 model switch + sizing/admission
+    分离路径，day-one 须采：同一 prompt series 决策（sizing 与 admission 同源）
+    + switch 前从 request view 退 stale update（retry 未答 request 时不动
+    live update）+ warm 用 recorded source prompt boundary 规划 cache read
+    与 pinned prewarm + 保 active series、无关 fork 不动 + 早期 retirement
+    仅限 typed prompt update。
+  - 互链：12-11 #217746 / 12-12 #218997 / 12-13 #219694 / 12-14 #219137。
+
+- **#4 #222464 keep idle prompt caches warm on every caching route — 需立项
+  （day-one 备忘：`(B)/(K)/cache-pool` + `(J)/provider-pool` 续扩）**
+  - OpenClaw 修复语义：idle prompt-cache keep-warm 仅跑 Anthropic Messages 与
+    native OpenAI Responses 两路；FIX capability-driven（无 provider-ID 分支）
+    扩到所有 cacheable route：transports 拥 prewarm request form
+    （Responses 发 `prewarm`，Chat Completions 发 1-token cap；不能返回截短
+    reply 的 route `returnsTruncatedOutput=false` 时 refuse）+ provider plugins
+    拥 lifetimes（新 `resolvePromptCacheLifetimeMs` hook，Moonshot 自报 5min，
+    cache-ttl resolve configured??observed??declared）+ Anthropic-format
+    Completions 从 request markers 标 cache tier + thinking budget /
+    forced tool choice / JSON response format prewarm 发出前 refuse +
+    >16 output token ping 算 miss（idle summaries 豁免）+ Gemini 系统-only
+    marker 不报 Anthropic tier；另修 OpenRouter Claude 第二 turn cache miss
+    （#196527）。
+  - **Napaxi ground check（HEAD 复证）**：grep
+    `keep.?warm|prewarm|PROMPT_CACHE_PREWARM|resolvePromptCacheLifetime`
+    in `crates/core/src/` 全零；`llm/cache_policy.rs` 只有 `CacheLayout` 断点
+    策略（无 prewarm ping、无 lifetime 三态）；`web_search.rs:15 CACHE_TTL`
+    是 web 搜索结果缓存非 prompt-cache。
+  - **处置 / day-one 条款**：若未来引入 idle keep-warm ping + multi-route
+    prewarm，day-one 须采：capability-driven（无 provider-ID 分支）+ transport
+    拥 `PROMPT_CACHE_PREWARM_FORMS`（Responses prewarm / Chat Completions
+    1-token cap）+ plugin 拥 `resolvePromptCacheLifetimeMs`（如 Moonshot 5min
+    自报）+ cache-ttl 三态 `configured??observed??declared` + prewarm 发出前
+    refuse `returnsTruncatedOutput=false` / forced tool choice / JSON response
+    format / reasoning thinking budget + >16 output token ping 算 miss
+    （idle summaries 豁免）+ Gemini 系统-only marker 不报 Anthropic tier。
+    修 OpenRouter Claude 第二 turn cache miss（#196527）若复现应一并注明。
+  - 互链：12-13 #219224 / 12-14 #220229。
+
+- **#5 #222452 speed up repeat reads of long, compacted sessions — 需立项
+  （day-one 备忘：`(J)/long-compacted-reader` 续扩）**
+  - OpenClaw 修复语义：长 compacted session 每 repeat read 重新走全量；FIX
+    仅对 unchanged message 与 seed 读复用 verified prefix + 保 completed-turn
+    anchor 与 model byte budget + writes 与 compaction 时 revalidate。
+  - **Napaxi ground check（HEAD 复证）**：`crates/core/src/session/store.rs:31`
+    `read_record` Vec 整读 + `compaction.rs:1105`
+    `pub(super) fn visible_history_from_state(` 内存切窗；无 verified-prefix
+    cache / 无 unchanged-message 与 seed 读复用 / 无 completed-turn anchor /
+    无 model byte budget / 无 writes/compaction revalidate。
+  - **处置 / day-one 条款**：若未来持久化迁 DB + compacted-context-reader
+    引入 prefix cache，day-one 须采：仅对 unchanged message/seed 读复用
+    verified prefix + 保 completed-turn anchor 作为 cache 失效边界 + model
+    byte budget + writes 与 compaction 时 revalidate。
+  - 互链：12-09 #216972 / 12-10 #217486 / 12-13 #218069 / 12-14 #218080。
+
+- **#6 #218281 keep saved MCP tool calls on the original operation — 需立项
+  （day-one 备忘：`(M)/tool-restore` 续）**
+  - OpenClaw 修复语义：restore chat 时 saved tool 调用未绑回原 operation；
+    FIX 绑 saved tool names 到原 operation + 用当前 permissions/executor
+    restore + 原 operation 不可验证时 refuse。
+  - **Napaxi ground check（HEAD 复证）**：`crates/core/src/turn/orchestration/
+    collected.rs:380` 持久 raw_history carry，completed tool results 不重跑；
+    grep `saved.?tool|restore.?operation|original.?operation` 全零，无
+    chat-restore 重跑 saved tool calls 层。
+  - **处置 / day-one 条款**：若未来引入 chat-restore 重跑 saved tool calls，
+    day-one 须采：绑 saved tool 到原 operation + 当前 permissions/executor
+    verify + 原 operation 不可验证时 refuse。
+  - 互链：12-08 #214987（同根延伸）。
+
+- **#7 #4de9b108d7（上轮待落地项收口复证）— 已落地判定**
+  - 上轮 workitem 记「compaction summary language 句待用户允许后落地」——
+    **在本 base 49f3260 上该病灶态已不成立**：语言句已随 12-12 工单
+    （2026121200121549273）#167 落 main。锚点复证：`compaction.rs:921`
+    `pub(super) const COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE` +
+    `compaction.rs:937` 接进 `compaction_system_prompt()`（cold path 经
+    `compaction_cold.rs` system_prompt 继承）+ `compaction.rs:1007` 接进
+    `compaction_user_prompt()` + `compaction_assembly.rs:362` warm directive
+    路径（注释明示与 `compaction_user_prompt` byte-equal 同位插入）+
+    `compaction_warm_tests.rs:73` 测试断言。本 CR 不再改 compaction prompt。
+  - **遗留专项（不夹带本 CR）**：`response_language` 显式注入 compaction
+    prompt —— 语言句是 OpenClaw 逐字句、carry substring 镜像校验（#167 提交
+    注释明示），显式注入会改写句面/新增第二处语言决策并破坏镜像校验，收益低，
+    留独立后续工单。
+  - 互锚：`docs/process-hosting-roadmap.md` §"11-13 续记"（prompt-cache prefix
+    设计参照）。
+
+以上 7 条全部为设计思路与边界规则备忘，不直接移植代码（OpenClaw MIT vs Napaxi
+GPL-3.0-or-later，见 `THIRD-PARTY-LICENSES.md`）；本轮零生产代码改动。
 
 ## 7. 许可证
 
