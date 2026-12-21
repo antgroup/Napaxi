@@ -149,7 +149,7 @@ fn compaction_user_prompt_redacts_sampled_input() {
         interrupted: false,
         turn_id: None,
     };
-    let prompt = compaction_user_prompt(None, std::slice::from_ref(&user_msg), None);
+    let prompt = compaction_user_prompt(None, std::slice::from_ref(&user_msg), None, "en");
     assert!(
         !prompt.contains("eyJleGFtcGxllnNpZ25hdHVyZQ"),
         "jwt leaked into prompt."

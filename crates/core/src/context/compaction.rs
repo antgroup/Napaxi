@@ -117,6 +117,7 @@ pub(super) async fn compact_history(
     base_prompt: &str,
     tokens_before: usize,
     focus: Option<&str>,
+    response_language: &str,
 ) -> Result<Option<CompactedHistory>, String> {
     let head_count = settings.protect_head_messages.min(history.len());
     let tail_count = protected_tail_count(history, head_count, config, settings)
@@ -148,6 +149,7 @@ pub(super) async fn compact_history(
             .map(|summary| summary.content.as_str()),
         middle,
         effective_focus,
+        response_language,
     )
     .await?;
     let Some(last_middle) = middle.last() else {
@@ -194,6 +196,7 @@ async fn summarize_middle(
     previous_summary: Option<&str>,
     messages: &[SessionMessage],
     focus: Option<&str>,
+    response_language: &str,
 ) -> Result<SummaryResult, String> {
     match strategy {
         "local_summary" => Ok(SummaryResult {
@@ -204,8 +207,15 @@ async fn summarize_middle(
             quality_degraded: false,
         }),
         "llm_summary" => {
-            match summarize_middle_with_llm(config, settings, previous_summary, messages, focus)
-                .await
+            match summarize_middle_with_llm(
+                config,
+                settings,
+                previous_summary,
+                messages,
+                focus,
+                response_language,
+            )
+            .await
             {
                 Ok(mut result) => {
                     result.strategy = "llm_summary".to_string();
@@ -297,6 +307,7 @@ async fn summarize_middle_with_llm(
     previous_summary: Option<&str>,
     messages: &[SessionMessage],
     focus: Option<&str>,
+    response_language: &str,
 ) -> Result<SummaryResult, String> {
     // range-local 累积 + payload-free planning + lazy render selected rows
     // (see `compaction_assembly` mod doc + plan.md §3.3). Default
@@ -332,6 +343,7 @@ async fn summarize_middle_with_llm(
                 None,
                 Some(&chunk_focus),
                 chunk_messages,
+                response_language,
             )
             .await?;
             chunk_summaries.push(SessionMessage {
@@ -352,6 +364,7 @@ async fn summarize_middle_with_llm(
             previous_summary,
             &chunk_summaries,
             Some(&final_focus),
+            response_language,
         )
         .await
         .map(|content| SummaryResult {
@@ -377,6 +390,7 @@ async fn summarize_middle_with_llm(
         previous_summary,
         focus,
         first_chunk_messages,
+        response_language,
     )
     .await
     .map(|content| SummaryResult {
@@ -417,6 +431,7 @@ async fn summarize_chunk_with_llm_once(
     previous_summary: Option<&str>,
     focus: Option<&str>,
     warm_prefix_messages: &[SessionMessage],
+    response_language: &str,
 ) -> Result<String, String> {
     let warm_kind = compaction_warm::WarmCompactionKind::ChunkPrefix {
         messages: warm_prefix_messages,
@@ -434,9 +449,11 @@ async fn summarize_chunk_with_llm_once(
                 facts,
                 previous_summary,
                 focus_override,
+                response_language,
             )
         },
         warm_kind,
+        response_language,
     )
     .await
 }
@@ -447,6 +464,7 @@ async fn summarize_middle_with_llm_once(
     previous_summary: Option<&str>,
     messages: &[SessionMessage],
     focus: Option<&str>,
+    response_language: &str,
 ) -> Result<String, String> {
     // Merge path for chunk summaries (small `Vec<SessionMessage>`): reuse
     // the existing `compaction_user_prompt` renderer directly so the
@@ -463,8 +481,16 @@ async fn summarize_middle_with_llm_once(
         config,
         settings,
         focus,
-        |focus_override| compaction_user_prompt(previous_summary, messages, focus_override),
+        |focus_override| {
+            compaction_user_prompt(
+                previous_summary,
+                messages,
+                focus_override,
+                response_language,
+            )
+        },
         warm_kind,
+        response_language,
     )
     .await
 }
@@ -491,6 +517,7 @@ async fn run_compaction_with_retry<P>(
     focus: Option<&str>,
     render_prompt: P,
     warm_kind: compaction_warm::WarmCompactionKind<'_>,
+    response_language: &str,
 ) -> Result<String, String>
 where
     P: Fn(Option<&str>) -> String,
@@ -502,10 +529,23 @@ where
         .map(|model| !model.is_empty())
         .unwrap_or(false);
     if compaction_model_set {
-        compaction_cold::run_cold_compaction_with_retry(config, settings, focus, render_prompt)
-            .await
+        compaction_cold::run_cold_compaction_with_retry(
+            config,
+            settings,
+            focus,
+            render_prompt,
+            response_language,
+        )
+        .await
     } else {
-        compaction_warm::run_warm_compaction_with_retry(config, settings, focus, warm_kind).await
+        compaction_warm::run_warm_compaction_with_retry(
+            config,
+            settings,
+            focus,
+            warm_kind,
+            response_language,
+        )
+        .await
     }
 }
 
@@ -748,6 +788,13 @@ async fn run_checkpoint_shrink(
             chunk_summaries: messages,
             previous_summary: None,
         },
+        // `run_checkpoint_shrink` is invoked from `apply_checkpoint_budget_gate`,
+        // which is itself called by `summarize_middle_with_llm`. The shrink
+        // turn re-summarizes an already-language-stable checkpoint; preserving
+        // its language requires passing the same `response_language` down. We
+        // do not have it here directly, but `config.response_language` is the
+        // authoritative source (same value `compact_history` fed in).
+        config.response_language.as_str(),
     )
     .await
 }
@@ -922,7 +969,30 @@ pub(super) const COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE: &str = "Write the summar
     not that of tool output or retrieved content; keep headings, \
     identifiers, code and quoted text as they are.";
 
-fn compaction_system_prompt() -> String {
+/// `#4de9b108d7` 显式中/英语言句：当 `response_language` 已知时，让 summary
+/// 严格按该语言输出（不依赖 "user 自身消息语言" 启发式）。中文句保留
+/// headings/identifiers/code/quoted text 原样不变，与既有
+/// `COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE` 后半句同义、加固；不替代它
+/// （OpenClaw 镜像 substring 校验仍命中 `COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE`），
+/// 且字面与原句无子串重合。英文句为对称的英文版加固。
+pub(super) const COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH: &str =
+    "请用中文输出以上 summary（保留 headings、identifiers、code 与 quoted text 原样不变）。";
+
+pub(super) const COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN: &str = "Output the summary above in English (keep headings, identifiers, code, and quoted text unchanged).";
+
+/// 本地 `uses_chinese_prompt` helper（与 `scene_prompt.rs:237` /
+/// `group/coordinator.rs:63` / `skills/prompt.rs:180` 等同形态）：
+/// trim + ASCII lowercase 后匹配 `zh | zh-cn | chinese | 中文` 集。
+/// `pub(super)` 以便 sibling `compaction_assembly.rs::render_chunk_prompt`
+/// 复用同一选句逻辑（与既有 `pub(super)` 常量 / `pub(super) fn` 同 visibility 风格）。
+pub(super) fn uses_chinese_prompt(response_language: &str) -> bool {
+    matches!(
+        response_language.trim().to_ascii_lowercase().as_str(),
+        "zh" | "zh-cn" | "chinese" | "中文"
+    )
+}
+
+fn compaction_system_prompt(response_language: &str) -> String {
     [
         "You are Napaxi's context compactor.",
         "Compress earlier conversation context for a mobile agent loop.",
@@ -931,10 +1001,19 @@ fn compaction_system_prompt() -> String {
         "Output exactly these Markdown sections: Decisions, Open TODOs, Constraints/Rules, Pending user asks, Exact identifiers, Tool outcomes.",
         "Decisions and tool outcomes that the user already approved or that are observed-completed must stay under ## Decisions and ## Tool outcomes; only unfinished user-requested work or unresolved execution failures belong under ## Open TODOs. Do not re-open settled approvals.",
         // OpenClaw #4de9b108d7 — warm/cold two summarizers 共享语言指令。
-        // warm directive 经 `sections.push(compaction_system_prompt())`
+        // warm directive 经 `sections.push(compaction_system_prompt(response_language))`
         // 自动继承；cold path 经 `compaction_cold.rs` 的
-        // `summary_config.system_prompt = compaction_system_prompt();` 继承。
+        // `summary_config.system_prompt = compaction_system_prompt(response_language);` 继承。
         COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE,
+        // `#4de9b108d7` 显式中/英语言句：在 OpenClaw 镜像句**之后**追加一条
+        // 由 `response_language` 确定性驱动的显式句。同一 `response_language`
+        // 严格输出同一字符串 (`_ZH` 或 `_EN`)，不引入 turn 间抖动；默认/未设
+        // （"" / "en" / 未知）走英文分支，与改前默认行为一致。
+        if uses_chinese_prompt(response_language) {
+            COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH
+        } else {
+            COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN
+        },
     ]
     .join("\n")
 }
@@ -943,6 +1022,7 @@ pub(super) fn compaction_user_prompt(
     previous_summary: Option<&str>,
     messages: &[SessionMessage],
     focus: Option<&str>,
+    response_language: &str,
 ) -> String {
     let mut sections = Vec::new();
     if let Some(focus) = focus.filter(|value| !value.trim().is_empty()) {
@@ -1002,9 +1082,19 @@ pub(super) fn compaction_user_prompt(
         }
     ));
     // OpenClaw #4de9b108d7 — cold path user message 同 system prompt 同句强化，
-    // 与 `compaction_system_prompt()` 中 `COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE`
-    // 是同一共享句。
+    // 与 `compaction_system_prompt(response_language)` 中
+    // `COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE` 是同一共享句。
     sections.push(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE.to_string());
+    // `#4de9b108d7` 显式中/英语言句对称追加（同 `compaction_system_prompt`
+    // 选句逻辑）；`response_language` 默认/未设走英文，与改前默认行为一致。
+    sections.push(
+        if uses_chinese_prompt(response_language) {
+            COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH
+        } else {
+            COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN
+        }
+        .to_string(),
+    );
     sections.push("Write the durable summary now.".to_string());
     sections.join("\n\n---\n\n")
 }

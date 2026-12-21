@@ -48,7 +48,11 @@ fn six_section_summary() -> String {
 fn simple_history() -> Vec<SessionMessage> {
     vec![
         msg("u1", "user", "Please fix the login flow today"),
-        msg("a1", "assistant", "Sure: starting with the OAuth handshake."),
+        msg(
+            "a1",
+            "assistant",
+            "Sure: starting with the OAuth handshake.",
+        ),
         msg("u2", "user", "Did the redirect bug repro on iOS?"),
         msg("a2", "assistant", "Yes, corner case in token refresh."),
         msg("u3", "user", "Keep the original error wording for triage."),
@@ -98,8 +102,8 @@ fn warm_test_config() -> PlatformLlmConfig {
 }
 
 /// 1) `summarize_middle_locally` with previous_summary → output contains
-/// the new `### Prior Checkpoint (update in place, do not re-summarize)`
-/// section and does NOT contain the old `### Previous Summary` heading.
+///    the new `### Prior Checkpoint (update in place, do not re-summarize)`
+///    section and does NOT contain the old `### Previous Summary` heading.
 #[test]
 fn summarize_middle_locally_uses_in_place_prior_checkpoint() {
     let mut previous = String::from("## Conversation Context Summary\n");
@@ -124,7 +128,7 @@ fn summarize_middle_locally_uses_in_place_prior_checkpoint() {
 }
 
 /// 2) `compaction_user_prompt` cold path replays the new in-place prior
-/// checkpoint heading and does NOT emit `Previous summary:`.
+///    checkpoint heading and does NOT emit `Previous summary:`.
 #[test]
 fn compaction_user_prompt_uses_prior_checkpoint_for_cold_path() {
     let previous = "## Earlier checkpoint body.";
@@ -132,7 +136,7 @@ fn compaction_user_prompt_uses_prior_checkpoint_for_cold_path() {
         msg("u1", "user", "ship the release today"),
         msg("a1", "assistant", "ok, building now"),
     ];
-    let out = compaction_user_prompt(Some(previous), &history, Some("release"));
+    let out = compaction_user_prompt(Some(previous), &history, Some("release"), "en");
     assert!(
         out.contains("Prior checkpoint (update in place, do not re-summarize):"),
         "missing Prior checkpoint heading: {out}"
@@ -153,7 +157,7 @@ fn compaction_user_prompt_uses_prior_checkpoint_for_cold_path() {
 /// CI 直接命中）。
 #[test]
 fn compaction_system_prompt_includes_language_directive() {
-    let out = compaction_system_prompt();
+    let out = compaction_system_prompt("en");
     assert!(
         out.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
         "compaction_system_prompt missing language directive: {out}"
@@ -166,15 +170,117 @@ fn compaction_user_prompt_includes_language_directive() {
         msg("u1", "user", "ship the release today"),
         msg("a1", "assistant", "ok, building now"),
     ];
-    let out = compaction_user_prompt(None, &history, None);
+    let out = compaction_user_prompt(None, &history, None, "en");
     assert!(
         out.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
         "compaction_user_prompt missing language directive: {out}"
     );
 }
 
+/// `#4de9b108d7` — `response_language=zh` 时 `compaction_system_prompt` 末尾
+/// 追加中文显式句；不在英文/未设分支出现。
+#[test]
+fn compaction_system_prompt_uses_chinese_when_response_language_zh() {
+    let zh = compaction_system_prompt("zh");
+    assert!(
+        zh.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "zh system prompt missing Chinese directive: {zh}"
+    );
+    assert!(
+        !zh.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "zh system prompt must not contain English directive: {zh}"
+    );
+    assert!(
+        zh.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
+        "OpenClaw mirror directive must still be present (not deleted): {zh}"
+    );
+}
+
+#[test]
+fn compaction_system_prompt_uses_english_when_response_language_en() {
+    let en = compaction_system_prompt("en");
+    assert!(
+        en.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "en system prompt missing English directive: {en}"
+    );
+    assert!(
+        !en.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "en system prompt must not contain Chinese directive: {en}"
+    );
+}
+
+#[test]
+fn compaction_system_prompt_uses_english_when_response_language_unset() {
+    // `PlatformLlmConfig` serde default "en"; 空串 / 未知串经 trim+lowercase
+    // 不命中 zh 集合 ⇒ 英文分支（与改前默认行为一致）。
+    let unset = compaction_system_prompt("");
+    assert!(
+        unset.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "empty response_language must fall back to English directive: {unset}"
+    );
+    assert!(
+        !unset.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "empty response_language must not yield Chinese directive: {unset}"
+    );
+}
+
+#[test]
+fn compaction_user_prompt_uses_chinese_when_response_language_zh() {
+    let history = vec![
+        msg("u1", "user", "ship the release today"),
+        msg("a1", "assistant", "ok, building now"),
+    ];
+    let zh = compaction_user_prompt(None, &history, None, "zh");
+    assert!(
+        zh.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "zh user prompt missing Chinese directive: {zh}"
+    );
+    assert!(
+        !zh.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "zh user prompt must not contain English directive: {zh}"
+    );
+    assert!(
+        zh.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE),
+        "OpenClaw mirror directive must still be present: {zh}"
+    );
+}
+
+#[test]
+fn compaction_user_prompt_uses_english_when_response_language_en() {
+    let history = vec![
+        msg("u1", "user", "ship the release today"),
+        msg("a1", "assistant", "ok, building now"),
+    ];
+    let en = compaction_user_prompt(None, &history, None, "en");
+    assert!(
+        en.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "en user prompt missing English directive: {en}"
+    );
+    assert!(
+        !en.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "en user prompt must not contain Chinese directive: {en}"
+    );
+}
+
+#[test]
+fn compaction_user_prompt_uses_english_when_response_language_unset() {
+    let history = vec![
+        msg("u1", "user", "ship the release today"),
+        msg("a1", "assistant", "ok, building now"),
+    ];
+    let unset = compaction_user_prompt(None, &history, None, "");
+    assert!(
+        unset.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_EN),
+        "empty response_language must fall back to English directive: {unset}"
+    );
+    assert!(
+        !unset.contains(COMPACTION_SUMMARY_LANGUAGE_DIRECTIVE_ZH),
+        "empty response_language must not yield Chinese directive: {unset}"
+    );
+}
+
 /// 3) `collect_verbatim_quotes` returns only user messages and trims by
-/// newest-first within the 16_000-token total budget.
+///    newest-first within the 16_000-token total budget.
 #[test]
 fn collect_verbatim_quotes_keeps_user_messages_newest_first_within_budget() {
     let (config, settings) = local_config();
@@ -263,7 +369,7 @@ fn collect_verbatim_quotes_skips_assistant_and_tool_messages() {
 }
 
 /// 4) `build_message_index` produces one row per middle message with a
-/// ≤100-char preview, role, and id.
+///    ≤100-char preview, role, and id.
 #[test]
 fn build_message_index_one_row_per_message_with_100char_preview() {
     let history = simple_history();
@@ -302,7 +408,10 @@ async fn budget_gate_keeps_summary_under_threshold_without_regen() {
     let out = apply_checkpoint_budget_gate(&config, &settings, result)
         .await
         .expect("budget gate must not fail under-threshold");
-    assert_eq!(out.content, original, "under-threshold summary must not change");
+    assert_eq!(
+        out.content, original,
+        "under-threshold summary must not change"
+    );
     assert!(
         !out.quality_degraded,
         "quality_degraded should stay false when summary fits budget"
@@ -340,7 +449,8 @@ async fn budget_gate_regen_oversized_summary_without_truncation() {
     .await
     .expect("budget gate must accept regen result with required sections");
     assert_eq!(
-        out.content, six_section_summary(),
+        out.content,
+        six_section_summary(),
         "regen result must replace oversized summary"
     );
     assert!(
