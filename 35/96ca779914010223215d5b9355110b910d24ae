@@ -1,0 +1,41 @@
+crates/core/src/llm/mod.rs
+  s_c7b86ffbd7a1c2::t_152bfca8c9948e 28
+crates/core/src/types/mobile.rs
+  s_c7b86ffbd7a1c2::t_a9e2e6647f4749 41-47
+crates/core/src/llm/fallback.rs
+  s_c7b86ffbd7a1c2::t_925ab0d19201ab 1,16-17,26-29,32,37-38,53-57,65-66,72-78,86-87,91,93-99,111-112,117-118,165,186-187,192-193,199-211,215,218-219,223-224
+  s_c7b86ffbd7a1c2::t_0059b59847646b 2-15,18-25,30-31,33-36,39-52,58-64,67-71,79-85,88-90,92,100-110,113-116,119-164,166-185,188-191,194-198,212-214,216-217,220-222,225-226
+crates/core/src/llm/dispatch.rs
+  s_c7b86ffbd7a1c2::t_5164d01b3cfe8a 3-12,19,113-117,145,174,219,255-268,273-315,320-368,370-375,381-444,446-450,456-500
+  s_c7b86ffbd7a1c2::t_d44707e9fe3950 269-272
+  s_c7b86ffbd7a1c2::t_1cfb3d4a192efe 316-319
+  s_c7b86ffbd7a1c2::t_5b805a68606840 369,376-380
+  s_c7b86ffbd7a1c2::t_e38e521c9adb20 445,451-455
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "3596ca779914010223215d5b9355110b910d24ae",
+  "prompts": {},
+  "sessions": {
+    "s_c7b86ffbd7a1c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10409cb4-ec90-4c1b-bed3-3b1b25778ccc",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0059b59847646b": 1,
+    "t_152bfca8c9948e": 1,
+    "t_1cfb3d4a192efe": 1,
+    "t_5164d01b3cfe8a": 1,
+    "t_5b805a68606840": 1,
+    "t_925ab0d19201ab": 1,
+    "t_a9e2e6647f4749": 1,
+    "t_d44707e9fe3950": 1,
+    "t_e38e521c9adb20": 1
+  }
+}

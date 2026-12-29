@@ -1,0 +1,24 @@
+crates/core/src/net.rs
+  s_0d3ece81a9892b::t_16fc9edc0596e5 57-60,62-68,71-76
+  s_0d3ece81a9892b::t_33e2531c7ce1c4 238-273
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a8c5b46c933d6649f08b79128cc6cb4c945d24c",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_16fc9edc0596e5": 1,
+    "t_33e2531c7ce1c4": 1
+  }
+}

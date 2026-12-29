@@ -1,0 +1,30 @@
+crates/core/src/channel/qqbot/gateway.rs
+  s_834acaf50f1317::t_1e4d97f91601da 29
+  s_834acaf50f1317::t_013cb77a128097 86-116
+  s_834acaf50f1317::t_0bd697a12ea9ab 319-410
+  s_834acaf50f1317::t_996eebc02890e1 50
+  s_834acaf50f1317::t_2ab8bec3b83648 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec087c7ca3ed9cf9d3624cd0734f902e9c9df957",
+  "prompts": {},
+  "sessions": {
+    "s_834acaf50f1317": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "e963fd32-b220-440a-8994-90b62b6a98d1",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_013cb77a128097": 1,
+    "t_0bd697a12ea9ab": 1,
+    "t_1e4d97f91601da": 1,
+    "t_2ab8bec3b83648": 1,
+    "t_996eebc02890e1": 1
+  }
+}

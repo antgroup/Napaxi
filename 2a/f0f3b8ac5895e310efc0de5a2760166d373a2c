@@ -1,0 +1,34 @@
+crates/core/src/group/delegate.rs
+  s_7d8d02596b2f81::t_0394c8780982e4 91-94
+  s_7d8d02596b2f81::t_723b7c698ff278 143-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2af0f3b8ac5895e310efc0de5a2760166d373a2c",
+  "prompts": {},
+  "sessions": {
+    "s_7d8d02596b2f81": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "8af07671-8e1e-4fd9-8498-c4f482f45c85",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0394c8780982e4": 1,
+    "t_0a8cc246c5205e": 1,
+    "t_117e31718a82c5": 1,
+    "t_1bbda87a3ce59c": 1,
+    "t_35cdb1f8f2b67e": 1,
+    "t_48e5af942accb6": 1,
+    "t_721e3cae8dbc40": 1,
+    "t_723b7c698ff278": 1,
+    "t_a395c03a31ae52": 1,
+    "t_ba5463f75bf7d2": 1,
+    "t_c93a63dbe757d3": 1,
+    "t_e6bc8b8e5a40ec": 1
+  }
+}

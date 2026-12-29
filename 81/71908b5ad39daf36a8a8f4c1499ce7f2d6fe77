@@ -1,0 +1,19 @@
+crates/core/src/storage/atomic.rs
+  s_0d3ece81a9892b::t_9eadc725dccbbb 1-2,16-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8171908b5ad39daf36a8a8f4c1499ce7f2d6fe77",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  }
+}

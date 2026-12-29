@@ -1,0 +1,72 @@
+crates/core/src/turn/orchestration/collected.rs
+  s_a1ad2906d88759::t_9795d87988ef39 13
+  s_a1ad2906d88759::t_e8b742faa1abec 11,136-142,204-206,219-253,255,257-264,266-339,341-348,350-419
+  s_a1ad2906d88759::t_fb06b7cee386d3 6
+  s_a1ad2906d88759::t_29aff0fde78355 254,256,265
+  s_a1ad2906d88759::t_c9a85ede273998 340
+crates/core/src/tools/browser.rs
+  s_a1ad2906d88759::t_295a9feb2b1ecb 42-71,73-75,77-94,96-111,113-134,136,138-200,202-219,221-223,225-227,229-293
+crates/core/src/platform_capabilities.rs
+  s_a1ad2906d88759::t_cb83c1c61c6d0d 50-111,113-169,171-190,192-210,212-214,216-218,220-239,241-243,245-288,290-293,295,297-318
+crates/core/src/llm/sse.rs
+  s_a1ad2906d88759::t_b05d1558271150 536,542-582
+  s_a1ad2906d88759::t_55e09f5c0ee3f7 292-323,325-332,334-341,343-356
+  s_a1ad2906d88759::t_b201cbf4b6cee2 389,392,408-501,583
+  s_dd1c3be87f1329::t_2260c4832a86bf 502,584
+crates/core/src/llm/messages.rs
+  s_a1ad2906d88759::t_32a627e646adba 295,319,321-322,325,332-424
+  s_a1ad2906d88759::t_2f046325019274 205-207,214-294
+  s_a1ad2906d88759::t_52be34f20115b1 296
+  s_a1ad2906d88759::t_ea2bdb6e11b9d9 425
+crates/core/src/turn/orchestration/streaming.rs
+  s_a1ad2906d88759::t_2e50ff4bd14588 13
+  s_a1ad2906d88759::t_910e8fc293222d 341,343,353
+  s_a1ad2906d88759::t_d436cdfb21e02c 283
+  s_a1ad2906d88759::t_6872924456973d 312
+  s_a1ad2906d88759::t_50250da7268ac7 439
+  s_a1ad2906d88759::t_36bcc05cb34f92 11,159-165,190,193,197,239-241,254-282,284-311,313-340,342,344-352,354-438,440-502,505-519
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e05f37d137ab816e696161cd3c6d8405449d4cd7",
+  "prompts": {},
+  "sessions": {
+    "s_a1ad2906d88759": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "2b7ff537-40e5-4d84-bca6-e9be9206a945",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    },
+    "s_dd1c3be87f1329": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a3376940-b7dd-42ac-bd9e-eadac15e964b",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_295a9feb2b1ecb": 1,
+    "t_29aff0fde78355": 1,
+    "t_2e50ff4bd14588": 1,
+    "t_2f046325019274": 1,
+    "t_32a627e646adba": 1,
+    "t_36bcc05cb34f92": 1,
+    "t_50250da7268ac7": 1,
+    "t_55e09f5c0ee3f7": 1,
+    "t_6872924456973d": 1,
+    "t_910e8fc293222d": 1,
+    "t_9795d87988ef39": 1,
+    "t_b05d1558271150": 1,
+    "t_b201cbf4b6cee2": 1,
+    "t_c9a85ede273998": 1,
+    "t_cb83c1c61c6d0d": 1,
+    "t_d436cdfb21e02c": 1,
+    "t_e8b742faa1abec": 1,
+    "t_fb06b7cee386d3": 1
+  }
+}

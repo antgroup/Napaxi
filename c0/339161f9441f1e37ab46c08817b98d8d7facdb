@@ -1,0 +1,112 @@
+crates/features/evolution/src/counter.rs
+  s_702f83c74faf3c::t_9630085acb9241 179,181
+  s_702f83c74faf3c::t_460189867cf21b 191
+crates/features/skills/src/types/mod.rs
+  s_702f83c74faf3c::t_f6871e870aae80 263,266,269,272,275,278,281
+  s_702f83c74faf3c::t_be69283e469387 286,289,292,295,298,301,304
+crates/features/skills/src/afs_traits.rs
+  s_702f83c74faf3c::t_97f3c1da6a3b55 66,70
+  s_702f83c74faf3c::t_115db2d40868de 13,16,18,20,22
+crates/features/skills/src/parser.rs
+  s_702f83c74faf3c::t_c2946ae7c2761c 12,16,20,24,28
+crates/features/skills/src/registry/mod.rs
+  s_702f83c74faf3c::t_dddc02633fc300 50,54,58,62,66,70,74,84,88,92,96,100
+crates/features/skills/src/catalog/mod.rs
+  s_702f83c74faf3c::t_845a980f453f68 78
+crates/features/skills/src/security.rs
+  s_702f83c74faf3c::t_073d2620f17a30 19,22,24,26,28
+  s_702f83c74faf3c::t_5efb312686c6ef 32,35,37
+  s_702f83c74faf3c::t_d82134a60b404e 9,13,15
+  s_702f83c74faf3c::t_771fbe9b168f96 59,62,64
+crates/features/evolution/src/error.rs
+  s_702f83c74faf3c::t_bda75117fbb819 8,12,16,20,25,29,33,37,41,45,50,54,58,62,66,70,74,78,82,87,91,95,100,104,108,113,117,122,127,131
+crates/features/evolution/src/types.rs
+  s_702f83c74faf3c::t_f48906246bbfb4 38,40,42
+  s_702f83c74faf3c::t_4dd7c8c9fcddd2 291,293,295
+  s_702f83c74faf3c::t_319d9bdbbb38b3 250,252,254
+  s_702f83c74faf3c::t_34ae991436880c 280,282,284
+  s_702f83c74faf3c::t_d1b76045fb9ed5 302,304,306,308,310
+crates/features/skills/src/v2.rs
+  s_702f83c74faf3c::t_f4400f4232c9bf 77,79,81,83,85,87
+crates/core/src/capabilities/types.rs
+  s_702f83c74faf3c::t_4b3c26d00be366 97,100,103,106
+  s_702f83c74faf3c::t_d10386ad157b59 127,130,132,134
+  s_702f83c74faf3c::t_daa6b6540b5114 321,324,327,330,333,336,339,342
+  s_702f83c74faf3c::t_6fdcd71e1a65a7 204,207,209,211,214,216,219,222
+  s_702f83c74faf3c::t_f8efacdb23c0e8 255,258,260,262,264,266,268,270,273,276,279,282,285,288,291,294
+  s_702f83c74faf3c::t_62921d3c9a7bff 29,33,35,37,39
+  s_702f83c74faf3c::t_3c0c823da0c31c 347,350,352
+  s_702f83c74faf3c::t_1fa40ad9afd6ee 370,373,375
+  s_702f83c74faf3c::t_a3da1b12baeae9 57,60,62,64,66,69,72,74,77,79
+  s_702f83c74faf3c::t_645d4d9870d230 178,182,184,186
+  s_702f83c74faf3c::t_fec58f07c91590 299,302,304,306,308,310,313,316
+  s_702f83c74faf3c::t_63aebb764f6d24 111,114,116,118,120,122
+  s_702f83c74faf3c::t_210eaf213ec80f 190,194,196,198,200
+  s_702f83c74faf3c::t_43055a09c2f98f 43,47,49,51,53
+  s_702f83c74faf3c::t_c96358af009093 138,142,144,146,148
+  s_702f83c74faf3c::t_4f358c6ed0912e 356,359,361,363,365
+  s_702f83c74faf3c::t_ebb4b4c271ff4b 83,86,89,92
+  s_702f83c74faf3c::t_4153376c0a265a 9,13,15,17,19,21,23,25
+  s_702f83c74faf3c::t_e66819e7d9d415 168,172,174
+  s_702f83c74faf3c::t_092f474d0e2997 157,160,162,164
+  s_702f83c74faf3c::t_b5e2c5dc4bfdc3 227,230,232,234,237,239,242,245,247,250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "c0339161f9441f1e37ab46c08817b98d8d7facdb",
+  "prompts": {},
+  "sessions": {
+    "s_702f83c74faf3c": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "96dbc71b-c96f-467e-b6a5-7f0a45615043",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_073d2620f17a30": 1,
+    "t_092f474d0e2997": 1,
+    "t_115db2d40868de": 1,
+    "t_1fa40ad9afd6ee": 1,
+    "t_210eaf213ec80f": 1,
+    "t_319d9bdbbb38b3": 1,
+    "t_34ae991436880c": 1,
+    "t_3c0c823da0c31c": 1,
+    "t_4153376c0a265a": 1,
+    "t_43055a09c2f98f": 1,
+    "t_460189867cf21b": 1,
+    "t_4b3c26d00be366": 1,
+    "t_4dd7c8c9fcddd2": 1,
+    "t_4f358c6ed0912e": 1,
+    "t_5efb312686c6ef": 1,
+    "t_62921d3c9a7bff": 1,
+    "t_63aebb764f6d24": 1,
+    "t_645d4d9870d230": 1,
+    "t_6fdcd71e1a65a7": 1,
+    "t_771fbe9b168f96": 1,
+    "t_845a980f453f68": 1,
+    "t_9630085acb9241": 1,
+    "t_97f3c1da6a3b55": 1,
+    "t_a3da1b12baeae9": 1,
+    "t_b5e2c5dc4bfdc3": 1,
+    "t_bda75117fbb819": 1,
+    "t_be69283e469387": 1,
+    "t_c2946ae7c2761c": 1,
+    "t_c96358af009093": 1,
+    "t_d10386ad157b59": 1,
+    "t_d1b76045fb9ed5": 1,
+    "t_d82134a60b404e": 1,
+    "t_daa6b6540b5114": 1,
+    "t_dddc02633fc300": 1,
+    "t_e66819e7d9d415": 1,
+    "t_ebb4b4c271ff4b": 1,
+    "t_f4400f4232c9bf": 1,
+    "t_f48906246bbfb4": 1,
+    "t_f6871e870aae80": 1,
+    "t_f8efacdb23c0e8": 1,
+    "t_fec58f07c91590": 1
+  }
+}

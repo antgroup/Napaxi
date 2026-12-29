@@ -1,0 +1,27 @@
+crates/core/src/context/compaction.rs
+  s_1fa2b1e774151a::t_beae90e2f3893e 369-461,463
+  s_1fa2b1e774151a::t_80e76a807849ec 9,13,31-65
+  s_1fa2b1e774151a::t_eee672f9a34e19 127-130
+  s_1fa2b1e774151a::t_8bc8695b5ea4d3 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "18634cfa248e9be130756cef8f1ba262fe8b4c60",
+  "prompts": {},
+  "sessions": {
+    "s_1fa2b1e774151a": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "76513f68-1e78-4f4c-8824-438ad1568cc6",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_80e76a807849ec": 1,
+    "t_beae90e2f3893e": 1,
+    "t_eee672f9a34e19": 1
+  }
+}

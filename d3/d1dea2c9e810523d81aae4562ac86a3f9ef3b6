@@ -1,0 +1,124 @@
+crates/core/src/workspace/search.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 20
+crates/core/src/mcp/mod.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 26-27
+crates/core/src/runtime/handle.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 52,148
+crates/core/src/runtime/tool_context.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 27,171,185
+crates/core/src/skills/curator.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 104
+crates/core/src/skills/status.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 14,16,18,20,22,24,26,28,30,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,70,107,109,111,113,115,117,119,271,279,287,295
+crates/core/src/runtime/agents.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 15,31,41
+crates/core/src/evolution/pending_api.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 36,68,83,120,258
+crates/core/src/workspace/reseed.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 68
+crates/core/src/runtime/mod.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 28,30
+crates/core/src/skills/secrets.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 88,100
+crates/core/src/skills/install.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 28,245
+crates/core/src/workspace/files.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 28,65,119,181,202
+crates/core/src/skills/source_registry.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 15,17,19,24,26,28,30,32,34,36,38,40,45,47,49,51,53,55,57,208,216
+crates/core/src/storage/handles.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 27,40,48,56,61,71,76,86,94,107,115,128,140,154,162,170,178,186,194,202,210
+crates/core/src/skills/commands.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 18,20,22,24,29,31,33,35,37,39,41,43,54,56,58,60,62,67,69,71,73,75,77,79,81,83,85,107,139,210
+crates/core/src/group/handles.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 25,34,43,52,61,70,79,88,97,106,125,156,165
+crates/core/src/automation/handles.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 13,32,56,67,85,98,131,159,177
+crates/core/src/session/lifecycle.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 56,105,140,168,193,218
+crates/core/src/a2a/local.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 15,71,85,131,165,272,392,442,460
+crates/core/src/evolution/skill_consolidation.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 19,21,23,25,27,29,32,35,37,338
+crates/core/src/runtime/sessions.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 45,72,130
+crates/core/src/session/mutation.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 205
+crates/core/src/skills/catalog.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 204,217
+crates/core/src/a2a/mod.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 48,83,137,184,197,204,241,276,308,318,364
+crates/core/src/tools/registry/types.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 40,42,44,47,50
+crates/core/src/workspace/mod.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 27,99,135,149
+crates/core/src/skills/config.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 138,207,252
+crates/core/src/lib.rs
+  s_f47934a32e4574::t_807c4b7d1ca9bb 33-36
+  s_f47934a32e4574::t_1aa3187f20c8c5 51-55
+crates/core/src/error.rs
+  s_f47934a32e4574::t_12fa2900ce9c54 176-181,185-190,194-199
+  s_f47934a32e4574::t_e82363d67bd8ba 375-380
+crates/core/src/skills/remediation.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 10,12,14,19,21,23,25,27,29,31,33,35,135,148,162
+crates/core/src/capabilities/scenarios.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 24,26
+crates/core/src/tools/registry/pending.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 82
+crates/core/src/workspace/prompt.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 42
+crates/core/src/channel/mod.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 876,885,894,903,913,922,931,940,949,959,969,983,992
+crates/core/src/runtime/capability_api.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 44,74
+crates/core/src/skills/lifecycle.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 31,45,64,104,120,140,161,177,238
+crates/core/src/session/history.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 25,129
+crates/core/src/capabilities/hooks.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 14
+crates/core/src/channel_agent/mod.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 416,427,437,447,462,472
+crates/core/src/agents/mod.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 81,106,127,158,182,201,218
+crates/core/src/skills/snapshots.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 16,18,20,33,35,37,39,41,43,45,47,49,51,156,169
+crates/core/src/skills/types.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 12,15,17,19,24,26,28,30,33,36,39,41,43,45,48,51,54,56,58,84,86,88,90,92,94,99,101,103,105,107,109,112,114
+crates/core/src/workspace/journal.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 60,80
+crates/core/src/mcp/handles.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 8,23,38,53,62,71,80,89
+crates/core/src/automation/runner.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 28
+crates/core/src/runtime/messaging.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 75,105,135,222,254
+crates/core/src/types/mobile.rs
+  s_f47934a32e4574::t_c5abf275c9b49f 12,18,20,22,28,360,369,378,391,400,411,422,427,432,437,442,451,462,473,475,488,493,501,510,521,523,528,530,545,552,561,568,577,584,591,608,615,622,632,637,644
+  s_f47934a32e4574::t_ce2138bb72e080 362,364,366,371,373,375,380,382,384,386,388,393,395,397,402,404,406,408,413,415,417,419,424,429,434,439,444,446,448,453,455,457,459,464,466,468,470,477,479,481,483,485,490,495,498,503,505,507,512,514,516,518,525,532,534,542,547,549,554,556,558,563,565,570,572,574,579,581,586,588,593,595,597,599,601,603,605,610,612,617,619,624,626,629,634,639,641
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "d3d1dea2c9e810523d81aae4562ac86a3f9ef3b6",
+  "prompts": {},
+  "sessions": {
+    "s_f47934a32e4574": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "890bea90-2194-4bbd-adf1-78ad30d7ea74",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_12fa2900ce9c54": 1,
+    "t_1aa3187f20c8c5": 1,
+    "t_807c4b7d1ca9bb": 1,
+    "t_c5abf275c9b49f": 1,
+    "t_ce2138bb72e080": 1,
+    "t_e82363d67bd8ba": 1
+  }
+}

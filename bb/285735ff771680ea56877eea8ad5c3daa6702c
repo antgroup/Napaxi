@@ -1,0 +1,22 @@
+crates/core/src/llm/http.rs
+  s_374121e65b47d9::t_4365d9358713d7 81-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "bb285735ff771680ea56877eea8ad5c3daa6702c",
+  "prompts": {},
+  "sessions": {
+    "s_374121e65b47d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bd4b2ca6-fab5-4f9a-9212-fe53ec59514a",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_4365d9358713d7": 1
+  }
+}

@@ -1,0 +1,33 @@
+crates/core/src/llm/openai_compatible.rs
+  s_6dae3b80e8baa0::t_db83943f7bae6a 439,494
+  s_6dae3b80e8baa0::t_6499f3945219d1 82,161
+crates/features/evolution/src/error.rs
+  s_6dae3b80e8baa0::t_337a57c158b44a 137-140
+crates/core/src/llm/http.rs
+  s_6dae3b80e8baa0::t_d2ae7c4a93a468 30,39,48-52,56-60
+crates/core/src/llm/anthropic.rs
+  s_6dae3b80e8baa0::t_0f82ea1e361f34 67,110
+  s_6dae3b80e8baa0::t_0a436fbbcf43e1 304,364
+crates/core/src/llm/gemini.rs
+  s_6dae3b80e8baa0::t_0bf3c2d2b2c63f 289,349
+  s_6dae3b80e8baa0::t_116a3f25bf70b5 38,84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "597aa1be43ea6e1ad688b25b11013de1390a4627",
+  "prompts": {},
+  "sessions": {
+    "s_6dae3b80e8baa0": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "d72e5a04-5591-426c-9912-4638ee1873e4",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_337a57c158b44a": 1
+  }
+}

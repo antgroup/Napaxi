@@ -1,0 +1,54 @@
+crates/core/src/automation/store.rs
+  s_cf0fda77c859b1::t_73e9cf90c6ab32 12,16-21,23-28
+  s_cf0fda77c859b1::t_f3c6ac5b3dccdb 205-207,213-219,230-239,241,243-245,247-263
+  s_cf0fda77c859b1::t_ad7c343b1c2170 246
+  s_cf0fda77c859b1::t_c9220034498353 142-143
+  s_cf0fda77c859b1::t_3c84ac019833a0 208-212,220-229,240,242
+  s_cf0fda77c859b1::t_aafc1c206a162a 22
+  s_547f8d17216394::t_61bad022137538 29
+crates/core/src/automation/tests.rs
+  s_cf0fda77c859b1::t_b0f54551fdfd43 311-314,316-318
+  s_cf0fda77c859b1::t_b4a23e76bd3623 225-310,315,319-321
+  s_cf0fda77c859b1::t_8577c7123441e5 16-18
+  s_cf0fda77c859b1::t_72aff2b35ff483 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "2adf862781d60b7625c0babd7e2f12c867af05ae",
+  "prompts": {},
+  "sessions": {
+    "s_547f8d17216394": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "842c2c12-457b-47d1-98b5-e1945c13bde0",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    },
+    "s_cf0fda77c859b1": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "587fcd3c-ad70-4b35-b89a-61e32dcc9972",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_34790a03255c70": 1,
+    "t_3c84ac019833a0": 1,
+    "t_72aff2b35ff483": 1,
+    "t_73e9cf90c6ab32": 1,
+    "t_8093cd9754c16a": 1,
+    "t_8577c7123441e5": 1,
+    "t_a0222625f720f0": 1,
+    "t_aafc1c206a162a": 1,
+    "t_ad7c343b1c2170": 1,
+    "t_b0f54551fdfd43": 1,
+    "t_b4a23e76bd3623": 1,
+    "t_b90929a5706e46": 1,
+    "t_c9220034498353": 1,
+    "t_f3c6ac5b3dccdb": 1
+  }
+}

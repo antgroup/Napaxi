@@ -1,0 +1,256 @@
+crates/core/src/llm/tests.rs
+  s_cb26f2abc37251::t_ba75ccc7cc6051 1
+crates/core/src/tools/loop/tests/skill_protocol.rs
+  s_cb26f2abc37251::t_419b7a3d927fa7 1
+crates/core/src/capabilities/tests/policy_hook_tests.rs
+  s_cb26f2abc37251::t_57d2f376a0c526 1
+crates/core/src/tools/loop/tests.rs
+  s_cb26f2abc37251::t_951b0cb02231a2 1
+crates/core/src/llm/usage.rs
+  s_cb26f2abc37251::t_ad3f7c4269eb68 1
+crates/core/src/turn/attachments.rs
+  s_cb26f2abc37251::t_fb0c34e56e5fab 1
+crates/core/src/channel_agent/media.rs
+  s_cb26f2abc37251::t_1f2d57db1161ee 1
+crates/core/src/llm/messages.rs
+  s_cb26f2abc37251::t_ea2a7368b4ca8a 1
+crates/core/src/turn/tests/lifecycle.rs
+  s_cb26f2abc37251::t_9ac26156846bec 1
+crates/core/src/tools/loop/runtime_tests.rs
+  s_cb26f2abc37251::t_edd30c7f44e747 1
+crates/core/src/llm/anthropic.rs
+  s_cb26f2abc37251::t_313af6590b4b40 1
+crates/core/src/skills/tests/install.rs
+  s_cb26f2abc37251::t_fe35abb1f556cb 1
+crates/core/src/tools/loop/tests/limits_trace_execution.rs
+  s_cb26f2abc37251::t_062103f25ef9d8 1
+crates/features/skills/src/error.rs
+  s_cb26f2abc37251::t_52e52f34be6ab1 1-13,15-180
+  s_cb26f2abc37251::t_2fb201495e8356 14
+crates/core/src/llm/gemini.rs
+  s_cb26f2abc37251::t_e8eed3c12869de 1
+crates/core/src/evolution/executor.rs
+  s_cb26f2abc37251::t_89a28a9042dffc 1
+crates/core/src/capabilities/tests/registry.rs
+  s_cb26f2abc37251::t_29c9608e98164e 1
+crates/core/src/llm/openai_compatible.rs
+  s_cb26f2abc37251::t_1c36ba7f8c576e 1
+crates/core/src/channel/tests.rs
+  s_cb26f2abc37251::t_f8c733cfb923ae 1
+crates/core/src/mcp/headers.rs
+  s_cb26f2abc37251::t_39a7fe86aa8451 1
+crates/core/src/tools/loop/limits.rs
+  s_cb26f2abc37251::t_57f58267fb2f58 1
+crates/core/src/llm/sse.rs
+  s_cb26f2abc37251::t_b82802d30b10eb 1
+crates/core/src/tools/loop/descriptors.rs
+  s_cb26f2abc37251::t_6c82499b6ccf3c 1
+packages/api_bridge/c_api/mod.rs
+  s_cb26f2abc37251::t_0513592753d3a6 8,193-196
+crates/core/src/a2a/tests/capability_gating.rs
+  s_cb26f2abc37251::t_a99a8437dfa955 1
+crates/core/src/platform/android_assets.rs
+  s_cb26f2abc37251::t_c72a12f1df3c02 1
+crates/core/src/mcp/tests/mod.rs
+  s_cb26f2abc37251::t_ce8ed348742f9d 1
+crates/core/src/channel_agent/tests.rs
+  s_cb26f2abc37251::t_56c11f67b58e02 1
+crates/core/src/llm/provider.rs
+  s_cb26f2abc37251::t_fc0797eb63960c 1
+crates/core/src/tools/loop/execution.rs
+  s_cb26f2abc37251::t_79292d0abe1537 1
+crates/core/src/tools/loop/tests/cancel_panic.rs
+  s_cb26f2abc37251::t_2aa9afffd482b5 1
+crates/core/src/platform/android_linux_env/pty.rs
+  s_cb26f2abc37251::t_c525edced03cec 1
+crates/core/src/skills/tests/prompt_session.rs
+  s_cb26f2abc37251::t_7d10f12d3c8956 1
+crates/core/src/mcp/transport.rs
+  s_cb26f2abc37251::t_ef14fa3415e7f6 1
+crates/core/src/turn/prepare.rs
+  s_cb26f2abc37251::t_8e07c91ed720a2 1
+crates/core/src/llm/tool_schema.rs
+  s_cb26f2abc37251::t_ecacede94d4215 1
+crates/core/src/evolution/skill_consolidation.rs
+  s_cb26f2abc37251::t_34284170e93faa 1
+crates/core/src/evolution/queue.rs
+  s_cb26f2abc37251::t_b38a9bc11aecd4 1
+crates/core/src/channel/qqbot/gateway_tests.rs
+  s_cb26f2abc37251::t_c096601fadce31 1
+crates/core/src/evolution/pending_api.rs
+  s_cb26f2abc37251::t_afa77c5326bb76 1
+crates/core/src/a2a/local.rs
+  s_cb26f2abc37251::t_84a5a434fcc0db 1
+crates/core/src/a2a/tests/task_lifecycle.rs
+  s_cb26f2abc37251::t_44b808f57c45cd 1
+crates/core/src/llm/sse/tests.rs
+  s_cb26f2abc37251::t_319cb4815b41ca 1
+crates/core/src/mcp/store.rs
+  s_cb26f2abc37251::t_d5a26dab636112 1
+crates/core/src/storage/atomic.rs
+  s_cb26f2abc37251::t_abee21d1fdbf84 1
+crates/core/src/turn/diagnostics.rs
+  s_cb26f2abc37251::t_93947f664b4796 1
+crates/core/src/tools/loop/trace.rs
+  s_cb26f2abc37251::t_b961129064ed52 1
+crates/core/src/turn/tests/mod.rs
+  s_cb26f2abc37251::t_1c1c2b695e9ba6 1
+crates/core/src/a2a/tests/common.rs
+  s_cb26f2abc37251::t_0e4c480ee7042a 1
+crates/core/src/channel/qqbot/tests.rs
+  s_cb26f2abc37251::t_5486b6032759cf 1
+crates/core/src/mcp/tool_descriptor.rs
+  s_cb26f2abc37251::t_1b094216ac64b9 1
+crates/core/src/runtime/handle.rs
+  s_cb26f2abc37251::t_221da159ebb3d7 83-86,132-135
+crates/core/src/tools/loop/types.rs
+  s_cb26f2abc37251::t_9533820a1a6bee 1
+crates/core/src/session/tests.rs
+  s_cb26f2abc37251::t_047bf82ec95b84 1
+crates/core/src/turn/tests/common.rs
+  s_cb26f2abc37251::t_beebc9d15fc192 1
+crates/core/src/turn/tests/prompt.rs
+  s_cb26f2abc37251::t_6241dd7b91bcb2 1
+crates/core/src/platform/ios_ish_env.rs
+  s_cb26f2abc37251::t_ff8d178abad8b3 1
+crates/core/src/turn/tests/cancelled.rs
+  s_cb26f2abc37251::t_3b81a9d712ceb3 1
+crates/core/src/skills/secrets.rs
+  s_cb26f2abc37251::t_221da159ebb3d7 176,224-229,304-306
+crates/core/src/automation/runner.rs
+  s_cb26f2abc37251::t_221da159ebb3d7 559,596,601,784-787,803-806,822-825,841-844
+crates/core/src/capabilities/tests/provider_admission_tests.rs
+  s_cb26f2abc37251::t_c6bed76d5c7f98 1
+crates/core/src/turn/finalize.rs
+  s_cb26f2abc37251::t_f22035f5d0434a 1
+crates/core/src/channel_agent/state.rs
+  s_cb26f2abc37251::t_418a5ce416ddc5 1
+crates/core/src/a2a/tests/signing.rs
+  s_cb26f2abc37251::t_0d1b7cdc32e49a 1
+crates/core/src/capabilities/tests/admission_decision_tests.rs
+  s_cb26f2abc37251::t_7955be633c5862 1
+crates/features/skills/src/lib.rs
+  s_cb26f2abc37251::t_4b186f19d96a48 46
+  s_cb26f2abc37251::t_01c8de2267f7f4 70
+crates/core/src/mcp/oauth.rs
+  s_cb26f2abc37251::t_5debad2e6b0fca 206-208,218-219
+  s_cb26f2abc37251::t_f89f57f07bf0b9 209-214
+  s_cb26f2abc37251::t_db55c60dc70c15 1
+  s_cb26f2abc37251::t_221da159ebb3d7 215-217,913-915,921-923
+  s_cb26f2abc37251::t_4cb8466f1936c0 237
+crates/core/src/evolution/review.rs
+  s_cb26f2abc37251::t_a6af1b9fcb31c0 1
+crates/core/src/turn/history.rs
+  s_cb26f2abc37251::t_5c4490804bf29b 1
+crates/core/src/a2a/tests/mod.rs
+  s_cb26f2abc37251::t_df7137416f87e6 1
+crates/core/src/evolution/store.rs
+  s_cb26f2abc37251::t_d832d86afe908d 1
+crates/core/src/skills/tests/status_config.rs
+  s_cb26f2abc37251::t_a152ce4521fe9f 1
+crates/core/src/turn/prompt.rs
+  s_cb26f2abc37251::t_1c0afe354521ee 1
+crates/core/src/channel_agent/text.rs
+  s_cb26f2abc37251::t_8444e3d1d27152 1
+crates/core/src/a2a/tests/peer_session.rs
+  s_cb26f2abc37251::t_c6fff0c421bcac 1
+crates/core/src/a2a/tests/progress_result.rs
+  s_cb26f2abc37251::t_1298607f26df4a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1d1f9ec9a7a16f69d07b61c3ed6dbca063dfe59e",
+  "prompts": {},
+  "sessions": {
+    "s_cb26f2abc37251": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "81c64d3e-995c-42f1-a345-c4270610eb81",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_01c8de2267f7f4": 1,
+    "t_047bf82ec95b84": 1,
+    "t_0513592753d3a6": 1,
+    "t_062103f25ef9d8": 1,
+    "t_07b65c39a522e2": 1,
+    "t_0d1b7cdc32e49a": 1,
+    "t_0e4c480ee7042a": 1,
+    "t_1b094216ac64b9": 1,
+    "t_1c0afe354521ee": 1,
+    "t_1c1c2b695e9ba6": 1,
+    "t_1c36ba7f8c576e": 1,
+    "t_1f2d57db1161ee": 1,
+    "t_221da159ebb3d7": 1,
+    "t_29c9608e98164e": 1,
+    "t_2aa9afffd482b5": 1,
+    "t_2fb201495e8356": 1,
+    "t_313af6590b4b40": 1,
+    "t_319cb4815b41ca": 1,
+    "t_34284170e93faa": 1,
+    "t_39a7fe86aa8451": 1,
+    "t_3b81a9d712ceb3": 1,
+    "t_418a5ce416ddc5": 1,
+    "t_419b7a3d927fa7": 1,
+    "t_44b808f57c45cd": 1,
+    "t_4b186f19d96a48": 1,
+    "t_4cb8466f1936c0": 1,
+    "t_52e52f34be6ab1": 1,
+    "t_5486b6032759cf": 1,
+    "t_56c11f67b58e02": 1,
+    "t_57d2f376a0c526": 1,
+    "t_57f58267fb2f58": 1,
+    "t_5c4490804bf29b": 1,
+    "t_5debad2e6b0fca": 1,
+    "t_6241dd7b91bcb2": 1,
+    "t_6c82499b6ccf3c": 1,
+    "t_72c323903b4f08": 1,
+    "t_79292d0abe1537": 1,
+    "t_7955be633c5862": 1,
+    "t_7d10f12d3c8956": 1,
+    "t_8444e3d1d27152": 1,
+    "t_84a5a434fcc0db": 1,
+    "t_89a28a9042dffc": 1,
+    "t_8e07c91ed720a2": 1,
+    "t_93947f664b4796": 1,
+    "t_951b0cb02231a2": 1,
+    "t_9533820a1a6bee": 1,
+    "t_9ac26156846bec": 1,
+    "t_a152ce4521fe9f": 1,
+    "t_a6af1b9fcb31c0": 1,
+    "t_a99a8437dfa955": 1,
+    "t_abee21d1fdbf84": 1,
+    "t_ad3f7c4269eb68": 1,
+    "t_afa77c5326bb76": 1,
+    "t_b38a9bc11aecd4": 1,
+    "t_b82802d30b10eb": 1,
+    "t_b961129064ed52": 1,
+    "t_ba75ccc7cc6051": 1,
+    "t_beebc9d15fc192": 1,
+    "t_c096601fadce31": 1,
+    "t_c525edced03cec": 1,
+    "t_c6bed76d5c7f98": 1,
+    "t_c72a12f1df3c02": 1,
+    "t_ce8ed348742f9d": 1,
+    "t_d5a26dab636112": 1,
+    "t_d832d86afe908d": 1,
+    "t_db55c60dc70c15": 1,
+    "t_df7137416f87e6": 1,
+    "t_e8eed3c12869de": 1,
+    "t_ea2a7368b4ca8a": 1,
+    "t_ecacede94d4215": 1,
+    "t_edd30c7f44e747": 1,
+    "t_ef14fa3415e7f6": 1,
+    "t_f22035f5d0434a": 1,
+    "t_f89f57f07bf0b9": 1,
+    "t_f8c733cfb923ae": 1,
+    "t_fb0c34e56e5fab": 1,
+    "t_fc0797eb63960c": 1,
+    "t_fe35abb1f556cb": 1,
+    "t_ff8d178abad8b3": 1
+  }
+}

@@ -1,0 +1,41 @@
+crates/core/src/storage/attachments.rs
+  s_c497b13e028965::t_8f798a2784f912 69
+  s_c497b13e028965::t_f4464004893581 121-123
+  s_c497b13e028965::t_f640c6207ea0fc 96
+  s_c497b13e028965::t_2dd9635d32bb12 158-159
+  s_c497b13e028965::t_4682c2e7064daa 12,20-32
+  s_c497b13e028965::t_e6615614d792af 77
+  s_c497b13e028965::t_0db5a9ae4cb1c4 33-34
+crates/core/src/storage/tests.rs
+  s_c497b13e028965::t_8c6e46db538e02 345-351,363-397
+  s_c497b13e028965::t_8d6bc496727b4b 101,106,108-109,208,264
+crates/core/src/api/file_bridge.rs
+  s_c497b13e028965::t_37b06fff883e8c 140,142,145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "aa94f19d6d5375755da524e2f59a9b367491165a",
+  "prompts": {},
+  "sessions": {
+    "s_c497b13e028965": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79f64738-b176-44bf-ac87-356bb6dfdf06",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2dd9635d32bb12": 1,
+    "t_37b06fff883e8c": 1,
+    "t_4682c2e7064daa": 1,
+    "t_8c6e46db538e02": 1,
+    "t_8d6bc496727b4b": 1,
+    "t_8f798a2784f912": 1,
+    "t_e6615614d792af": 1,
+    "t_f4464004893581": 1,
+    "t_f640c6207ea0fc": 1
+  }
+}

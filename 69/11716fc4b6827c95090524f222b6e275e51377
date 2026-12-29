@@ -1,0 +1,45 @@
+crates/core/src/turn/finalize.rs
+  s_24b04357be52e3::t_a882499e3c72d1 154-158
+  s_24b04357be52e3::t_2ad08884a528e5 85,91-95,99,109-113,118,120-125
+  s_24b04357be52e3::t_2b9663de6b2c85 184
+  s_24b04357be52e3::t_7d037c6e5b46f4 201-205
+  s_24b04357be52e3::t_3d773aa5a008e7 1-2
+crates/core/src/turn/orchestration/streaming.rs
+  s_24b04357be52e3::t_dfc8e2cb40738c 489-497
+crates/core/src/turn/prepare.rs
+  s_24b04357be52e3::t_63488609dabdfe 130,144-148
+  s_24b04357be52e3::t_ce65cea8a128e2 152,154-159
+  s_24b04357be52e3::t_de8bdc3b215082 182-186
+  s_24b04357be52e3::t_4a4742b1f57eba 2
+  s_24b04357be52e3::t_210e124db8e8dc 287,289-294,317-321
+crates/core/src/turn/mod.rs
+  s_24b04357be52e3::t_f8b9506bc022f5 88-119
+  s_24b04357be52e3::t_ef381afc703c9d 168-178
+crates/core/src/turn/diagnostics.rs
+  s_24b04357be52e3::t_a1386ba06ba136 16-21,28,38-62,69-72,100-101,131,147-199,208-218,228-229,232,234-249,262,270-275,281-282,315,338-339,359-372,387-394,396
+  s_24b04357be52e3::t_f29622bf6f4184 395,397
+crates/features/evolution/src/error.rs
+  s_24b04357be52e3::t_d7e75b7c3e140b 137-140
+crates/core/src/turn/tests/common.rs
+  s_24b04357be52e3::t_573b5dcf61108b 145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6911716fc4b6827c95090524f222b6e275e51377",
+  "prompts": {},
+  "sessions": {
+    "s_24b04357be52e3": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "170dce24-c406-48a9-8281-efcad7cc0003",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_9d8f1027909bf1": 1,
+    "t_d7e75b7c3e140b": 1
+  }
+}

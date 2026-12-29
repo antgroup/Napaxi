@@ -1,0 +1,26 @@
+crates/core/src/llm/sse/retry.rs
+  s_8f8379dedb7e7e::t_eade1a083e6749 15
+crates/features/evolution/src/lib.rs
+  s_8f8379dedb7e7e::t_28eabb56f2402e 125,149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "32d7d9bfcf3923fbb70558cd202d4a87d1b4d56a",
+  "prompts": {},
+  "sessions": {
+    "s_8f8379dedb7e7e": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "0991226d-800a-4cb2-8fb3-ce54e9986ca3",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2189def6f7b680": 1,
+    "t_28eabb56f2402e": 1,
+    "t_eade1a083e6749": 1
+  }
+}

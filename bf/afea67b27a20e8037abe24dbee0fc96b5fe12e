@@ -1,0 +1,22 @@
+crates/features/skills/src/catalog/mod.rs
+  s_0d3ece81a9892b::t_d14bade3857ed7 350-365,369,378-388,390-402
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bfafea67b27a20e8037abe24dbee0fc96b5fe12e",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_d14bade3857ed7": 2
+  }
+}

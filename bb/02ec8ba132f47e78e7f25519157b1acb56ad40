@@ -1,0 +1,24 @@
+crates/core/src/tools/web_search.rs
+  s_0d3ece81a9892b::t_71481364921657 16-19
+  s_0d3ece81a9892b::t_aa7780afec6685 230-236,241-246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bb02ec8ba132f47e78e7f25519157b1acb56ad40",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_71481364921657": 2,
+    "t_aa7780afec6685": 2
+  }
+}

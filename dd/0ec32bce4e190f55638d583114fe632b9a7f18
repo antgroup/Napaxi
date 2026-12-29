@@ -1,0 +1,23 @@
+crates/core/src/error.rs
+  s_f1e9ee1fee3eab::t_0eb61722318112 499-853
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dd0ec32bce4e190f55638d583114fe632b9a7f18",
+  "prompts": {},
+  "sessions": {
+    "s_f1e9ee1fee3eab": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "8e3af03b-f2f6-49c7-bb34-80c488d65fe0",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0eb61722318112": 1,
+    "t_4d73b648c4a731": 1
+  }
+}

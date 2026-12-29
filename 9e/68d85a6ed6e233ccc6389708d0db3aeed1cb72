@@ -1,0 +1,24 @@
+crates/core/src/turn/diagnostics.rs
+  s_0d3ece81a9892b::t_1fd48237755f1e 289-290
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e68d85a6ed6e233ccc6389708d0db3aeed1cb72",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1fd48237755f1e": 2,
+    "t_2f8243fa23a5b6": 2,
+    "t_e56ac89ba34ca4": 2
+  }
+}

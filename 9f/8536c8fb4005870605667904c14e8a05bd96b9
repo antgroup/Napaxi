@@ -1,0 +1,28 @@
+crates/core/src/storage/bridge.rs
+  s_bed514e0fb45d9::t_19e1ade44a782c 409
+  s_bed514e0fb45d9::t_e01053340803a2 414-416,425-427
+  s_bed514e0fb45d9::t_afe6db5a36e4b4 157-162,164-169,174,176-194,196-199
+  s_bed514e0fb45d9::t_b0b79674617b81 394-408,410-413,417-424,428-430
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "9f8536c8fb4005870605667904c14e8a05bd96b9",
+  "prompts": {},
+  "sessions": {
+    "s_bed514e0fb45d9": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "7c7913e7-9d69-493a-8e89-dd63e30bad12",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_19e1ade44a782c": 2,
+    "t_afe6db5a36e4b4": 2,
+    "t_b0b79674617b81": 2,
+    "t_e01053340803a2": 2
+  }
+}

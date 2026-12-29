@@ -1,0 +1,46 @@
+crates/core/src/llm/dispatch.rs
+  s_4b876bdd159ac7::t_14c9ae44d82c5d 175-183,185-194,196-236,240-244,287-295,297-306,308-349,353-357
+  s_4b876bdd159ac7::t_82832f98cbaf8f 14
+  s_4b876bdd159ac7::t_012b759d373bc2 369-376,439
+  s_4b876bdd159ac7::t_0c6dc2e649977b 195,307
+crates/core/src/llm/fallback.rs
+  s_4b876bdd159ac7::t_81bf7424837b85 48
+  s_4b876bdd159ac7::t_28a4419ae7e1e1 120-126
+  s_4b876bdd159ac7::t_73ef9bcb6c7763 19
+  s_4b876bdd159ac7::t_b41c23943e7dd5 80-83
+crates/core/src/llm/mod.rs
+  s_4b876bdd159ac7::t_644c0c14d3a2c5 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "082a88f1fa271a1b34af5d3b32ce36f9b46005a5",
+  "prompts": {},
+  "sessions": {
+    "s_4b876bdd159ac7": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4a3af846-08c6-4eb5-8362-7de5b021643c",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_012b759d373bc2": 1,
+    "t_0c6dc2e649977b": 1,
+    "t_14c9ae44d82c5d": 1,
+    "t_28a4419ae7e1e1": 1,
+    "t_644c0c14d3a2c5": 1,
+    "t_73e82fc1301579": 1,
+    "t_73ef9bcb6c7763": 1,
+    "t_7942145ac6e2b2": 1,
+    "t_81bf7424837b85": 1,
+    "t_82832f98cbaf8f": 1,
+    "t_9c8937abd7e225": 1,
+    "t_b41c23943e7dd5": 1,
+    "t_c1a70546cc4835": 1,
+    "t_d6e5bffc884873": 1,
+    "t_ed1fc9595f95ed": 1
+  }
+}

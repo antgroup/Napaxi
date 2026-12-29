@@ -1,0 +1,29 @@
+crates/core/src/skills/catalog.rs
+  s_bed514e0fb45d9::t_0aca86865047e1 231-239,241
+crates/core/src/skills/install.rs
+  s_bed514e0fb45d9::t_11c462b8efb68a 252-259,264-280
+crates/core/src/skills/tests/status_config.rs
+  s_bed514e0fb45d9::t_959975f3778bbe 475-490
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "060d73b6bb57f18566440b41c4d91a0356095275",
+  "prompts": {},
+  "sessions": {
+    "s_bed514e0fb45d9": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "7c7913e7-9d69-493a-8e89-dd63e30bad12",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0aca86865047e1": 2,
+    "t_11c462b8efb68a": 2,
+    "t_959975f3778bbe": 2,
+    "t_ff488ea32bc6b0": 2
+  }
+}

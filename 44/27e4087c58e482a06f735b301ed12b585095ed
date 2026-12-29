@@ -1,0 +1,110 @@
+crates/core/src/agent_definitions.rs
+  s_f1e9ee1fee3eab::t_8dbdde836897a5 532-535
+crates/core/src/evolution/store.rs
+  s_f1e9ee1fee3eab::t_812cd5e08f3da4 38-44
+  s_f1e9ee1fee3eab::t_98b49a573f464b 99-105
+  s_f1e9ee1fee3eab::t_7f1493045b1621 31
+  s_f1e9ee1fee3eab::t_b641627f61733a 240-246
+  s_f1e9ee1fee3eab::t_2722f640a82789 28-30,32-34
+crates/core/src/skills/config.rs
+  s_f1e9ee1fee3eab::t_825f71b5378b2c 99-102
+crates/core/src/channel_agent/mod.rs
+  s_f1e9ee1fee3eab::t_1c8248fe77f3a9 489-492
+  s_f1e9ee1fee3eab::t_78c46aa6901cbf 150-153
+crates/core/src/agent_engine/mod.rs
+  s_f1e9ee1fee3eab::t_9acfe61c117145 524-527
+crates/core/src/mcp/store.rs
+  s_f1e9ee1fee3eab::t_191a62eb63ce4c 29-32
+  s_f1e9ee1fee3eab::t_a87f7edea86cb7 88-91
+crates/core/src/channel/qqbot/gateway.rs
+  s_f1e9ee1fee3eab::t_ebe78cda0278df 88-95
+  s_f1e9ee1fee3eab::t_3dd728ae0e89cc 234-237
+crates/core/src/skills/session.rs
+  s_f1e9ee1fee3eab::t_55a0be69e32196 79-82
+crates/core/src/context/mod.rs
+  s_f1e9ee1fee3eab::t_0d4cee0e596bb4 494-497
+  s_f1e9ee1fee3eab::t_36b56279c53549 779-782
+crates/core/src/agent_runtime/runs.rs
+  s_f1e9ee1fee3eab::t_a914d7fa1931ed 176-179
+crates/core/src/storage/attachments.rs
+  s_f1e9ee1fee3eab::t_e8bb03de36268a 28-31
+  s_f1e9ee1fee3eab::t_bebebc396eba8a 152-155
+crates/core/src/skills/usage.rs
+  s_f1e9ee1fee3eab::t_b1c49d5a6429c9 28-31
+crates/core/src/group/coordinator.rs
+  s_f1e9ee1fee3eab::t_b83d4cd495b00a 21-24
+  s_f1e9ee1fee3eab::t_c885b2cfe1df44 126-129
+crates/core/src/agents/mod.rs
+  s_f1e9ee1fee3eab::t_7b71425779d884 38-41
+crates/core/src/channel/mod.rs
+  s_f1e9ee1fee3eab::t_108108bc1b985d 192-195
+crates/core/src/capabilities/scenarios.rs
+  s_f1e9ee1fee3eab::t_ccb7d1b1818ec0 771-774
+crates/core/src/group/state.rs
+  s_f1e9ee1fee3eab::t_26a45c77507215 24-27
+crates/core/src/a2a/store.rs
+  s_f1e9ee1fee3eab::t_6d81a8f443fa05 45-53
+  s_f1e9ee1fee3eab::t_e65b5bd04496e4 143-151
+  s_f1e9ee1fee3eab::t_5e3a08f5acc003 21-27
+crates/core/src/automation/store.rs
+  s_f1e9ee1fee3eab::t_e989f919448ff8 144-152
+crates/core/src/capabilities/resolve.rs
+  s_f1e9ee1fee3eab::t_3c2965ddb85764 294-297
+crates/core/src/turn/diagnostics.rs
+  s_f1e9ee1fee3eab::t_1cb73cb6ca736d 274-280
+crates/core/src/skills/source_registry.rs
+  s_f1e9ee1fee3eab::t_3aa7bb38bb19ad 209-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4427e4087c58e482a06f735b301ed12b585095ed",
+  "prompts": {},
+  "sessions": {
+    "s_f1e9ee1fee3eab": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "8e3af03b-f2f6-49c7-bb34-80c488d65fe0",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0d4cee0e596bb4": 1,
+    "t_108108bc1b985d": 1,
+    "t_191a62eb63ce4c": 1,
+    "t_1c8248fe77f3a9": 1,
+    "t_1cb73cb6ca736d": 1,
+    "t_26a45c77507215": 1,
+    "t_2722f640a82789": 1,
+    "t_36b56279c53549": 1,
+    "t_3aa7bb38bb19ad": 1,
+    "t_3c2965ddb85764": 1,
+    "t_3dd728ae0e89cc": 1,
+    "t_55a0be69e32196": 1,
+    "t_5e3a08f5acc003": 1,
+    "t_6d81a8f443fa05": 1,
+    "t_78c46aa6901cbf": 1,
+    "t_7b71425779d884": 1,
+    "t_7f1493045b1621": 1,
+    "t_812cd5e08f3da4": 1,
+    "t_825f71b5378b2c": 1,
+    "t_8dbdde836897a5": 1,
+    "t_9360a9cb0416bc": 1,
+    "t_98b49a573f464b": 1,
+    "t_9acfe61c117145": 1,
+    "t_a87f7edea86cb7": 1,
+    "t_a914d7fa1931ed": 1,
+    "t_b1c49d5a6429c9": 1,
+    "t_b641627f61733a": 1,
+    "t_b83d4cd495b00a": 1,
+    "t_bebebc396eba8a": 1,
+    "t_c885b2cfe1df44": 1,
+    "t_ccb7d1b1818ec0": 1,
+    "t_e65b5bd04496e4": 1,
+    "t_e8bb03de36268a": 1,
+    "t_e989f919448ff8": 1,
+    "t_ebe78cda0278df": 1
+  }
+}

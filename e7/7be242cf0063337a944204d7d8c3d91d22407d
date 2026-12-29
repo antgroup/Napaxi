@@ -1,0 +1,24 @@
+crates/core/src/lib.rs
+  s_72d69d4191329a::t_614650fe25e913 41-44
+  s_72d69d4191329a::t_b997e4cc2d5f50 28-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e77be242cf0063337a944204d7d8c3d91d22407d",
+  "prompts": {},
+  "sessions": {
+    "s_72d69d4191329a": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4ed7e0f2-5ead-44e7-aa8b-93963e10fe5f",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_614650fe25e913": 1,
+    "t_b997e4cc2d5f50": 1
+  }
+}

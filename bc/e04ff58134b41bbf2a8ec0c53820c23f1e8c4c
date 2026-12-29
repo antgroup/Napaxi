@@ -1,0 +1,40 @@
+crates/core/src/crypto/mod.rs
+  s_187fbc93f220f9::t_c0a1b3c59f1057 23,28
+  s_187fbc93f220f9::t_e735b52317d1db 13-19
+  s_187fbc93f220f9::t_65a69856ede247 37-40,44-47,53-59,61-66
+  s_ad87c7552c99ef::t_6715d3be9c42eb 29
+crates/core/Cargo.toml
+  s_187fbc93f220f9::t_20c92c81020291 93
+Cargo.lock
+  s_ad87c7552c99ef::t_a3e6e6aaf9499a 999,1105,1515-1523,1742,1919,2389,2884,2922,2924,3189,3676,4402
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bce04ff58134b41bbf2a8ec0c53820c23f1e8c4c",
+  "prompts": {},
+  "sessions": {
+    "s_187fbc93f220f9": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "bfdebb2e-3880-4fe7-b9b3-fd2bc9bcc2df",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    },
+    "s_ad87c7552c99ef": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "16850dbc-ea77-4d0c-a32d-21ca5c9b6367",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_20c92c81020291": 1,
+    "t_65a69856ede247": 1,
+    "t_c0a1b3c59f1057": 1,
+    "t_e735b52317d1db": 1
+  }
+}

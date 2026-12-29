@@ -1,0 +1,42 @@
+crates/core/src/workspace/recall/worker.rs
+  s_1fa2b1e774151a::t_3c3a772cc57954 8-11,13,16,22-36,53-62,69-71,73-78,91-98,115-117,121-129
+crates/core/src/workspace/search.rs
+  s_1fa2b1e774151a::t_98ca98bf762507 45-47,53,55-62,64
+  s_1fa2b1e774151a::t_aced3b289e385f 3-4,13-14
+  s_1fa2b1e774151a::t_69bb0e37fd07aa 15
+crates/core/src/workspace/recall/mod.rs
+  s_1fa2b1e774151a::t_0e134515d1b1a8 263
+  s_1fa2b1e774151a::t_3d8f1250f32f34 27-29
+  s_1fa2b1e774151a::t_89ed55332cf672 8
+  s_1fa2b1e774151a::t_0aba56f257883d 257-262,264-270
+  s_1fa2b1e774151a::t_350f9ece44b673 37-39
+  s_1fa2b1e774151a::t_ef141bccc57803 104,106-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "25d863425e714594ed4d44cc92dcc57696ffb915",
+  "prompts": {},
+  "sessions": {
+    "s_1fa2b1e774151a": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "76513f68-1e78-4f4c-8824-438ad1568cc6",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0aba56f257883d": 1,
+    "t_0e134515d1b1a8": 1,
+    "t_350f9ece44b673": 1,
+    "t_3c3a772cc57954": 1,
+    "t_3d8f1250f32f34": 1,
+    "t_89ed55332cf672": 1,
+    "t_98ca98bf762507": 1,
+    "t_aced3b289e385f": 1,
+    "t_ef141bccc57803": 1,
+    "t_f1e4241076ef2d": 1
+  }
+}

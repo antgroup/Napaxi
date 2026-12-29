@@ -1,0 +1,42 @@
+crates/core/src/mcp/transport.rs
+  s_59c97e7ea1ac6b::t_2419b81f45a41b 422-438,441-445
+  s_59c97e7ea1ac6b::t_d96835a1df59a1 233
+  s_59c97e7ea1ac6b::t_618d47c84c9847 477-492,752,795
+  s_59c97e7ea1ac6b::t_0e431fe82faf8e 335
+  s_59c97e7ea1ac6b::t_007123a8627408 778-788
+  s_59c97e7ea1ac6b::t_960706bbb6dfa5 53-72
+  s_59c97e7ea1ac6b::t_7f1de3366d0c28 817-827
+  s_59c97e7ea1ac6b::t_8aa7ac0af63337 736-746,750-751,793-794
+  s_59c97e7ea1ac6b::t_9dc86f4efe1398 963-975
+  s_59c97e7ea1ac6b::t_d8c2beb93c3398 166
+  s_59c97e7ea1ac6b::t_75df39269c4660 753-754,792,796,830-834,976-980
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "b713ebee658fe8de62098f93f7ff3d05a65a7d91",
+  "prompts": {},
+  "sessions": {
+    "s_59c97e7ea1ac6b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9a84e2d-f060-4ab9-aa94-5de9b34899ba",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_007123a8627408": 1,
+    "t_0e431fe82faf8e": 1,
+    "t_2419b81f45a41b": 1,
+    "t_618d47c84c9847": 1,
+    "t_7f1de3366d0c28": 1,
+    "t_8aa7ac0af63337": 1,
+    "t_8b5f234511496d": 1,
+    "t_960706bbb6dfa5": 1,
+    "t_9dc86f4efe1398": 1,
+    "t_d8c2beb93c3398": 1,
+    "t_d96835a1df59a1": 1
+  }
+}

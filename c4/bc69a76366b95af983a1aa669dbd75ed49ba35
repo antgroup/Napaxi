@@ -1,0 +1,25 @@
+crates/features/skills/src/lib.rs
+  s_6dae3b80e8baa0::t_4b0a66441da4f3 43
+crates/features/evolution/src/lib.rs
+  s_6dae3b80e8baa0::t_79bb3ea8f82104 9
+  s_6dae3b80e8baa0::t_d074707341480b 12
+crates/features/evolution/src/hook.rs
+  s_6dae3b80e8baa0::t_90a47a4963d053 487
+  s_6dae3b80e8baa0::t_c93d9153891808 512,516,553,578
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "c4bc69a76366b95af983a1aa669dbd75ed49ba35",
+  "prompts": {},
+  "sessions": {
+    "s_6dae3b80e8baa0": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "d72e5a04-5591-426c-9912-4638ee1873e4",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": null
+    }
+  }
+}

@@ -1,0 +1,25 @@
+crates/core/src/workspace/search.rs
+  s_b27cf1b1d48245::t_9501c8e65036e9 171-181,184-246,248-268
+crates/core/src/workspace/tests.rs
+  s_b27cf1b1d48245::t_277571dbbc33d4 673-711
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "0bfbf06141c4273a57e4468dacf8f4b53e12205d",
+  "prompts": {},
+  "sessions": {
+    "s_b27cf1b1d48245": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "004b8f2d-cf38-47c7-a098-ddaad7046c30",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_277571dbbc33d4": 1,
+    "t_9501c8e65036e9": 1
+  }
+}

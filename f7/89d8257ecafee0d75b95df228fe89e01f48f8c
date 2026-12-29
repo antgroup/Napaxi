@@ -1,0 +1,22 @@
+crates/core/src/channel_agent/mod.rs
+  s_511c9f77f6f69b::t_efcd6adfeceb4b 159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f789d8257ecafee0d75b95df228fe89e01f48f8c",
+  "prompts": {},
+  "sessions": {
+    "s_511c9f77f6f69b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "5279e75a-2b02-430f-b5c8-434ae5e6533a",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_efcd6adfeceb4b": 1
+  }
+}

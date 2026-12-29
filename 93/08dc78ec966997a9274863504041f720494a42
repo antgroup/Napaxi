@@ -1,0 +1,81 @@
+packages/api_bridge/bridge/mod.rs
+  s_a1ad2906d88759::t_d34d1403b22898 1-7
+crates/core/src/platform_capabilities.rs
+  s_a1ad2906d88759::t_82f9a4eafb5553 59
+  s_a1ad2906d88759::t_ac65c4a29ed88b 10,12,14,16,18,20,22,24,26,28,30,32,34,36,38
+  s_a1ad2906d88759::t_996a6ac03d766b 64
+  s_a1ad2906d88759::t_725a2d398d22df 282
+packages/api_bridge/lib.rs
+  s_a1ad2906d88759::t_4d8554fc7897c4 1-13
+packages/api_bridge/c_api/mod.rs
+  s_a1ad2906d88759::t_f5a6fd8d8ad0b9 1-9
+crates/core/src/error.rs
+  s_a1ad2906d88759::t_b75ff8db9790bd 119
+  s_a1ad2906d88759::t_fd1bad29be6350 239
+  s_a1ad2906d88759::t_9e40345ba1d07d 212
+  s_a1ad2906d88759::t_6c8b8f5e015a6d 150
+  s_a1ad2906d88759::t_4d8ce72c3a526d 266
+  s_a1ad2906d88759::t_0c1e23cd6d0f02 103
+  s_a1ad2906d88759::t_b9ada0f8d3fee2 109
+crates/core/src/human_loop.rs
+  s_a1ad2906d88759::t_5c53bd8a041fb0 18
+  s_a1ad2906d88759::t_17ee1c3a4ba801 32
+  s_a1ad2906d88759::t_b7e2d75b763167 39
+crates/core/src/types/mobile.rs
+  s_a1ad2906d88759::t_ae8752505ad313 181
+  s_a1ad2906d88759::t_5f2d3b0b85783a 368
+  s_a1ad2906d88759::t_71dd0b3b6099ff 379
+crates/core/src/scene_prompt.rs
+  s_a1ad2906d88759::t_84f892e5ca7a63 25
+  s_a1ad2906d88759::t_87b5224f9030e7 32
+  s_a1ad2906d88759::t_2825d4ba611425 41
+  s_a1ad2906d88759::t_f03e63141c5e53 1-6
+  s_a1ad2906d88759::t_1392205df93ff2 16
+  s_a1ad2906d88759::t_a70569daa97ae0 79
+  s_a1ad2906d88759::t_ce8dcd06b3cf91 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9308dc78ec966997a9274863504041f720494a42",
+  "prompts": {},
+  "sessions": {
+    "s_a1ad2906d88759": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "2b7ff537-40e5-4d84-bca6-e9be9206a945",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0c1e23cd6d0f02": 1,
+    "t_1392205df93ff2": 1,
+    "t_17ee1c3a4ba801": 1,
+    "t_2825d4ba611425": 1,
+    "t_4d8554fc7897c4": 1,
+    "t_4d8ce72c3a526d": 1,
+    "t_5c53bd8a041fb0": 1,
+    "t_5f2d3b0b85783a": 1,
+    "t_6c8b8f5e015a6d": 1,
+    "t_71dd0b3b6099ff": 1,
+    "t_725a2d398d22df": 1,
+    "t_82f9a4eafb5553": 1,
+    "t_84f892e5ca7a63": 1,
+    "t_87b5224f9030e7": 1,
+    "t_996a6ac03d766b": 1,
+    "t_9e40345ba1d07d": 1,
+    "t_a70569daa97ae0": 1,
+    "t_ac65c4a29ed88b": 1,
+    "t_ae8752505ad313": 1,
+    "t_b75ff8db9790bd": 1,
+    "t_b7e2d75b763167": 1,
+    "t_b9ada0f8d3fee2": 1,
+    "t_ce8dcd06b3cf91": 1,
+    "t_d34d1403b22898": 1,
+    "t_f03e63141c5e53": 1,
+    "t_f5a6fd8d8ad0b9": 1,
+    "t_fd1bad29be6350": 1
+  }
+}

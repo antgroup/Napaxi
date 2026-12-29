@@ -1,0 +1,26 @@
+crates/core/src/agents/agent_app/persistence.rs
+  s_0d3ece81a9892b::t_9db9ada5418811 77
+  s_0d3ece81a9892b::t_efadba34b034c1 110
+  s_0d3ece81a9892b::t_f7aa75b0dcacfc 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab16f6fc0b6825c891a35f6874bc44923ef050bf",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_9db9ada5418811": 2,
+    "t_efadba34b034c1": 2,
+    "t_f7aa75b0dcacfc": 2
+  }
+}

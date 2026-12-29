@@ -1,0 +1,43 @@
+crates/core/src/mcp/helpers.rs
+  s_0d3ece81a9892b::t_46f596fcfceb6e 161-183
+  s_0d3ece81a9892b::t_122d32abf768bd 156-160
+crates/core/src/mcp/oauth.rs
+  s_0d3ece81a9892b::t_531213c9e4ac9f 14
+  s_0d3ece81a9892b::t_c6e9051fce2b36 516
+  s_0d3ece81a9892b::t_44913eeb015b62 458
+  s_0d3ece81a9892b::t_a71748e6fe68f5 421
+crates/core/src/mcp/mod.rs
+  s_0d3ece81a9892b::t_d8c097d3c63f5a 51-52
+crates/core/src/mcp/transport.rs
+  s_0d3ece81a9892b::t_16c9693b9e9317 141
+  s_0d3ece81a9892b::t_66e916811c903b 7-8
+  s_0d3ece81a9892b::t_27ddb0ca909e34 310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5b0e948c5ffdf94a499fd22514b8e5ed82a116c8",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_122d32abf768bd": 2,
+    "t_16c9693b9e9317": 2,
+    "t_27ddb0ca909e34": 2,
+    "t_44913eeb015b62": 2,
+    "t_46f596fcfceb6e": 2,
+    "t_531213c9e4ac9f": 2,
+    "t_66e916811c903b": 2,
+    "t_a71748e6fe68f5": 2,
+    "t_c6e9051fce2b36": 2,
+    "t_d8c097d3c63f5a": 2
+  }
+}

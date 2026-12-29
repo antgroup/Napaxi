@@ -1,0 +1,34 @@
+crates/core/src/disk_guard/mod.rs
+  s_4b876bdd159ac7::t_70dd818a51ce36 1-420
+crates/core/src/lib.rs
+  s_4b876bdd159ac7::t_b6d235f5746611 196-199
+crates/core/src/api/disk_guard.rs
+  s_4b876bdd159ac7::t_7eec0f9433f8aa 1-29
+crates/core/src/disk_guard/tests.rs
+  s_4b876bdd159ac7::t_06cdeeaa9e3019 1-400
+crates/core/src/api/mod.rs
+  s_4b876bdd159ac7::t_cf434087e956de 34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5cf934463b9c90e38ff8096587608a17d7a29f41",
+  "prompts": {},
+  "sessions": {
+    "s_4b876bdd159ac7": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4a3af846-08c6-4eb5-8362-7de5b021643c",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_06cdeeaa9e3019": 1,
+    "t_70dd818a51ce36": 1,
+    "t_7eec0f9433f8aa": 1,
+    "t_b6d235f5746611": 1,
+    "t_cf434087e956de": 1
+  }
+}

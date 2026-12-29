@@ -1,0 +1,32 @@
+crates/core/src/a2a/signing.rs
+  s_4b876bdd159ac7::t_e7cc214eef037f 150-151
+  s_4b876bdd159ac7::t_e5ca2bbc5b7cc0 281-616
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bec34b0171265f31d28ff0027b7f4c60aa186da4",
+  "prompts": {},
+  "sessions": {
+    "s_4b876bdd159ac7": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4a3af846-08c6-4eb5-8362-7de5b021643c",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_138f4f3a560d8b": 1,
+    "t_141ec937fb14ca": 1,
+    "t_94fa6967848caf": 1,
+    "t_9c1f80b9dca1f5": 1,
+    "t_b201dcb53595a7": 1,
+    "t_c32688adcfb713": 1,
+    "t_c4857d1f9bbb3c": 1,
+    "t_e5ca2bbc5b7cc0": 1,
+    "t_e6fb0134b1e3fd": 1,
+    "t_e7cc214eef037f": 1
+  }
+}

@@ -1,0 +1,28 @@
+crates/features/evolution/src/fuzzy.rs
+  s_547f8d17216394::t_32959985d3c564 491-495,497-503,505-506,508,511,514
+crates/features/evolution/src/job/aggregator.rs
+  s_547f8d17216394::t_a567a520bd04f9 109
+crates/features/evolution/src/hook.rs
+  s_547f8d17216394::t_3fad239df4dd7b 358,361
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "72c39d15c5885cdbd76b14c2262f42b660861a9a",
+  "prompts": {},
+  "sessions": {
+    "s_547f8d17216394": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "842c2c12-457b-47d1-98b5-e1945c13bde0",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_32959985d3c564": 1,
+    "t_3fad239df4dd7b": 1,
+    "t_a567a520bd04f9": 1
+  }
+}

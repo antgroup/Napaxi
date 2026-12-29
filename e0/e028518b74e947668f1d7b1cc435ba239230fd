@@ -1,0 +1,57 @@
+crates/core/src/lib.rs
+  s_a0aa5932805fd0::t_4fa4e0f9279791 221-222
+crates/core/src/mcp/oauth.rs
+  s_a0aa5932805fd0::t_308d49d649dee4 458,516
+  s_a0aa5932805fd0::t_b1d18e5bbd29d7 421
+  s_a0aa5932805fd0::t_f53fb7354b9e79 14
+crates/core/src/mcp/helpers.rs
+  s_a0aa5932805fd0::t_14665079d5c9b0 156-157,159
+  s_a0aa5932805fd0::t_0319f3cff8f25e 158,160-161
+crates/core/src/tools/media.rs
+  s_a0aa5932805fd0::t_12c118f9b96003 265
+crates/core/src/mcp/transport.rs
+  s_a0aa5932805fd0::t_8d7020429b7b5b 141
+  s_a0aa5932805fd0::t_9d9e551a2aa94a 310
+  s_a0aa5932805fd0::t_5ce0e42221f79b 7-8
+  s_a0aa5932805fd0::t_5c4de04586cf4e 208
+crates/core/src/llm/sse.rs
+  s_a0aa5932805fd0::t_475de9856e91d2 801
+crates/core/src/mcp/mod.rs
+  s_a0aa5932805fd0::t_3686688bdbd770 68-69
+crates/core/src/http_utils.rs
+  s_a0aa5932805fd0::t_4a9abf4a14425d 17
+  s_a0aa5932805fd0::t_1f2f0ae539ff0f 1-16,18-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0e028518b74e947668f1d7b1cc435ba239230fd",
+  "prompts": {},
+  "sessions": {
+    "s_a0aa5932805fd0": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "ded15180-c252-4152-9811-27fdfa2a0883",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0319f3cff8f25e": 1,
+    "t_12c118f9b96003": 1,
+    "t_14665079d5c9b0": 1,
+    "t_1f2f0ae539ff0f": 1,
+    "t_308d49d649dee4": 1,
+    "t_3686688bdbd770": 1,
+    "t_475de9856e91d2": 1,
+    "t_4a9abf4a14425d": 1,
+    "t_4fa4e0f9279791": 1,
+    "t_5c4de04586cf4e": 1,
+    "t_5ce0e42221f79b": 1,
+    "t_8d7020429b7b5b": 1,
+    "t_9d9e551a2aa94a": 1,
+    "t_b1d18e5bbd29d7": 1,
+    "t_f53fb7354b9e79": 1
+  }
+}

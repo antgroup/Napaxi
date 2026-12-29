@@ -1,0 +1,32 @@
+crates/core/src/skills/catalog.rs
+  s_0d3ece81a9892b::t_584125f1b9d6c1 208-228,241-261
+  s_0d3ece81a9892b::t_d6cc3abcba6014 9
+crates/core/src/skills/install.rs
+  s_0d3ece81a9892b::t_5678c64fb2d829 267,273-274,277-293
+  s_0d3ece81a9892b::t_0b06be34ca3653 232,235-236,239-255
+crates/core/src/skills/limits.rs
+  s_0d3ece81a9892b::t_31856f16d33359 17-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e3170d7f5a2cfeb78509b54aa97ab50e3acf594e",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0b06be34ca3653": 2,
+    "t_31856f16d33359": 2,
+    "t_5678c64fb2d829": 2,
+    "t_584125f1b9d6c1": 2,
+    "t_d6cc3abcba6014": 2
+  }
+}

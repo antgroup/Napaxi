@@ -1,0 +1,22 @@
+crates/core/src/automation/store.rs
+  s_bed514e0fb45d9::t_e4d54f5e4f8a20 108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "c268a2f14cd15b9d81a896a903ef95ca3a819f6d",
+  "prompts": {},
+  "sessions": {
+    "s_bed514e0fb45d9": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "7c7913e7-9d69-493a-8e89-dd63e30bad12",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_e4d54f5e4f8a20": 1
+  }
+}

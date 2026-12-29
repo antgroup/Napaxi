@@ -1,0 +1,76 @@
+crates/features/skills/src/catalog/mod.rs
+  s_72d69d4191329a::t_0a7d109a2da072 9
+crates/core/src/skills/commands.rs
+  s_72d69d4191329a::t_d2a9d417012010 2
+crates/features/evolution/src/lib.rs
+  s_72d69d4191329a::t_d2bac507d6292d 13
+crates/core/src/types/mobile.rs
+  s_72d69d4191329a::t_301e52ab146930 2
+crates/core/src/skills/types.rs
+  s_72d69d4191329a::t_5c8fe73a5b9151 2
+crates/core/src/tools/loop/types.rs
+  s_72d69d4191329a::t_79508bcea6a36f 3
+crates/features/skills/src/types/mod.rs
+  s_72d69d4191329a::t_d8e59f758fdc80 5
+crates/core/src/skills/remediation.rs
+  s_72d69d4191329a::t_92eeae75a39474 2
+crates/features/evolution/src/traits.rs
+  s_72d69d4191329a::t_0be186ce717337 3
+crates/core/src/channel/mod.rs
+  s_72d69d4191329a::t_78eb408442ff01 2
+crates/features/skills/src/afs_traits.rs
+  s_72d69d4191329a::t_a3398f9654c69a 6
+crates/core/src/capabilities/types.rs
+  s_72d69d4191329a::t_cdc3bc0cdce1ef 3
+crates/features/skills/src/registry/mod.rs
+  s_72d69d4191329a::t_479390a0254f5a 15
+crates/core/src/skills/source_registry.rs
+  s_72d69d4191329a::t_c22bb69913b5af 2
+crates/features/evolution/src/error.rs
+  s_72d69d4191329a::t_84b46deb5fe45d 3
+crates/features/skills/src/security.rs
+  s_72d69d4191329a::t_ff42e573792d0c 2
+crates/core/src/skills/snapshots.rs
+  s_72d69d4191329a::t_9b0fdf1ea1f983 2
+crates/core/src/skills/status.rs
+  s_72d69d4191329a::t_2e4838fc858ff7 2
+crates/features/evolution/src/types.rs
+  s_72d69d4191329a::t_efbcecd0f0f956 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "baae85cd9ce445bc1aea4caee8bb4d2fe47ee2d9",
+  "prompts": {},
+  "sessions": {
+    "s_72d69d4191329a": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4ed7e0f2-5ead-44e7-aa8b-93963e10fe5f",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0a7d109a2da072": 1,
+    "t_0be186ce717337": 1,
+    "t_2e4838fc858ff7": 1,
+    "t_301e52ab146930": 1,
+    "t_479390a0254f5a": 1,
+    "t_5c8fe73a5b9151": 1,
+    "t_78eb408442ff01": 1,
+    "t_79508bcea6a36f": 1,
+    "t_84b46deb5fe45d": 1,
+    "t_92eeae75a39474": 1,
+    "t_9b0fdf1ea1f983": 1,
+    "t_a3398f9654c69a": 1,
+    "t_c22bb69913b5af": 1,
+    "t_cdc3bc0cdce1ef": 1,
+    "t_d2a9d417012010": 1,
+    "t_d2bac507d6292d": 1,
+    "t_d8e59f758fdc80": 1,
+    "t_efbcecd0f0f956": 1,
+    "t_ff42e573792d0c": 1
+  }
+}

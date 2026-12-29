@@ -1,0 +1,28 @@
+crates/core/src/session/mutation.rs
+  s_242b68c2589d8d::t_0266e263427685 148-158
+crates/core/src/tools/builtin/shell.rs
+  s_242b68c2589d8d::t_2880ae63191c90 182-186
+crates/core/src/agent_definitions.rs
+  s_242b68c2589d8d::t_7b23c46ef99d94 552-558
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "aa724bc1a57f91716f42d9c96daaa19e48416df2",
+  "prompts": {},
+  "sessions": {
+    "s_242b68c2589d8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "54c62615-0283-439c-9461-27b7ef0047cf",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0266e263427685": 1,
+    "t_2880ae63191c90": 1,
+    "t_7b23c46ef99d94": 1
+  }
+}

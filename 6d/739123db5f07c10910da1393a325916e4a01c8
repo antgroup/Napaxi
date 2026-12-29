@@ -1,0 +1,69 @@
+crates/core/src/automation/mod.rs
+  s_24b04357be52e3::t_3afc076babdd28 8-12,20,41-48
+  s_24b04357be52e3::t_0f38841d9fdfcd 49
+crates/core/src/automation/store.rs
+  s_24b04357be52e3::t_b580f43b298cae 97,100-101
+  s_24b04357be52e3::t_f47233f6c3970e 33
+  s_24b04357be52e3::t_88c4f925bdc4c8 83-86
+crates/core/src/automation/handles.rs
+  s_24b04357be52e3::t_313c3cd65e0184 298-310
+  s_24b04357be52e3::t_57baaefd1b09ee 369-371,375-387,396-397
+  s_24b04357be52e3::t_c5f27401c480e4 266-271,281
+  s_24b04357be52e3::t_21035ab7d6a6d0 351
+  s_24b04357be52e3::t_9523a9ad1b75a1 238-239
+  s_24b04357be52e3::t_b8e6e3f76987c8 319-324,398
+crates/core/src/automation/runner.rs
+  s_24b04357be52e3::t_f28eb32b39b569 141-145,147-149
+  s_24b04357be52e3::t_56b4697b111d2c 100-113,135-136,146,150-151
+  s_24b04357be52e3::t_f46fc4b79cd5ca 28-29
+  s_24b04357be52e3::t_43aa2aea71d6ee 266,289-311
+  s_24b04357be52e3::t_abfdf85bdcad02 541
+  s_24b04357be52e3::t_277ef89a0c9b0e 287
+  s_24b04357be52e3::t_fdf6cf645c0c5f 4-6,10
+  s_24b04357be52e3::t_98efe42ab0b209 263-265,288,312
+crates/features/evolution/src/counter.rs
+  s_24b04357be52e3::t_43f5dabd9601a6 12,16
+crates/features/evolution/src/error.rs
+  s_24b04357be52e3::t_9672265699fe98 134-137
+crates/core/src/automation/running.rs
+  s_24b04357be52e3::t_56b5df8ca1f062 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6d739123db5f07c10910da1393a325916e4a01c8",
+  "prompts": {},
+  "sessions": {
+    "s_24b04357be52e3": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "170dce24-c406-48a9-8281-efcad7cc0003",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_21035ab7d6a6d0": 1,
+    "t_277ef89a0c9b0e": 1,
+    "t_313c3cd65e0184": 1,
+    "t_3afc076babdd28": 1,
+    "t_43aa2aea71d6ee": 1,
+    "t_43f5dabd9601a6": 1,
+    "t_56b4697b111d2c": 1,
+    "t_56b5df8ca1f062": 1,
+    "t_57baaefd1b09ee": 1,
+    "t_88c4f925bdc4c8": 1,
+    "t_9523a9ad1b75a1": 1,
+    "t_9672265699fe98": 1,
+    "t_98efe42ab0b209": 1,
+    "t_abfdf85bdcad02": 1,
+    "t_b580f43b298cae": 1,
+    "t_b8e6e3f76987c8": 1,
+    "t_c5f27401c480e4": 1,
+    "t_f28eb32b39b569": 1,
+    "t_f46fc4b79cd5ca": 1,
+    "t_f47233f6c3970e": 1,
+    "t_fdf6cf645c0c5f": 1
+  }
+}

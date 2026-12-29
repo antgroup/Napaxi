@@ -1,0 +1,24 @@
+deny.toml
+  s_702f83c74faf3c::t_a9ca4b1f9f2605 36-90
+Cargo.lock
+  s_702f83c74faf3c::t_6074823fa41f3d 203,205,2702,2704
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "1b250bbe8856d11aa8cbaff3054679a1916f9dd9",
+  "prompts": {},
+  "sessions": {
+    "s_702f83c74faf3c": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "96dbc71b-c96f-467e-b6a5-7f0a45615043",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a9ca4b1f9f2605": 1
+  }
+}

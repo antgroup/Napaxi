@@ -1,0 +1,31 @@
+crates/core/src/mcp/transport.rs
+  s_ad87c7552c99ef::t_ee783957815d05 2,12-17
+  s_ad87c7552c99ef::t_7b402da8544701 63-85
+  s_ad87c7552c99ef::t_449e3f5951f2f5 141-168
+  s_ad87c7552c99ef::t_089c4cdea3fece 921-958,960
+  s_ad87c7552c99ef::t_5037d66b4de4cc 959
+  s_ad87c7552c99ef::t_7847fbeb8dc0fb 18,140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ff3775c1c02ef95b9b8aaa92ed1eb777afb9752",
+  "prompts": {},
+  "sessions": {
+    "s_ad87c7552c99ef": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "16850dbc-ea77-4d0c-a32d-21ca5c9b6367",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_089c4cdea3fece": 1,
+    "t_449e3f5951f2f5": 1,
+    "t_5037d66b4de4cc": 1,
+    "t_7b402da8544701": 1,
+    "t_ee783957815d05": 1
+  }
+}

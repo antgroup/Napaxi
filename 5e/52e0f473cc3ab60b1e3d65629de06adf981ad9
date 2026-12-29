@@ -1,0 +1,50 @@
+crates/core/src/mcp/oauth_flow.rs
+  s_6b671c4d9f469b::t_73c3b462d75e71 5
+  s_6b671c4d9f469b::t_c12a9555d5de5c 51-71
+crates/core/src/mcp/tests/mod.rs
+  s_6b671c4d9f469b::t_16dc176e2e8497 2
+crates/core/src/mcp/init.rs
+  s_6b671c4d9f469b::t_185019430e948c 119
+  s_6b671c4d9f469b::t_5f565a21ab80d2 148
+  s_6b671c4d9f469b::t_fe968391c8a2ce 1-118,120-147,149-378
+crates/core/src/mcp/mod.rs
+  s_6b671c4d9f469b::t_e8f2edafeb2fc0 36
+crates/core/src/mcp/servers.rs
+  s_6b671c4d9f469b::t_d35f0cd1f0df5d 59-61
+  s_6b671c4d9f469b::t_0b56e4cb012f2a 8
+  s_6b671c4d9f469b::t_05ff794abf8da1 62-67,167,173
+crates/core/src/mcp/tests/init_budget.rs
+  s_6b671c4d9f469b::t_5995e99631d3d0 1-6,8-21,23-255
+  s_6b671c4d9f469b::t_f9a2ec2e9976cc 7
+  s_6b671c4d9f469b::t_f46ac9a93dbbd6 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "5e52e0f473cc3ab60b1e3d65629de06adf981ad9",
+  "prompts": {},
+  "sessions": {
+    "s_6b671c4d9f469b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "b88c3b2c-0794-49a3-8ce2-eb0a002d5804",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0b56e4cb012f2a": 1,
+    "t_16dc176e2e8497": 1,
+    "t_185019430e948c": 1,
+    "t_5995e99631d3d0": 1,
+    "t_5f565a21ab80d2": 1,
+    "t_73c3b462d75e71": 1,
+    "t_c12a9555d5de5c": 1,
+    "t_d35f0cd1f0df5d": 1,
+    "t_e8f2edafeb2fc0": 1,
+    "t_f05b4db5133e43": 1,
+    "t_f9a2ec2e9976cc": 1,
+    "t_fe968391c8a2ce": 1
+  }
+}

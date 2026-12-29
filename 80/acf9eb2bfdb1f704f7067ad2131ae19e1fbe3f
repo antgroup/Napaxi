@@ -1,0 +1,23 @@
+crates/core/src/mcp/oauth.rs
+  s_702f83c74faf3c::t_5e0435398a3804 208-214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "80acf9eb2bfdb1f704f7067ad2131ae19e1fbe3f",
+  "prompts": {},
+  "sessions": {
+    "s_702f83c74faf3c": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "96dbc71b-c96f-467e-b6a5-7f0a45615043",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_5e0435398a3804": 1,
+    "t_b1eab20f3bb6bc": 1
+  }
+}

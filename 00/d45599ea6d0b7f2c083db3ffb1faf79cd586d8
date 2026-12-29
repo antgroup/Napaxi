@@ -1,0 +1,24 @@
+crates/core/src/workspace/files.rs
+  s_834acaf50f1317::t_416cf48d92f454 52-61
+  s_834acaf50f1317::t_a4669b122d203e 106-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "00d45599ea6d0b7f2c083db3ffb1faf79cd586d8",
+  "prompts": {},
+  "sessions": {
+    "s_834acaf50f1317": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "e963fd32-b220-440a-8994-90b62b6a98d1",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_416cf48d92f454": 1,
+    "t_a4669b122d203e": 1
+  }
+}

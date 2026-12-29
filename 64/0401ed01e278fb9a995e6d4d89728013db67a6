@@ -1,0 +1,28 @@
+crates/core/src/net.rs
+  s_4168a226b4f65c::t_253edec19161c5 168-179
+  s_4168a226b4f65c::t_f2ea88c79f2579 241-261
+  s_4168a226b4f65c::t_a6ecf325d1df2b 153-155,159-162,166-167
+  s_4168a226b4f65c::t_0510896fb00640 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "640401ed01e278fb9a995e6d4d89728013db67a6",
+  "prompts": {},
+  "sessions": {
+    "s_4168a226b4f65c": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "9024d45b-cc2f-468b-ac05-d68c06baa43a",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0510896fb00640": 1,
+    "t_253edec19161c5": 1,
+    "t_a6ecf325d1df2b": 1,
+    "t_f2ea88c79f2579": 1
+  }
+}

@@ -1,0 +1,28 @@
+crates/core/src/llm/sse.rs
+  s_4168a226b4f65c::t_22de61da4b3e30 375-380
+  s_4168a226b4f65c::t_7daa090802189e 458-463
+  s_4168a226b4f65c::t_258ec8fa334273 518-523
+  s_4168a226b4f65c::t_8188da1154f386 32-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "2be2d733b75c0dfa5cf21ffd516367a337bbb49c",
+  "prompts": {},
+  "sessions": {
+    "s_4168a226b4f65c": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "9024d45b-cc2f-468b-ac05-d68c06baa43a",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_22de61da4b3e30": 1,
+    "t_258ec8fa334273": 1,
+    "t_7daa090802189e": 1,
+    "t_8188da1154f386": 1
+  }
+}

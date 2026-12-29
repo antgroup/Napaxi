@@ -1,0 +1,28 @@
+crates/core/src/turn/diagnostics.rs
+  s_511c9f77f6f69b::t_945e3f12c9e3ce 166,172,175-181
+  s_511c9f77f6f69b::t_95c69ae33fca8e 15
+  s_511c9f77f6f69b::t_4759f8181877e0 154-160
+  s_511c9f77f6f69b::t_2a48ce36412f22 302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "df7d4fe2aa9f41b307a39a8f12236b54b9196fbb",
+  "prompts": {},
+  "sessions": {
+    "s_511c9f77f6f69b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "5279e75a-2b02-430f-b5c8-434ae5e6533a",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2a48ce36412f22": 1,
+    "t_4759f8181877e0": 1,
+    "t_945e3f12c9e3ce": 1,
+    "t_95c69ae33fca8e": 1
+  }
+}

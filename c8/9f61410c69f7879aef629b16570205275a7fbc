@@ -1,0 +1,49 @@
+rustfmt.toml
+  s_7d8d02596b2f81::t_c3192e885f1a6b 8-10
+docs/module-group.md
+  s_7d8d02596b2f81::t_622ec9cc8e18bd 1-86
+docs/module-channel-agent.md
+  s_7d8d02596b2f81::t_2d542765eadbd9 1-79
+docs/module-crypto.md
+  s_7d8d02596b2f81::t_3fae390159129b 1-57
+docs/module-session.md
+  s_7d8d02596b2f81::t_5457e62128b22d 1-74
+packages/api_bridge/lib.rs
+  s_7d8d02596b2f81::t_6cb552dfef3e58 1-7
+crates/core/src/platform/android_assets.rs
+  s_7d8d02596b2f81::t_57c45a5d04f754 1-5
+crates/core/src/platform/ios_ish_env.rs
+  s_7d8d02596b2f81::t_c04f812af54681 1-5
+docs/module-automation.md
+  s_7d8d02596b2f81::t_d97628390e6304 1-84
+docs/module-storage.md
+  s_7d8d02596b2f81::t_14790c37c83a91 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c89f61410c69f7879aef629b16570205275a7fbc",
+  "prompts": {},
+  "sessions": {
+    "s_7d8d02596b2f81": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "8af07671-8e1e-4fd9-8498-c4f482f45c85",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_14790c37c83a91": 1,
+    "t_2d542765eadbd9": 1,
+    "t_3fae390159129b": 1,
+    "t_5457e62128b22d": 1,
+    "t_57c45a5d04f754": 1,
+    "t_622ec9cc8e18bd": 1,
+    "t_6cb552dfef3e58": 1,
+    "t_c04f812af54681": 1,
+    "t_c3192e885f1a6b": 1,
+    "t_d97628390e6304": 1
+  }
+}

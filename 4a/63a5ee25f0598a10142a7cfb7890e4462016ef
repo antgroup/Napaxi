@@ -1,0 +1,28 @@
+crates/core/src/llm/gemini.rs
+  s_4168a226b4f65c::t_ce659a055671e3 450-485
+  s_4168a226b4f65c::t_403979acd8ca4c 60-67
+  s_4168a226b4f65c::t_6a9aae4c15a22b 81-83
+  s_4168a226b4f65c::t_feaabcaf3f92ff 56-59,68-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "4a63a5ee25f0598a10142a7cfb7890e4462016ef",
+  "prompts": {},
+  "sessions": {
+    "s_4168a226b4f65c": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "9024d45b-cc2f-468b-ac05-d68c06baa43a",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_403979acd8ca4c": 1,
+    "t_6a9aae4c15a22b": 1,
+    "t_ce659a055671e3": 1,
+    "t_feaabcaf3f92ff": 1
+  }
+}

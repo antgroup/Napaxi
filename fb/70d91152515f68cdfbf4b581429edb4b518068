@@ -1,0 +1,25 @@
+crates/core/src/lib.rs
+  s_dd1c3be87f1329::t_0f17d3cf7233b9 198-200,202
+crates/core/src/crypto/mod.rs
+  s_dd1c3be87f1329::t_d595114280f90d 13-20,24,27-28,31-34,143-377,446-636
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb70d91152515f68cdfbf4b581429edb4b518068",
+  "prompts": {},
+  "sessions": {
+    "s_dd1c3be87f1329": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a3376940-b7dd-42ac-bd9e-eadac15e964b",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0f17d3cf7233b9": 1,
+    "t_d595114280f90d": 1
+  }
+}

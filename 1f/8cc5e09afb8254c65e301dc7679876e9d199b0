@@ -1,0 +1,2426 @@
+crates/core/src/mcp/mod.rs
+  s_a6bae72442ec35::t_cb91451248ba7e 45
+  s_a6bae72442ec35::t_48c926e952e791 79-80
+crates/core/src/mcp/tools.rs
+  s_a6bae72442ec35::t_688398f7e0897d 12
+  s_a6bae72442ec35::t_4c6ec0604bd54f 98-102
+  s_a6bae72442ec35::t_3f4f14752462be 33-35,71-73,76,79
+  s_a6bae72442ec35::t_bcba2b28e2b983 32,42-44,53-65,68-70,74,77-78
+  s_a6bae72442ec35::t_9ffc76686a538d 45
+  s_a6bae72442ec35::t_790235f06d75f8 75
+crates/core/src/mcp/usage.rs
+  s_a6bae72442ec35::t_d267366e3fc560 1-98,101-154
+  s_a6bae72442ec35::t_7c7da86861faeb 99-100
+.wt-a2a-signing-tests
+  s_4b876bdd159ac7::t_511b151944930c 1
+.wt-automation-diag
+  s_a6bae72442ec35::t_92efd1f5a50c9c 1
+.wt-credential-redaction
+  s_a6bae72442ec35::t_917bb1d255a649 1
+.wt-crypto-hmac-test-vectors
+  s_a6bae72442ec35::t_b1ca2325867937 1
+.wt-disk-guardian
+  s_a6bae72442ec35::t_dec40113223a92 1
+.wt-lightweight-read
+  s_a6bae72442ec35::t_62a1e31db66926 1
+.wt-llm-provider-fallback
+  s_a6bae72442ec35::t_e50e952d62f8f5 1
+.wt-mcp-ranking/.editorconfig
+  s_a6bae72442ec35::t_08902c54f4cd24 1-27
+.wt-mcp-ranking/.gitattributes
+  s_a6bae72442ec35::t_9065d7b39111f0 1-18
+.wt-mcp-ranking/.github/CODEOWNERS
+  s_a6bae72442ec35::t_e318e8268be210 1-40
+.wt-mcp-ranking/.github/ISSUE_TEMPLATE/bug_report.yml
+  s_a6bae72442ec35::t_b3a0a9c7368378 1-90
+.wt-mcp-ranking/.github/ISSUE_TEMPLATE/config.yml
+  s_a6bae72442ec35::t_f1a4e6d3f49209 1-11
+.wt-mcp-ranking/.github/ISSUE_TEMPLATE/feature_request.yml
+  s_a6bae72442ec35::t_7969ee6d10778b 1-52
+.wt-mcp-ranking/.github/PULL_REQUEST_TEMPLATE.md
+  s_a6bae72442ec35::t_63ea39e8b83825 1-64
+.wt-mcp-ranking/.github/dependabot.yml
+  s_a6bae72442ec35::t_96967dc930f640 1-47
+.wt-mcp-ranking/.github/workflows/checks.yml
+  s_a6bae72442ec35::t_295506fc646225 1-40
+.wt-mcp-ranking/.github/workflows/coverage.yml
+  s_a6bae72442ec35::t_ea70c69ba7c5c1 1-80
+.wt-mcp-ranking/.github/workflows/docs-publish.yml
+  s_a6bae72442ec35::t_2556b7b76022ef 1-106
+.wt-mcp-ranking/.github/workflows/flutter.yml
+  s_a6bae72442ec35::t_8f0ceaad0b9a00 1-64
+.wt-mcp-ranking/.github/workflows/native.yml
+  s_a6bae72442ec35::t_cc17905b5a2155 1-110
+.wt-mcp-ranking/.github/workflows/parity.yml
+  s_a6bae72442ec35::t_a267c784cf2b7e 1-59
+.wt-mcp-ranking/.github/workflows/rust.yml
+  s_a6bae72442ec35::t_ccf27c92d35b3b 1-70
+.wt-mcp-ranking/.github/workflows/supply-chain.yml
+  s_a6bae72442ec35::t_0f42d7de2540f4 1-58
+.wt-mcp-ranking/.gitignore
+  s_a6bae72442ec35::t_8ce47fd9f5760c 1-89
+.wt-mcp-ranking/.napaxi-frb-codegen.yaml
+  s_a6bae72442ec35::t_665a72ebc04c9d 1-8
+.wt-mcp-ranking/AGENTS.md
+  s_a6bae72442ec35::t_db53338a385fd2 1-132
+.wt-mcp-ranking/CHANGELOG.md
+  s_a6bae72442ec35::t_2606a1988a52e6 1-302
+.wt-mcp-ranking/CLA.zh-CN.md
+  s_a6bae72442ec35::t_ef7ad863f5e2aa 1-34
+.wt-mcp-ranking/CLAUDE.md
+  s_a6bae72442ec35::t_c7f1d5c2908791 1-6
+.wt-mcp-ranking/CODE_OF_CONDUCT.md
+  s_a6bae72442ec35::t_d312009a4b3a98 1-133
+.wt-mcp-ranking/CODE_OF_CONDUCT.zh-CN.md
+  s_a6bae72442ec35::t_f3e28537a130db 1-56
+.wt-mcp-ranking/CONTRIBUTING.md
+  s_a6bae72442ec35::t_a6def1d6cde568 1-219
+.wt-mcp-ranking/CONTRIBUTING.zh-CN.md
+  s_a6bae72442ec35::t_937acca19e294e 1-120
+.wt-mcp-ranking/Cargo.lock
+  s_a6bae72442ec35::t_7229d6a79f1d0f 1-4852
+.wt-mcp-ranking/Cargo.toml
+  s_a6bae72442ec35::t_51a890b2df1161 1-60
+.wt-mcp-ranking/LEGAL.md
+  s_a6bae72442ec35::t_758fb83b237ae2 1-7
+.wt-mcp-ranking/LEGAL.zh-CN.md
+  s_a6bae72442ec35::t_6f54d0fba6325a 1-5
+.wt-mcp-ranking/LICENSE
+  s_a6bae72442ec35::t_76f2b9465ae6a9 1-201
+.wt-mcp-ranking/NOTICE
+  s_a6bae72442ec35::t_f8a703158b62c4 1-36
+.wt-mcp-ranking/README.md
+  s_a6bae72442ec35::t_ef83eae928c56c 1-340
+.wt-mcp-ranking/README.zh-CN.md
+  s_a6bae72442ec35::t_a0a4873cc14fc0 1-287
+.wt-mcp-ranking/RELEASING.md
+  s_a6bae72442ec35::t_6c9e2847f3cc19 1-104
+.wt-mcp-ranking/RELEASING.zh-CN.md
+  s_a6bae72442ec35::t_3def03fab0a663 1-81
+.wt-mcp-ranking/SECURITY.zh-CN.md
+  s_a6bae72442ec35::t_ffabd8309eb872 1-67
+.wt-mcp-ranking/THIRD-PARTY-LICENSES.md
+  s_a6bae72442ec35::t_34b30eb46525c2 1-83
+.wt-mcp-ranking/THIRD-PARTY-LICENSES.zh-CN.md
+  s_a6bae72442ec35::t_05d30db5487b1c 1-37
+.wt-mcp-ranking/crates/core/Cargo.toml
+  s_a6bae72442ec35::t_17f9aae01a3490 1-130
+.wt-mcp-ranking/crates/core/benches/core_hot_path.rs
+  s_a6bae72442ec35::t_4f7ee199096354 1-65
+.wt-mcp-ranking/crates/core/proptest-regressions/llm/output_cap.txt
+  s_a6bae72442ec35::t_0bd9c16a93fefc 1-7
+.wt-mcp-ranking/crates/core/src/a2a/local.rs
+  s_a6bae72442ec35::t_3f70797961ef64 1-884
+.wt-mcp-ranking/crates/core/src/a2a/local_pairing_contract.rs
+  s_a6bae72442ec35::t_23b8689b6780fa 1-150
+.wt-mcp-ranking/crates/core/src/a2a/mod.rs
+  s_a6bae72442ec35::t_5fca8377baac45 1-778
+.wt-mcp-ranking/crates/core/src/a2a/signing.rs
+  s_a6bae72442ec35::t_538ca2afcfffdc 1-279
+.wt-mcp-ranking/crates/core/src/a2a/store.rs
+  s_a6bae72442ec35::t_6e3861cbc08bf7 1-287
+.wt-mcp-ranking/crates/core/src/a2a/tests/capability_gating.rs
+  s_a6bae72442ec35::t_86c149c5f9b7ef 1-111
+.wt-mcp-ranking/crates/core/src/a2a/tests/common.rs
+  s_a6bae72442ec35::t_7ed983139488aa 1-30
+.wt-mcp-ranking/crates/core/src/a2a/tests/mod.rs
+  s_a6bae72442ec35::t_d5d2511d55dd79 1-6
+.wt-mcp-ranking/crates/core/src/a2a/tests/peer_session.rs
+  s_a6bae72442ec35::t_f89a4e15f387b1 1-267
+.wt-mcp-ranking/crates/core/src/a2a/tests/progress_result.rs
+  s_a6bae72442ec35::t_e9b874dc3e4e54 1-70
+.wt-mcp-ranking/crates/core/src/a2a/tests/signing.rs
+  s_a6bae72442ec35::t_7e5fb8c4d901fa 1-508
+.wt-mcp-ranking/crates/core/src/a2a/tests/task_lifecycle.rs
+  s_a6bae72442ec35::t_4d3c314a906c29 1-91
+.wt-mcp-ranking/crates/core/src/a2a/types.rs
+  s_a6bae72442ec35::t_095d568c4ac925 1-389
+.wt-mcp-ranking/crates/core/src/agent_definitions.rs
+  s_a6bae72442ec35::t_f5084bec5fe801 1-807
+.wt-mcp-ranking/crates/core/src/agent_engine/mod.rs
+  s_a6bae72442ec35::t_6a2b8e41d425dd 1-711
+.wt-mcp-ranking/crates/core/src/agent_runtime/mod.rs
+  s_a6bae72442ec35::t_3764fc5516cb1d 1-19
+.wt-mcp-ranking/crates/core/src/agent_runtime/runs.rs
+  s_a6bae72442ec35::t_d54f2584297134 1-619
+.wt-mcp-ranking/crates/core/src/agents/agent_app/mod.rs
+  s_a6bae72442ec35::t_66f62af7931ddf 1-657
+.wt-mcp-ranking/crates/core/src/agents/agent_app/persistence.rs
+  s_a6bae72442ec35::t_782755ed20742f 1-153
+.wt-mcp-ranking/crates/core/src/agents/agent_app/signing.rs
+  s_a6bae72442ec35::t_45cd9a5cc7e335 1-77
+.wt-mcp-ranking/crates/core/src/agents/agent_app/tests.rs
+  s_a6bae72442ec35::t_2ed46075f83332 1-315
+.wt-mcp-ranking/crates/core/src/agents/agent_app/types.rs
+  s_a6bae72442ec35::t_84f3b87a3b913d 1-209
+.wt-mcp-ranking/crates/core/src/agents/mod.rs
+  s_a6bae72442ec35::t_ef3da1b2447096 1-571
+.wt-mcp-ranking/crates/core/src/api/a2a.rs
+  s_a6bae72442ec35::t_92bad26e92014a 1-15
+.wt-mcp-ranking/crates/core/src/api/agent.rs
+  s_a6bae72442ec35::t_a528833c9fcdb0 1-8
+.wt-mcp-ranking/crates/core/src/api/agent_app.rs
+  s_a6bae72442ec35::t_42f892ec1585ab 1-168
+.wt-mcp-ranking/crates/core/src/api/agent_engine.rs
+  s_a6bae72442ec35::t_c73e7d63973c96 1-26
+.wt-mcp-ranking/crates/core/src/api/automation.rs
+  s_a6bae72442ec35::t_aa37f35257c083 1-9
+.wt-mcp-ranking/crates/core/src/api/capability.rs
+  s_a6bae72442ec35::t_3a942be6fff708 1-633
+.wt-mcp-ranking/crates/core/src/api/channel.rs
+  s_a6bae72442ec35::t_a2f88e0acaebae 1-10
+.wt-mcp-ranking/crates/core/src/api/channel_agent.rs
+  s_a6bae72442ec35::t_825db26f3d07ed 1-8
+.wt-mcp-ranking/crates/core/src/api/channel_qqbot.rs
+  s_a6bae72442ec35::t_5576037fc4cf90 1-11
+.wt-mcp-ranking/crates/core/src/api/chat.rs
+  s_a6bae72442ec35::t_22484a485a6fad 1-7
+.wt-mcp-ranking/crates/core/src/api/engine.rs
+  s_a6bae72442ec35::t_29daf25aae6799 1-246
+.wt-mcp-ranking/crates/core/src/api/error.rs
+  s_a6bae72442ec35::t_2b95b931b744e1 1-8
+.wt-mcp-ranking/crates/core/src/api/events.rs
+  s_a6bae72442ec35::t_3e6b66a38c3682 1-3
+.wt-mcp-ranking/crates/core/src/api/evolution.rs
+  s_a6bae72442ec35::t_f8cb43e0bd89ec 1-8
+.wt-mcp-ranking/crates/core/src/api/file_bridge.rs
+  s_a6bae72442ec35::t_a60756d8c61881 1-155
+.wt-mcp-ranking/crates/core/src/api/git.rs
+  s_a6bae72442ec35::t_219f891d835d52 1-282
+.wt-mcp-ranking/crates/core/src/api/group.rs
+  s_a6bae72442ec35::t_71ac5a026a9462 1-9
+.wt-mcp-ranking/crates/core/src/api/mcp.rs
+  s_a6bae72442ec35::t_d7f03346aa9628 1-7
+.wt-mcp-ranking/crates/core/src/api/mod.rs
+  s_a6bae72442ec35::t_8b05acb28bb105 1-65
+.wt-mcp-ranking/crates/core/src/api/platform.rs
+  s_a6bae72442ec35::t_1a06afbc2b531f 1-9
+.wt-mcp-ranking/crates/core/src/api/session.rs
+  s_a6bae72442ec35::t_e886e94dac917e 1-299
+.wt-mcp-ranking/crates/core/src/api/session_runs.rs
+  s_a6bae72442ec35::t_eedb72ec027a16 1-92
+.wt-mcp-ranking/crates/core/src/api/skill.rs
+  s_a6bae72442ec35::t_b17a7aa2908f09 1-20
+.wt-mcp-ranking/crates/core/src/api/skill_catalog.rs
+  s_a6bae72442ec35::t_6336be0bcf178b 1-3
+.wt-mcp-ranking/crates/core/src/api/tools.rs
+  s_a6bae72442ec35::t_9311d5dd5bde2a 1-541
+.wt-mcp-ranking/crates/core/src/api/wire.rs
+  s_a6bae72442ec35::t_041ff051b98afb 1-5
+.wt-mcp-ranking/crates/core/src/api/workspace.rs
+  s_a6bae72442ec35::t_5cd83b9fcbd850 1-10
+.wt-mcp-ranking/crates/core/src/automation/handles.rs
+  s_a6bae72442ec35::t_9f83a60ca7c870 1-433
+.wt-mcp-ranking/crates/core/src/automation/mod.rs
+  s_a6bae72442ec35::t_98f3a30916da8b 1-50
+.wt-mcp-ranking/crates/core/src/automation/runner.rs
+  s_a6bae72442ec35::t_f44b8880d66deb 1-886
+.wt-mcp-ranking/crates/core/src/automation/store.rs
+  s_a6bae72442ec35::t_810997345f7eb1 1-211
+.wt-mcp-ranking/crates/core/src/automation/tests.rs
+  s_a6bae72442ec35::t_2e8ff4158327ec 1-425
+.wt-mcp-ranking/crates/core/src/automation/types.rs
+  s_a6bae72442ec35::t_bb9fd815624c3a 1-313
+.wt-mcp-ranking/crates/core/src/capabilities/admission.rs
+  s_a6bae72442ec35::t_2abb275c97d579 1-206
+.wt-mcp-ranking/crates/core/src/capabilities/decisions.rs
+  s_a6bae72442ec35::t_fa7be50016322d 1-155
+.wt-mcp-ranking/crates/core/src/capabilities/definitions.rs
+  s_a6bae72442ec35::t_fb1a2864b8dd0f 1-501
+.wt-mcp-ranking/crates/core/src/capabilities/hooks.rs
+  s_a6bae72442ec35::t_8887badfdc3fab 1-114
+.wt-mcp-ranking/crates/core/src/capabilities/mod.rs
+  s_a6bae72442ec35::t_a17141527f1790 1-68
+.wt-mcp-ranking/crates/core/src/capabilities/resolve.rs
+  s_a6bae72442ec35::t_212e0d9aa57edf 1-295
+.wt-mcp-ranking/crates/core/src/capabilities/scenarios.rs
+  s_a6bae72442ec35::t_54a9affd8b8bcf 1-895
+.wt-mcp-ranking/crates/core/src/capabilities/tests/admission_decision_tests.rs
+  s_a6bae72442ec35::t_60324e3bd4ffa9 1-155
+.wt-mcp-ranking/crates/core/src/capabilities/tests/mod.rs
+  s_a6bae72442ec35::t_0c4f04ee3359fd 1-34
+.wt-mcp-ranking/crates/core/src/capabilities/tests/policy_hook_tests.rs
+  s_a6bae72442ec35::t_98b213e852217b 1-81
+.wt-mcp-ranking/crates/core/src/capabilities/tests/provider_admission_tests.rs
+  s_a6bae72442ec35::t_34aefdcf1ada56 1-56
+.wt-mcp-ranking/crates/core/src/capabilities/tests/registry.rs
+  s_a6bae72442ec35::t_aec4b7cd305b96 1-874
+.wt-mcp-ranking/crates/core/src/capabilities/types.rs
+  s_a6bae72442ec35::t_bdca62cb5d78e1 1-249
+.wt-mcp-ranking/crates/core/src/channel/mod.rs
+  s_a6bae72442ec35::t_6d443a06189d93 1-988
+.wt-mcp-ranking/crates/core/src/channel/qqbot/gateway.rs
+  s_a6bae72442ec35::t_7fb760060393f8 1-285
+.wt-mcp-ranking/crates/core/src/channel/qqbot/gateway_tests.rs
+  s_a6bae72442ec35::t_6e16c68aa40e61 1-329
+.wt-mcp-ranking/crates/core/src/channel/qqbot/mod.rs
+  s_a6bae72442ec35::t_ff05c508d83447 1-22
+.wt-mcp-ranking/crates/core/src/channel/qqbot/protocol.rs
+  s_a6bae72442ec35::t_0508bbeb0254f0 1-335
+.wt-mcp-ranking/crates/core/src/channel/qqbot/tests.rs
+  s_a6bae72442ec35::t_b68489dd55cf24 1-257
+.wt-mcp-ranking/crates/core/src/channel/tests.rs
+  s_a6bae72442ec35::t_a57ee0c37b7c37 1-377
+.wt-mcp-ranking/crates/core/src/channel_agent/media.rs
+  s_a6bae72442ec35::t_4fa72e26383a59 1-198
+.wt-mcp-ranking/crates/core/src/channel_agent/mod.rs
+  s_a6bae72442ec35::t_82648f31bfc542 1-978
+.wt-mcp-ranking/crates/core/src/channel_agent/state.rs
+  s_a6bae72442ec35::t_16aa34168d1762 1-146
+.wt-mcp-ranking/crates/core/src/channel_agent/tests.rs
+  s_a6bae72442ec35::t_2d643f1449bd30 1-633
+.wt-mcp-ranking/crates/core/src/channel_agent/text.rs
+  s_a6bae72442ec35::t_af7d45e30368f3 1-145
+.wt-mcp-ranking/crates/core/src/context/budget.rs
+  s_a6bae72442ec35::t_7221555769a7a1 1-816
+.wt-mcp-ranking/crates/core/src/context/compaction.rs
+  s_a6bae72442ec35::t_6eb2e7743f9715 1-864
+.wt-mcp-ranking/crates/core/src/context/display.rs
+  s_a6bae72442ec35::t_047e91c19a1aee 1-246
+.wt-mcp-ranking/crates/core/src/context/mod.rs
+  s_a6bae72442ec35::t_a2ca36156e0ab0 1-940
+.wt-mcp-ranking/crates/core/src/context/resolver.rs
+  s_a6bae72442ec35::t_f2ade6ae006fc6 1-237
+.wt-mcp-ranking/crates/core/src/context/state.rs
+  s_a6bae72442ec35::t_d93fe3bd5b271e 1-252
+.wt-mcp-ranking/crates/core/src/context/tests.rs
+  s_a6bae72442ec35::t_cfd5bcbe369f48 1-824
+.wt-mcp-ranking/crates/core/src/crypto/mod.rs
+  s_a6bae72442ec35::t_2ca62ec8c85aff 1-196
+.wt-mcp-ranking/crates/core/src/error.rs
+  s_a6bae72442ec35::t_177e6b1067dbcb 1-499
+.wt-mcp-ranking/crates/core/src/evolution/curator.rs
+  s_a6bae72442ec35::t_57a848c2a7b7c4 1
+.wt-mcp-ranking/crates/core/src/evolution/executor.rs
+  s_a6bae72442ec35::t_b8e7f706ad1335 1-386
+.wt-mcp-ranking/crates/core/src/evolution/mod.rs
+  s_a6bae72442ec35::t_d2d04fe85026be 1-852
+.wt-mcp-ranking/crates/core/src/evolution/pending_api.rs
+  s_a6bae72442ec35::t_2493ed9d605d87 1-256
+.wt-mcp-ranking/crates/core/src/evolution/queue.rs
+  s_a6bae72442ec35::t_241da91304674c 1-307
+.wt-mcp-ranking/crates/core/src/evolution/review.rs
+  s_a6bae72442ec35::t_6e75fdc1d673c0 1-621
+.wt-mcp-ranking/crates/core/src/evolution/skill_consolidation.rs
+  s_a6bae72442ec35::t_e412848bad398e 1-429
+.wt-mcp-ranking/crates/core/src/evolution/store.rs
+  s_a6bae72442ec35::t_bbfb893d7c4976 1-245
+.wt-mcp-ranking/crates/core/src/group/coordinator.rs
+  s_a6bae72442ec35::t_9c9cd47dba0a3c 1-150
+.wt-mcp-ranking/crates/core/src/group/crud.rs
+  s_a6bae72442ec35::t_3be3d13abbbd44 1-107
+.wt-mcp-ranking/crates/core/src/group/delegate.rs
+  s_a6bae72442ec35::t_6063af83b1ae91 1-166
+.wt-mcp-ranking/crates/core/src/group/export.rs
+  s_a6bae72442ec35::t_fc377a97e3d635 1-38
+.wt-mcp-ranking/crates/core/src/group/handles.rs
+  s_a6bae72442ec35::t_405e7870110cfa 1-158
+.wt-mcp-ranking/crates/core/src/group/messages.rs
+  s_a6bae72442ec35::t_45b7e5c3ec5292 1-84
+.wt-mcp-ranking/crates/core/src/group/mod.rs
+  s_a6bae72442ec35::t_db4542ea2bcaa0 1-55
+.wt-mcp-ranking/crates/core/src/group/state.rs
+  s_a6bae72442ec35::t_611ed709434d5f 1-148
+.wt-mcp-ranking/crates/core/src/group/tests.rs
+  s_a6bae72442ec35::t_6726cfad6c7d28 1-342
+.wt-mcp-ranking/crates/core/src/group/tools.rs
+  s_a6bae72442ec35::t_bfd7aca92784b9 1-213
+.wt-mcp-ranking/crates/core/src/group/types.rs
+  s_a6bae72442ec35::t_8765a54cfc32b4 1-83
+.wt-mcp-ranking/crates/core/src/human_loop.rs
+  s_a6bae72442ec35::t_5f3f6d91e6dc55 1-508
+.wt-mcp-ranking/crates/core/src/lib.rs
+  s_a6bae72442ec35::t_709625fd5fac1c 1-262
+.wt-mcp-ranking/crates/core/src/llm/anthropic.rs
+  s_a6bae72442ec35::t_d68634f3eb8220 1-453
+.wt-mcp-ranking/crates/core/src/llm/cache_policy.rs
+  s_a6bae72442ec35::t_a56f212c1f70e8 1-196
+.wt-mcp-ranking/crates/core/src/llm/dispatch.rs
+  s_a6bae72442ec35::t_917e52ad79392e 1-239
+.wt-mcp-ranking/crates/core/src/llm/gemini.rs
+  s_a6bae72442ec35::t_5c92c754092341 1-422
+.wt-mcp-ranking/crates/core/src/llm/http.rs
+  s_a6bae72442ec35::t_deb010b5c354e7 1-156
+.wt-mcp-ranking/crates/core/src/llm/messages.rs
+  s_a6bae72442ec35::t_a4b2457f646e12 1-570
+.wt-mcp-ranking/crates/core/src/llm/mod.rs
+  s_a6bae72442ec35::t_bf90a2afe565ea 1-220
+.wt-mcp-ranking/crates/core/src/llm/openai_compatible.rs
+  s_a6bae72442ec35::t_c488639382e6d6 1-614
+.wt-mcp-ranking/crates/core/src/llm/output_cap.rs
+  s_a6bae72442ec35::t_56d0338647c350 1-152
+.wt-mcp-ranking/crates/core/src/llm/provider.rs
+  s_a6bae72442ec35::t_49107290c76ce9 1-19
+.wt-mcp-ranking/crates/core/src/llm/replay_tests.rs
+  s_a6bae72442ec35::t_019ee42f282d81 1-336
+.wt-mcp-ranking/crates/core/src/llm/sse.rs
+  s_a6bae72442ec35::t_ef0691397650b4 1-1007
+.wt-mcp-ranking/crates/core/src/llm/sse/tests.rs
+  s_a6bae72442ec35::t_2c6c6ce0b01cf5 1-70
+.wt-mcp-ranking/crates/core/src/llm/tests.rs
+  s_a6bae72442ec35::t_3647ea1c4047cc 1-842
+.wt-mcp-ranking/crates/core/src/llm/tool_schema.rs
+  s_a6bae72442ec35::t_908e4765a57dbd 1-165
+.wt-mcp-ranking/crates/core/src/llm/usage.rs
+  s_a6bae72442ec35::t_f0b97686f03dd3 1-273
+.wt-mcp-ranking/crates/core/src/mcp/handles.rs
+  s_a6bae72442ec35::t_36270f44e5c394 1-96
+.wt-mcp-ranking/crates/core/src/mcp/headers.rs
+  s_a6bae72442ec35::t_3d73e15b81b165 1-112
+.wt-mcp-ranking/crates/core/src/mcp/helpers.rs
+  s_a6bae72442ec35::t_88cdce1992df6f 1-342
+.wt-mcp-ranking/crates/core/src/mcp/oauth.rs
+  s_a6bae72442ec35::t_cb2a8c4e7b5ca5 1-968
+.wt-mcp-ranking/crates/core/src/mcp/oauth_flow.rs
+  s_a6bae72442ec35::t_3e7ef93a7c7dc1 1-270
+.wt-mcp-ranking/crates/core/src/mcp/security.rs
+  s_a6bae72442ec35::t_dc1702620cf365 1-127
+.wt-mcp-ranking/crates/core/src/mcp/servers.rs
+  s_a6bae72442ec35::t_251867c55f225b 1-226
+.wt-mcp-ranking/crates/core/src/mcp/store.rs
+  s_a6bae72442ec35::t_f0c6ec7d7b9046 1-180
+.wt-mcp-ranking/crates/core/src/mcp/tests/http_add_server.rs
+  s_a6bae72442ec35::t_941851704bf1fd 1-363
+.wt-mcp-ranking/crates/core/src/mcp/tests/mod.rs
+  s_a6bae72442ec35::t_98a9055480e97e 1-2
+.wt-mcp-ranking/crates/core/src/mcp/tests/state_oauth.rs
+  s_a6bae72442ec35::t_676f0625c8008e 1-715
+.wt-mcp-ranking/crates/core/src/mcp/tool_descriptor.rs
+  s_a6bae72442ec35::t_cca82c5d1f0b4f 1-29
+.wt-mcp-ranking/crates/core/src/mcp/transport.rs
+  s_a6bae72442ec35::t_bb9df1c878c8b6 1-861
+.wt-mcp-ranking/crates/core/src/mcp/types.rs
+  s_a6bae72442ec35::t_c3da6921dbbb50 1-173
+.wt-mcp-ranking/crates/core/src/net.rs
+  s_a6bae72442ec35::t_b24e269e44de8c 1-222
+.wt-mcp-ranking/crates/core/src/platform/android_assets.rs
+  s_a6bae72442ec35::t_bcbf7034f4d895 1-91
+.wt-mcp-ranking/crates/core/src/platform/android_linux_env.rs
+  s_a6bae72442ec35::t_7326e621622346 1-863
+.wt-mcp-ranking/crates/core/src/platform/android_linux_env/pty.rs
+  s_a6bae72442ec35::t_573d96dbe25470 1-454
+.wt-mcp-ranking/crates/core/src/platform/ios_ish_env.rs
+  s_a6bae72442ec35::t_f66a7192f5c491 1-482
+.wt-mcp-ranking/crates/core/src/platform_capabilities.rs
+  s_a6bae72442ec35::t_8efe927f85338f 1-451
+.wt-mcp-ranking/crates/core/src/providers.json
+  s_a6bae72442ec35::t_572f13e52a25c8 1-449
+.wt-mcp-ranking/crates/core/src/runtime/agents.rs
+  s_a6bae72442ec35::t_22e564475cbe09 1-73
+.wt-mcp-ranking/crates/core/src/runtime/capability_api.rs
+  s_a6bae72442ec35::t_a3045785d8fc35 1-87
+.wt-mcp-ranking/crates/core/src/runtime/engine.rs
+  s_a6bae72442ec35::t_bc4d5f86ac2608 1-289
+.wt-mcp-ranking/crates/core/src/runtime/handle.rs
+  s_a6bae72442ec35::t_eedcb65d8a28f0 1-211
+.wt-mcp-ranking/crates/core/src/runtime/messaging.rs
+  s_a6bae72442ec35::t_c74620114fd0a1 1-329
+.wt-mcp-ranking/crates/core/src/runtime/mod.rs
+  s_a6bae72442ec35::t_ef3644dae388cb 1-75
+.wt-mcp-ranking/crates/core/src/runtime/session_runtime.rs
+  s_a6bae72442ec35::t_f1b911b6d9bb84 1-320
+.wt-mcp-ranking/crates/core/src/runtime/sessions.rs
+  s_a6bae72442ec35::t_7bbf2d46d5084f 1-213
+.wt-mcp-ranking/crates/core/src/runtime/tests.rs
+  s_a6bae72442ec35::t_ca39ca0d054a50 1-813
+.wt-mcp-ranking/crates/core/src/runtime/tool_context.rs
+  s_a6bae72442ec35::t_09aee02113c7b5 1-218
+.wt-mcp-ranking/crates/core/src/scene_prompt.rs
+  s_a6bae72442ec35::t_18b397cc9aebb6 1-400
+.wt-mcp-ranking/crates/core/src/session/history.rs
+  s_a6bae72442ec35::t_6c8b65c9778977 1-344
+.wt-mcp-ranking/crates/core/src/session/lifecycle.rs
+  s_a6bae72442ec35::t_ffa2f039d63c69 1-218
+.wt-mcp-ranking/crates/core/src/session/mod.rs
+  s_a6bae72442ec35::t_05fbd7c3394463 1-37
+.wt-mcp-ranking/crates/core/src/session/mutation.rs
+  s_a6bae72442ec35::t_ba375a0daaa19c 1-233
+.wt-mcp-ranking/crates/core/src/session/store.rs
+  s_a6bae72442ec35::t_969434804c6dea 1-104
+.wt-mcp-ranking/crates/core/src/session/tests.rs
+  s_a6bae72442ec35::t_5c4c18567763a6 1-508
+.wt-mcp-ranking/crates/core/src/session/types.rs
+  s_a6bae72442ec35::t_2449e74cdf938f 1-57
+.wt-mcp-ranking/crates/core/src/skills/afs.rs
+  s_a6bae72442ec35::t_7d8ffc46540423 1-167
+.wt-mcp-ranking/crates/core/src/skills/bundled.rs
+  s_a6bae72442ec35::t_6f933158a3f63a 1-158
+.wt-mcp-ranking/crates/core/src/skills/bundled_seeds/code-helper/SKILL.md
+  s_a6bae72442ec35::t_81e9a1e48aa250 1-28
+.wt-mcp-ranking/crates/core/src/skills/bundled_seeds/daily-planner/SKILL.md
+  s_a6bae72442ec35::t_5dcb822d2c4e11 1-31
+.wt-mcp-ranking/crates/core/src/skills/bundled_seeds/summarizer/SKILL.md
+  s_a6bae72442ec35::t_b0923e265f222f 1-30
+.wt-mcp-ranking/crates/core/src/skills/bundled_seeds/translator/SKILL.md
+  s_a6bae72442ec35::t_e399dc440c8d4a 1-25
+.wt-mcp-ranking/crates/core/src/skills/bundled_seeds/web-researcher/SKILL.md
+  s_a6bae72442ec35::t_9bf7b5d66ceae3 1-26
+.wt-mcp-ranking/crates/core/src/skills/bundled_seeds/writing-assistant/SKILL.md
+  s_a6bae72442ec35::t_da8f81e79a6e8f 1-35
+.wt-mcp-ranking/crates/core/src/skills/catalog.rs
+  s_a6bae72442ec35::t_d6e3697b9269f4 1-270
+.wt-mcp-ranking/crates/core/src/skills/commands.rs
+  s_a6bae72442ec35::t_ee303067d242a3 1-466
+.wt-mcp-ranking/crates/core/src/skills/config.rs
+  s_a6bae72442ec35::t_b1a55b91753528 1-368
+.wt-mcp-ranking/crates/core/src/skills/curator.rs
+  s_a6bae72442ec35::t_106f5f8d1230a3 1-336
+.wt-mcp-ranking/crates/core/src/skills/install.rs
+  s_a6bae72442ec35::t_1498ee9b14084d 1-416
+.wt-mcp-ranking/crates/core/src/skills/lifecycle.rs
+  s_a6bae72442ec35::t_fd73405d491a63 1-500
+.wt-mcp-ranking/crates/core/src/skills/limits.rs
+  s_a6bae72442ec35::t_f54b199ef72f52 1-23
+.wt-mcp-ranking/crates/core/src/skills/mod.rs
+  s_a6bae72442ec35::t_f4adba13d91133 1-114
+.wt-mcp-ranking/crates/core/src/skills/paths.rs
+  s_a6bae72442ec35::t_eaa7f0000e1ff4 1-320
+.wt-mcp-ranking/crates/core/src/skills/private_skill.rs
+  s_a6bae72442ec35::t_89734634be97d7 1-316
+.wt-mcp-ranking/crates/core/src/skills/prompt.rs
+  s_a6bae72442ec35::t_ee301744587c27 1-194
+.wt-mcp-ranking/crates/core/src/skills/remediation.rs
+  s_a6bae72442ec35::t_cf3677c755d784 1-224
+.wt-mcp-ranking/crates/core/src/skills/secrets.rs
+  s_a6bae72442ec35::t_fea47a0b9da174 1-338
+.wt-mcp-ranking/crates/core/src/skills/session.rs
+  s_a6bae72442ec35::t_3f20dd914a5cf9 1-195
+.wt-mcp-ranking/crates/core/src/skills/skill_load.rs
+  s_a6bae72442ec35::t_b917b469e9bafa 1-157
+.wt-mcp-ranking/crates/core/src/skills/snapshots.rs
+  s_a6bae72442ec35::t_02b4e41056315f 1-244
+.wt-mcp-ranking/crates/core/src/skills/source_registry.rs
+  s_a6bae72442ec35::t_34c1b661272fbf 1-224
+.wt-mcp-ranking/crates/core/src/skills/status.rs
+  s_a6bae72442ec35::t_a7f00f168c5bfb 1-774
+.wt-mcp-ranking/crates/core/src/skills/tests.rs
+  s_a6bae72442ec35::t_3aa6074b02070e 1-83
+.wt-mcp-ranking/crates/core/src/skills/tests/install.rs
+  s_a6bae72442ec35::t_184b0658db1251 1-291
+.wt-mcp-ranking/crates/core/src/skills/tests/prompt_session.rs
+  s_a6bae72442ec35::t_88b52e868dfde4 1-688
+.wt-mcp-ranking/crates/core/src/skills/tests/status_config.rs
+  s_a6bae72442ec35::t_cb67222973f77f 1-474
+.wt-mcp-ranking/crates/core/src/skills/types.rs
+  s_a6bae72442ec35::t_abb1e307b2e6a9 1-193
+.wt-mcp-ranking/crates/core/src/skills/usage.rs
+  s_a6bae72442ec35::t_3232d7ec4d3667 1-220
+.wt-mcp-ranking/crates/core/src/storage/atomic.rs
+  s_a6bae72442ec35::t_3c81f2611a19cd 1-43
+.wt-mcp-ranking/crates/core/src/storage/attachments.rs
+  s_a6bae72442ec35::t_1f238ebb7488da 1-275
+.wt-mcp-ranking/crates/core/src/storage/bridge.rs
+  s_a6bae72442ec35::t_34e1f76adf3be6 1-376
+.wt-mcp-ranking/crates/core/src/storage/filesystem.rs
+  s_a6bae72442ec35::t_c7a1223b3fbcb6 1-203
+.wt-mcp-ranking/crates/core/src/storage/handles.rs
+  s_a6bae72442ec35::t_7d45e5213031fc 1-195
+.wt-mcp-ranking/crates/core/src/storage/mime.rs
+  s_a6bae72442ec35::t_e646d99e0eaacf 1-36
+.wt-mcp-ranking/crates/core/src/storage/mod.rs
+  s_a6bae72442ec35::t_7712c718794e87 1-45
+.wt-mcp-ranking/crates/core/src/storage/tests.rs
+  s_a6bae72442ec35::t_9f9ec6569e8ff9 1-359
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/anthropic/content_block_split.sse
+  s_a6bae72442ec35::t_b0eb8c10b9f738 1-32
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/anthropic/text_only.sse
+  s_a6bae72442ec35::t_73154e09358130 1-23
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/anthropic/thinking_then_text.sse
+  s_a6bae72442ec35::t_30f2ff076240d6 1-29
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/anthropic/tool_call_single.sse
+  s_a6bae72442ec35::t_e8f1335caba3c5 1-20
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/anthropic/truncated.sse
+  s_a6bae72442ec35::t_7a814bac67cda0 1-9
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/gemini/chunked_parts.sse
+  s_a6bae72442ec35::t_dbfc3c8055cbbb 1-3
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/gemini/text_only.sse
+  s_a6bae72442ec35::t_2b016d5a4ce3ae 1-7
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/gemini/tool_call_single.sse
+  s_a6bae72442ec35::t_a3133fa09aefa7 1
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/gemini/truncated.sse
+  s_a6bae72442ec35::t_7235be5097550b 1-2
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/openai/reasoning_then_text.sse
+  s_a6bae72442ec35::t_4c2dae84b50ecb 1-13
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/openai/text_only.sse
+  s_a6bae72442ec35::t_ba3eb7cb7b561d 1-11
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/openai/tool_call_parallel.sse
+  s_a6bae72442ec35::t_63dc5eb264e93b 1-9
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/openai/tool_call_single.sse
+  s_a6bae72442ec35::t_3a9af94fe1c92c 1-9
+.wt-mcp-ranking/crates/core/src/tests/fixtures/llm/openai/truncated.sse
+  s_a6bae72442ec35::t_af394e261197ff 1-4
+.wt-mcp-ranking/crates/core/src/tools/browser.rs
+  s_a6bae72442ec35::t_94c6581cd9be06 1-390
+.wt-mcp-ranking/crates/core/src/tools/builtin/handlers.rs
+  s_a6bae72442ec35::t_62dea2c65dd282 1-237
+.wt-mcp-ranking/crates/core/src/tools/builtin/mcp.rs
+  s_a6bae72442ec35::t_8f768129b57696 1-232
+.wt-mcp-ranking/crates/core/src/tools/builtin/mod.rs
+  s_a6bae72442ec35::t_e3a3c6f917c1a8 1-101
+.wt-mcp-ranking/crates/core/src/tools/builtin/shell.rs
+  s_a6bae72442ec35::t_cab92c2ac42eff 1-208
+.wt-mcp-ranking/crates/core/src/tools/builtin/shell_inject.rs
+  s_a6bae72442ec35::t_7aa1bdf683e3a1 1-458
+.wt-mcp-ranking/crates/core/src/tools/builtin/shell_policy.rs
+  s_a6bae72442ec35::t_e0a9e2d6a26986 1-655
+.wt-mcp-ranking/crates/core/src/tools/builtin/shell_safe.rs
+  s_a6bae72442ec35::t_bc13f361e055b4 1-259
+.wt-mcp-ranking/crates/core/src/tools/builtin/shell_util.rs
+  s_a6bae72442ec35::t_5268ec6b5bfc35 1-23
+.wt-mcp-ranking/crates/core/src/tools/builtin/tests.rs
+  s_a6bae72442ec35::t_22b209c17542a6 1-575
+.wt-mcp-ranking/crates/core/src/tools/file/apply_patch/apply.rs
+  s_a6bae72442ec35::t_001d4864b93846 1-388
+.wt-mcp-ranking/crates/core/src/tools/file/apply_patch/errors.rs
+  s_a6bae72442ec35::t_d720a874f3340b 1-278
+.wt-mcp-ranking/crates/core/src/tools/file/apply_patch/mod.rs
+  s_a6bae72442ec35::t_a06f5af8aa331f 1-66
+.wt-mcp-ranking/crates/core/src/tools/file/apply_patch/parser.rs
+  s_a6bae72442ec35::t_8dcdc229001d2b 1-311
+.wt-mcp-ranking/crates/core/src/tools/file/apply_patch/seek.rs
+  s_a6bae72442ec35::t_7a7bfaedbbf3bd 1-168
+.wt-mcp-ranking/crates/core/src/tools/file/apply_patch/tests.rs
+  s_a6bae72442ec35::t_0c960cc0997078 1-11
+.wt-mcp-ranking/crates/core/src/tools/file/descriptors.rs
+  s_a6bae72442ec35::t_c3f88780269f77 1-150
+.wt-mcp-ranking/crates/core/src/tools/file/mod.rs
+  s_a6bae72442ec35::t_d0b8c2fabac622 1-71
+.wt-mcp-ranking/crates/core/src/tools/file/paths.rs
+  s_a6bae72442ec35::t_49300eeaf7169c 1-131
+.wt-mcp-ranking/crates/core/src/tools/file/progress.rs
+  s_a6bae72442ec35::t_e9f6485520a3a6 1-85
+.wt-mcp-ranking/crates/core/src/tools/file/read.rs
+  s_a6bae72442ec35::t_284fd0c1ba6c2e 1-89
+.wt-mcp-ranking/crates/core/src/tools/file/tests.rs
+  s_a6bae72442ec35::t_f2e63d9ca44825 1-451
+.wt-mcp-ranking/crates/core/src/tools/http.rs
+  s_a6bae72442ec35::t_ccd4b47f7eb695 1-404
+.wt-mcp-ranking/crates/core/src/tools/loop.rs
+  s_a6bae72442ec35::t_2f20954c958beb 1-608
+.wt-mcp-ranking/crates/core/src/tools/loop/descriptors.rs
+  s_a6bae72442ec35::t_943e71763d6c51 1-74
+.wt-mcp-ranking/crates/core/src/tools/loop/execution.rs
+  s_a6bae72442ec35::t_ee8e11db7eb92c 1-537
+.wt-mcp-ranking/crates/core/src/tools/loop/limits.rs
+  s_a6bae72442ec35::t_819876f79d1d7f 1-18
+.wt-mcp-ranking/crates/core/src/tools/loop/runtime.rs
+  s_a6bae72442ec35::t_4c912c2e7b782f 1-774
+.wt-mcp-ranking/crates/core/src/tools/loop/runtime_tests.rs
+  s_a6bae72442ec35::t_826c1ef1f62aac 1-501
+.wt-mcp-ranking/crates/core/src/tools/loop/tests.rs
+  s_a6bae72442ec35::t_7ee50ff18b3ca0 1-6
+.wt-mcp-ranking/crates/core/src/tools/loop/tests/cancel_panic.rs
+  s_a6bae72442ec35::t_83273c39395a67 1-366
+.wt-mcp-ranking/crates/core/src/tools/loop/tests/limits_trace_execution.rs
+  s_a6bae72442ec35::t_5f79aece3feb80 1-269
+.wt-mcp-ranking/crates/core/src/tools/loop/tests/skill_protocol.rs
+  s_a6bae72442ec35::t_0df8046314346d 1-552
+.wt-mcp-ranking/crates/core/src/tools/loop/trace.rs
+  s_a6bae72442ec35::t_bea1e9d87ceadc 1-163
+.wt-mcp-ranking/crates/core/src/tools/loop/types.rs
+  s_a6bae72442ec35::t_c089990dbd871b 1-61
+.wt-mcp-ranking/crates/core/src/tools/media.rs
+  s_a6bae72442ec35::t_596b4729057345 1-798
+.wt-mcp-ranking/crates/core/src/tools/memory.rs
+  s_a6bae72442ec35::t_8346bef91240e5 1-558
+.wt-mcp-ranking/crates/core/src/tools/registry/bridge.rs
+  s_a6bae72442ec35::t_cb98b001a9abbe 1-54
+.wt-mcp-ranking/crates/core/src/tools/registry/mod.rs
+  s_a6bae72442ec35::t_63cb2b37c41b80 1-34
+.wt-mcp-ranking/crates/core/src/tools/registry/pending.rs
+  s_a6bae72442ec35::t_4f1096461dcca7 1-95
+.wt-mcp-ranking/crates/core/src/tools/registry/prepare.rs
+  s_a6bae72442ec35::t_8fda74fc9fdc0f 1-246
+.wt-mcp-ranking/crates/core/src/tools/registry/rate_limit.rs
+  s_a6bae72442ec35::t_bdab8241e30fe6 1-86
+.wt-mcp-ranking/crates/core/src/tools/registry/redact.rs
+  s_a6bae72442ec35::t_8839a959ab82ff 1-247
+.wt-mcp-ranking/crates/core/src/tools/registry/registry.rs
+  s_a6bae72442ec35::t_d8b07d217250c0 1-143
+.wt-mcp-ranking/crates/core/src/tools/registry/tests.rs
+  s_a6bae72442ec35::t_9c562ebbf167fa 1-371
+.wt-mcp-ranking/crates/core/src/tools/registry/types.rs
+  s_a6bae72442ec35::t_886f224f9fd642 1-70
+.wt-mcp-ranking/crates/core/src/tools/skill.rs
+  s_a6bae72442ec35::t_c08834d6b52fcf 1-430
+.wt-mcp-ranking/crates/core/src/tools/web_fetch.rs
+  s_a6bae72442ec35::t_12b7bae217d96b 1-247
+.wt-mcp-ranking/crates/core/src/tools/web_search.rs
+  s_a6bae72442ec35::t_c1916985151b16 1-458
+.wt-mcp-ranking/crates/core/src/turn/attachments.rs
+  s_a6bae72442ec35::t_10be57d5aa92b5 1-457
+.wt-mcp-ranking/crates/core/src/turn/diagnostics.rs
+  s_a6bae72442ec35::t_8ab292ac8ba09e 1-301
+.wt-mcp-ranking/crates/core/src/turn/finalize.rs
+  s_a6bae72442ec35::t_78eea22f7c0840 1-197
+.wt-mcp-ranking/crates/core/src/turn/history.rs
+  s_a6bae72442ec35::t_7f27b9c188ab45 1-240
+.wt-mcp-ranking/crates/core/src/turn/integration_tests.rs
+  s_a6bae72442ec35::t_af1da467cf10e2 1-213
+.wt-mcp-ranking/crates/core/src/turn/mod.rs
+  s_a6bae72442ec35::t_d2f9dee52a172d 1-179
+.wt-mcp-ranking/crates/core/src/turn/orchestration/collected.rs
+  s_a6bae72442ec35::t_cd4ead7932a2e3 1-401
+.wt-mcp-ranking/crates/core/src/turn/orchestration/mod.rs
+  s_a6bae72442ec35::t_e6be8c0240bf46 1-54
+.wt-mcp-ranking/crates/core/src/turn/orchestration/streaming.rs
+  s_a6bae72442ec35::t_a183813862e5c3 1-576
+.wt-mcp-ranking/crates/core/src/turn/prepare.rs
+  s_a6bae72442ec35::t_230d8957963da4 1-338
+.wt-mcp-ranking/crates/core/src/turn/prompt.rs
+  s_a6bae72442ec35::t_8ba46d1bb33fd6 1-546
+.wt-mcp-ranking/crates/core/src/turn/tests/cancelled.rs
+  s_a6bae72442ec35::t_34d1568197a8a9 1-348
+.wt-mcp-ranking/crates/core/src/turn/tests/common.rs
+  s_a6bae72442ec35::t_aa83e644130c1a 1-167
+.wt-mcp-ranking/crates/core/src/turn/tests/lifecycle.rs
+  s_a6bae72442ec35::t_c3b10312e9bdb7 1-552
+.wt-mcp-ranking/crates/core/src/turn/tests/mod.rs
+  s_a6bae72442ec35::t_d2af3046022855 1-4
+.wt-mcp-ranking/crates/core/src/turn/tests/prompt.rs
+  s_a6bae72442ec35::t_c7bee07201585d 1-429
+.wt-mcp-ranking/crates/core/src/types/mobile.rs
+  s_a6bae72442ec35::t_4483ef94fd5ebc 1-935
+.wt-mcp-ranking/crates/core/src/workspace/files.rs
+  s_a6bae72442ec35::t_4b6d9d5f882358 1-286
+.wt-mcp-ranking/crates/core/src/workspace/journal.rs
+  s_a6bae72442ec35::t_d607edc90eedc5 1-294
+.wt-mcp-ranking/crates/core/src/workspace/meta.rs
+  s_a6bae72442ec35::t_aa605c3424871c 1-40
+.wt-mcp-ranking/crates/core/src/workspace/mod.rs
+  s_a6bae72442ec35::t_f662759a42b323 1-167
+.wt-mcp-ranking/crates/core/src/workspace/paths.rs
+  s_a6bae72442ec35::t_23e15f7eb72ec4 1-133
+.wt-mcp-ranking/crates/core/src/workspace/profile.rs
+  s_a6bae72442ec35::t_8aba6a4d71c2ff 1-278
+.wt-mcp-ranking/crates/core/src/workspace/prompt.rs
+  s_a6bae72442ec35::t_f2e329c4fa0004 1-393
+.wt-mcp-ranking/crates/core/src/workspace/recall/corpus.rs
+  s_a6bae72442ec35::t_edd6fd08946b93 1-297
+.wt-mcp-ranking/crates/core/src/workspace/recall/index.rs
+  s_a6bae72442ec35::t_097902422ba10c 1-432
+.wt-mcp-ranking/crates/core/src/workspace/recall/mod.rs
+  s_a6bae72442ec35::t_053eed1ef21219 1-276
+.wt-mcp-ranking/crates/core/src/workspace/recall/sql.rs
+  s_a6bae72442ec35::t_9060bc2f81fc81 1-393
+.wt-mcp-ranking/crates/core/src/workspace/recall/worker.rs
+  s_a6bae72442ec35::t_900a6bd9109180 1-110
+.wt-mcp-ranking/crates/core/src/workspace/reseed.rs
+  s_a6bae72442ec35::t_5f2358f411c6c8 1-117
+.wt-mcp-ranking/crates/core/src/workspace/search.rs
+  s_a6bae72442ec35::t_1464a6fadc94bc 1-203
+.wt-mcp-ranking/crates/core/src/workspace/seeds/AGENTS.md
+  s_a6bae72442ec35::t_d60e24e0d4904f 1-53
+.wt-mcp-ranking/crates/core/src/workspace/seeds/BOOTSTRAP.md
+  s_a6bae72442ec35::t_3b043df06eba07 1-76
+.wt-mcp-ranking/crates/core/src/workspace/seeds/HEARTBEAT.md
+  s_a6bae72442ec35::t_f9f3fbed6a3d2c 1-18
+.wt-mcp-ranking/crates/core/src/workspace/seeds/IDENTITY.md
+  s_a6bae72442ec35::t_7da734de2b57d9 1-8
+.wt-mcp-ranking/crates/core/src/workspace/seeds/MEMORY.md
+  s_a6bae72442ec35::t_923894a4dec2a4 1-7
+.wt-mcp-ranking/crates/core/src/workspace/seeds/PROJECT.md
+  s_a6bae72442ec35::t_ba2eb839e65487 1-3
+.wt-mcp-ranking/crates/core/src/workspace/seeds/README.md
+  s_a6bae72442ec35::t_2e300a3d6d6ad7 1-20
+.wt-mcp-ranking/crates/core/src/workspace/seeds/SOUL.md
+  s_a6bae72442ec35::t_9b4d6fdd342631 1-23
+.wt-mcp-ranking/crates/core/src/workspace/seeds/TOOLS.md
+  s_a6bae72442ec35::t_def9d6050bd10c 1-11
+.wt-mcp-ranking/crates/core/src/workspace/seeds/USER.md
+  s_a6bae72442ec35::t_7e4c58ff833a9f 1-6
+.wt-mcp-ranking/crates/core/src/workspace/tests.rs
+  s_a6bae72442ec35::t_a59cd994406e32 1-682
+.wt-mcp-ranking/crates/core/src/workspace/types.rs
+  s_a6bae72442ec35::t_ccfe52fdbb156e 1-59
+.wt-mcp-ranking/crates/core/tests/integration_api_contract.rs
+  s_a6bae72442ec35::t_ed4b8dd9a634fe 1-134
+.wt-mcp-ranking/crates/features/evolution/Cargo.toml
+  s_a6bae72442ec35::t_d4038d63a2f762 1-53
+.wt-mcp-ranking/crates/features/evolution/prompts/combined_review.md
+  s_a6bae72442ec35::t_d66b5c601d496b 1-7
+.wt-mcp-ranking/crates/features/evolution/prompts/memory_review.md
+  s_a6bae72442ec35::t_e9a018478875f5 1-37
+.wt-mcp-ranking/crates/features/evolution/prompts/skill_review.md
+  s_a6bae72442ec35::t_5f72e2d9f992b2 1-49
+.wt-mcp-ranking/crates/features/evolution/src/config.rs
+  s_a6bae72442ec35::t_a152090439968a 1-255
+.wt-mcp-ranking/crates/features/evolution/src/counter.rs
+  s_a6bae72442ec35::t_f706f6b810dc02 1-417
+.wt-mcp-ranking/crates/features/evolution/src/error.rs
+  s_a6bae72442ec35::t_162ff5d11ef702 1-267
+.wt-mcp-ranking/crates/features/evolution/src/fuzzy.rs
+  s_a6bae72442ec35::t_3f1964a264ba90 1-666
+.wt-mcp-ranking/crates/features/evolution/src/hook.rs
+  s_a6bae72442ec35::t_c66f9dd04e9b09 1-667
+.wt-mcp-ranking/crates/features/evolution/src/io.rs
+  s_a6bae72442ec35::t_209ae168d8a77c 1-181
+.wt-mcp-ranking/crates/features/evolution/src/job/aggregator.rs
+  s_a6bae72442ec35::t_4d6ec7c4ed5057 1-221
+.wt-mcp-ranking/crates/features/evolution/src/job/helpers.rs
+  s_a6bae72442ec35::t_b1f59307592a74 1-538
+.wt-mcp-ranking/crates/features/evolution/src/job/llm_integration.rs
+  s_a6bae72442ec35::t_6cb39801d71334 1-102
+.wt-mcp-ranking/crates/features/evolution/src/job/mod.rs
+  s_a6bae72442ec35::t_71873da78ddfd8 1-789
+.wt-mcp-ranking/crates/features/evolution/src/job/tests.rs
+  s_a6bae72442ec35::t_d54645d002f7f9 1-671
+.wt-mcp-ranking/crates/features/evolution/src/lib.rs
+  s_a6bae72442ec35::t_37983297d14535 1-162
+.wt-mcp-ranking/crates/features/evolution/src/queue.rs
+  s_a6bae72442ec35::t_96b24e0bf1269c 1-604
+.wt-mcp-ranking/crates/features/evolution/src/rollback.rs
+  s_a6bae72442ec35::t_55e302f3fc01df 1-313
+.wt-mcp-ranking/crates/features/evolution/src/tools/mod.rs
+  s_a6bae72442ec35::t_bef1d3be1ff17d 1-721
+.wt-mcp-ranking/crates/features/evolution/src/tools/tests.rs
+  s_a6bae72442ec35::t_5cbf0277bf067b 1-386
+.wt-mcp-ranking/crates/features/evolution/src/traits.rs
+  s_a6bae72442ec35::t_e75501af38d08d 1-397
+.wt-mcp-ranking/crates/features/evolution/src/types.rs
+  s_a6bae72442ec35::t_6ddcd3177dbb11 1-423
+.wt-mcp-ranking/crates/features/skills/Cargo.toml
+  s_a6bae72442ec35::t_ad63653d5ec850 1-53
+.wt-mcp-ranking/crates/features/skills/src/afs_traits.rs
+  s_a6bae72442ec35::t_901b0c0e6394d8 1-430
+.wt-mcp-ranking/crates/features/skills/src/catalog/mod.rs
+  s_a6bae72442ec35::t_8b684d98c899f2 1-536
+.wt-mcp-ranking/crates/features/skills/src/catalog/tests.rs
+  s_a6bae72442ec35::t_e1fa5896fd14c6 1-277
+.wt-mcp-ranking/crates/features/skills/src/gating.rs
+  s_a6bae72442ec35::t_bb6f0dacff3f0f 1-355
+.wt-mcp-ranking/crates/features/skills/src/lib.rs
+  s_a6bae72442ec35::t_eebe4691a75d2f 1-89
+.wt-mcp-ranking/crates/features/skills/src/parser.rs
+  s_a6bae72442ec35::t_5d2da840b5fe67 1-552
+.wt-mcp-ranking/crates/features/skills/src/registry/discovery.rs
+  s_a6bae72442ec35::t_77d9ddf76a4c99 1-434
+.wt-mcp-ranking/crates/features/skills/src/registry/install.rs
+  s_a6bae72442ec35::t_6178b6fca81fcd 1-408
+.wt-mcp-ranking/crates/features/skills/src/registry/mod.rs
+  s_a6bae72442ec35::t_6b0e23ea9ee90d 1-484
+.wt-mcp-ranking/crates/features/skills/src/registry/tests.rs
+  s_a6bae72442ec35::t_07a9dd4c1a068a 1-966
+.wt-mcp-ranking/crates/features/skills/src/registry/tests_multiuser.rs
+  s_a6bae72442ec35::t_07baa582c7dc50 1-901
+.wt-mcp-ranking/crates/features/skills/src/security.rs
+  s_a6bae72442ec35::t_3964ce09a55828 1-202
+.wt-mcp-ranking/crates/features/skills/src/selector/mod.rs
+  s_a6bae72442ec35::t_ec79315443e4a7 1-287
+.wt-mcp-ranking/crates/features/skills/src/selector/tests.rs
+  s_a6bae72442ec35::t_c9bd3b6e65a9ab 1-527
+.wt-mcp-ranking/crates/features/skills/src/types/mod.rs
+  s_a6bae72442ec35::t_ac3087184f6a00 1-478
+.wt-mcp-ranking/crates/features/skills/src/types/tests.rs
+  s_a6bae72442ec35::t_5bf34512eadb54 1-479
+.wt-mcp-ranking/crates/features/skills/src/v2.rs
+  s_a6bae72442ec35::t_b2368fd38a5040 1-294
+.wt-mcp-ranking/crates/features/skills/src/validation.rs
+  s_a6bae72442ec35::t_ae5e6f240c408a 1-488
+.wt-mcp-ranking/deny.toml
+  s_a6bae72442ec35::t_df75171677bd08 1-98
+.wt-mcp-ranking/docs/README.md
+  s_a6bae72442ec35::t_2de306f77c3c66 1-53
+.wt-mcp-ranking/docs/README.zh-CN.md
+  s_a6bae72442ec35::t_42eb7d5dace882 1-34
+.wt-mcp-ranking/docs/agent-app-actions.md
+  s_a6bae72442ec35::t_23edff9fd445c7 1-123
+.wt-mcp-ranking/docs/agent-app-actions.zh-CN.md
+  s_a6bae72442ec35::t_a2a4d03efb08ce 1-79
+.wt-mcp-ranking/docs/agent-provider-protocol.md
+  s_a6bae72442ec35::t_0ac5298e8f2fcb 1-328
+.wt-mcp-ranking/docs/agent-provider-protocol.zh-CN.md
+  s_a6bae72442ec35::t_8556316346cbb3 1-129
+.wt-mcp-ranking/docs/ai-coding-guidelines.md
+  s_a6bae72442ec35::t_f05c4a519c2c9a 1-221
+.wt-mcp-ranking/docs/api-contract.md
+  s_a6bae72442ec35::t_346d4e77ba2f99 1-158
+.wt-mcp-ranking/docs/api-contract.zh-CN.md
+  s_a6bae72442ec35::t_712a204d76948e 1-92
+.wt-mcp-ranking/docs/architecture.md
+  s_a6bae72442ec35::t_3ef85356059af5 1-331
+.wt-mcp-ranking/docs/architecture.zh-CN.md
+  s_a6bae72442ec35::t_c057f29a8eee44 1-70
+.wt-mcp-ranking/docs/capability-admission.md
+  s_a6bae72442ec35::t_82c040b42b68f7 1-203
+.wt-mcp-ranking/docs/capability-admission.zh-CN.md
+  s_a6bae72442ec35::t_59ea50f6673efc 1-86
+.wt-mcp-ranking/docs/channel-capabilities.md
+  s_a6bae72442ec35::t_735edb122e849e 1-466
+.wt-mcp-ranking/docs/channel-capabilities.zh-CN.md
+  s_a6bae72442ec35::t_d07e90b2ad38bc 1-78
+.wt-mcp-ranking/docs/channel-provider-architecture.md
+  s_a6bae72442ec35::t_f6f9bb8486bdef 1-277
+.wt-mcp-ranking/docs/channel-provider-architecture.zh-CN.md
+  s_a6bae72442ec35::t_e24b81c84bcfb2 1-60
+.wt-mcp-ranking/docs/demo-guide.md
+  s_a6bae72442ec35::t_72ae25e8119c55 1-26
+.wt-mcp-ranking/docs/demo-guide.zh-CN.md
+  s_a6bae72442ec35::t_9d3448265cd36a 1-58
+.wt-mcp-ranking/docs/legal/cla/README.md
+  s_a6bae72442ec35::t_b93217b429f802 1-17
+.wt-mcp-ranking/docs/local-a2a-xchannel.md
+  s_a6bae72442ec35::t_15937327fa3431 1-34
+.wt-mcp-ranking/docs/local-a2a-xchannel.zh-CN.md
+  s_a6bae72442ec35::t_d1d035c7ac5467 1-34
+.wt-mcp-ranking/docs/mobile-capabilities.md
+  s_a6bae72442ec35::t_7105d02c88e8e4 1-462
+.wt-mcp-ranking/docs/mobile-capabilities.zh-CN.md
+  s_a6bae72442ec35::t_dabe2736585f28 1-95
+.wt-mcp-ranking/docs/module-context.md
+  s_a6bae72442ec35::t_d097de814a616e 1-343
+.wt-mcp-ranking/docs/module-evolution.md
+  s_a6bae72442ec35::t_49338a5913c31b 1-129
+.wt-mcp-ranking/docs/module-llm.md
+  s_a6bae72442ec35::t_411b6d1e965c6e 1-383
+.wt-mcp-ranking/docs/module-mcp.md
+  s_a6bae72442ec35::t_f4377d4eea27b2 1-276
+.wt-mcp-ranking/docs/module-skills.md
+  s_a6bae72442ec35::t_e9df15c5c8a21d 1-111
+.wt-mcp-ranking/docs/module-tools.md
+  s_a6bae72442ec35::t_d707a447962bb8 1-75
+.wt-mcp-ranking/docs/module-turn.md
+  s_a6bae72442ec35::t_c27d3456d50362 1-196
+.wt-mcp-ranking/docs/module-workspace.md
+  s_a6bae72442ec35::t_6f7d9eb7062a36 1-333
+.wt-mcp-ranking/docs/naming-migration.md
+  s_a6bae72442ec35::t_23d2e0686b69d5 1-20
+.wt-mcp-ranking/docs/naming-migration.zh-CN.md
+  s_a6bae72442ec35::t_e4f95134200427 1-29
+.wt-mcp-ranking/docs/overview.md
+  s_a6bae72442ec35::t_abc58d90fd3ee9 1-19
+.wt-mcp-ranking/docs/overview.zh-CN.md
+  s_a6bae72442ec35::t_1862b0e38e92c8 1-14
+.wt-mcp-ranking/docs/sdk-adapter-parity.md
+  s_a6bae72442ec35::t_82290f7a8d6e9c 1-61
+.wt-mcp-ranking/docs/sdk-adapter-parity.zh-CN.md
+  s_a6bae72442ec35::t_76d4a11de0fc63 1-56
+.wt-mcp-ranking/docs/sdk-integration.md
+  s_a6bae72442ec35::t_ba88ad0268707e 1-123
+.wt-mcp-ranking/docs/sdk-integration.zh-CN.md
+  s_a6bae72442ec35::t_d49a2dd22e64ac 1-83
+.wt-mcp-ranking/examples/README.md
+  s_a6bae72442ec35::t_3aaac36cd483d2 1-100
+.wt-mcp-ranking/examples/README.zh-CN.md
+  s_a6bae72442ec35::t_f43fbc39201236 1-63
+.wt-mcp-ranking/examples/flutter/.gitignore
+  s_a6bae72442ec35::t_04f16cc43a15e5 1-46
+.wt-mcp-ranking/examples/flutter/.metadata
+  s_a6bae72442ec35::t_481493ab517d11 1-33
+.wt-mcp-ranking/examples/flutter/README.md
+  s_a6bae72442ec35::t_9d10bad198750c 1-54
+.wt-mcp-ranking/examples/flutter/analysis_options.yaml
+  s_a6bae72442ec35::t_577fc9fbd76d7a 1-17
+.wt-mcp-ranking/examples/flutter/android/.gitignore
+  s_a6bae72442ec35::t_73503c173d61b0 1-14
+.wt-mcp-ranking/examples/flutter/android/app/build.gradle.kts
+  s_a6bae72442ec35::t_8980105afba78c 1-61
+.wt-mcp-ranking/examples/flutter/android/app/src/debug/AndroidManifest.xml
+  s_a6bae72442ec35::t_b5b9a393c56041 1-7
+.wt-mcp-ranking/examples/flutter/android/app/src/main/AndroidManifest.xml
+  s_a6bae72442ec35::t_29bfcd12331f75 1-75
+.wt-mcp-ranking/examples/flutter/android/app/src/main/assets/engine-bridge/cc-bridge.mjs
+  s_a6bae72442ec35::t_145a406a20cabc 1-169
+.wt-mcp-ranking/examples/flutter/android/app/src/main/assets/engine-bridge/codex-bridge.mjs
+  s_a6bae72442ec35::t_25c221860d86b8 1-138
+.wt-mcp-ranking/examples/flutter/android/app/src/main/kotlin/com/napa/app/test/MainActivity.kt
+  s_a6bae72442ec35::t_496a934b46bf2e 1-5
+.wt-mcp-ranking/examples/flutter/android/app/src/main/res/drawable-v21/launch_background.xml
+  s_a6bae72442ec35::t_c0cf84c832193d 1-12
+.wt-mcp-ranking/examples/flutter/android/app/src/main/res/drawable/launch_background.xml
+  s_a6bae72442ec35::t_cef0607692ef1f 1-12
+.wt-mcp-ranking/examples/flutter/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+  s_a6bae72442ec35::t_079e0945503686 1-6
+.wt-mcp-ranking/examples/flutter/android/app/src/main/res/values-night/styles.xml
+  s_a6bae72442ec35::t_225fd3de93c504 1-18
+.wt-mcp-ranking/examples/flutter/android/app/src/main/res/values/styles.xml
+  s_a6bae72442ec35::t_97456e7a036721 1-18
+.wt-mcp-ranking/examples/flutter/android/app/src/main/res/xml/network_security_config.xml
+  s_a6bae72442ec35::t_71a936e0526b7c 1-11
+.wt-mcp-ranking/examples/flutter/android/app/src/profile/AndroidManifest.xml
+  s_a6bae72442ec35::t_0e347262229891 1-7
+.wt-mcp-ranking/examples/flutter/android/build.gradle.kts
+  s_a6bae72442ec35::t_9c94c5e342abd2 1-17
+.wt-mcp-ranking/examples/flutter/android/gradle.properties
+  s_a6bae72442ec35::t_2f2c7fe92de4b8 1-6
+.wt-mcp-ranking/examples/flutter/android/gradle/wrapper/gradle-wrapper.properties
+  s_a6bae72442ec35::t_0325d08e303463 1-5
+.wt-mcp-ranking/examples/flutter/android/settings.gradle.kts
+  s_a6bae72442ec35::t_9e09df1b9c8dea 1-33
+.wt-mcp-ranking/examples/flutter/devtools_options.yaml
+  s_a6bae72442ec35::t_42d06b2773c83f 1-3
+.wt-mcp-ranking/examples/flutter/ios/.gitignore
+  s_a6bae72442ec35::t_1a057fb268a3b2 1-34
+.wt-mcp-ranking/examples/flutter/ios/Flutter/AppFrameworkInfo.plist
+  s_a6bae72442ec35::t_64a712df6b5d2d 1-24
+.wt-mcp-ranking/examples/flutter/ios/Flutter/Debug.xcconfig
+  s_a6bae72442ec35::t_b470559efecf68 1-2
+.wt-mcp-ranking/examples/flutter/ios/Flutter/Profile.xcconfig
+  s_a6bae72442ec35::t_6e78ad77d03e6a 1-2
+.wt-mcp-ranking/examples/flutter/ios/Flutter/Release.xcconfig
+  s_a6bae72442ec35::t_fef5a3e6da04b2 1-2
+.wt-mcp-ranking/examples/flutter/ios/Podfile
+  s_a6bae72442ec35::t_ce9ad4cb4cdbec 1-45
+.wt-mcp-ranking/examples/flutter/ios/Runner.xcodeproj/project.pbxproj
+  s_a6bae72442ec35::t_77954bf07c44c8 1-760
+.wt-mcp-ranking/examples/flutter/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+  s_a6bae72442ec35::t_3bfd7bb539a675 1-7
+.wt-mcp-ranking/examples/flutter/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+  s_a6bae72442ec35::t_218cbb5e69571d 1-8
+.wt-mcp-ranking/examples/flutter/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+  s_a6bae72442ec35::t_dbd464f78b6cd1 1-8
+.wt-mcp-ranking/examples/flutter/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+  s_a6bae72442ec35::t_4b9d0c0a621cf7 1-101
+.wt-mcp-ranking/examples/flutter/ios/Runner.xcworkspace/contents.xcworkspacedata
+  s_a6bae72442ec35::t_f2bff764e9f327 1-10
+.wt-mcp-ranking/examples/flutter/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+  s_a6bae72442ec35::t_e0a825e8346412 1-8
+.wt-mcp-ranking/examples/flutter/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+  s_a6bae72442ec35::t_12fada0e806589 1-8
+.wt-mcp-ranking/examples/flutter/ios/Runner/AppDelegate.swift
+  s_a6bae72442ec35::t_ac19761b41d846 1-16
+.wt-mcp-ranking/examples/flutter/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+  s_a6bae72442ec35::t_36be34f276ad2e 1-134
+.wt-mcp-ranking/examples/flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json
+  s_a6bae72442ec35::t_4d1335514e627d 1-23
+.wt-mcp-ranking/examples/flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md
+  s_a6bae72442ec35::t_ee954d7cec5b38 1-5
+.wt-mcp-ranking/examples/flutter/ios/Runner/Base.lproj/LaunchScreen.storyboard
+  s_a6bae72442ec35::t_3c8298191c6ddc 1-37
+.wt-mcp-ranking/examples/flutter/ios/Runner/Base.lproj/Main.storyboard
+  s_a6bae72442ec35::t_c77512b06cf9b8 1-26
+.wt-mcp-ranking/examples/flutter/ios/Runner/Info.plist
+  s_a6bae72442ec35::t_7c14b5d7930796 1-107
+.wt-mcp-ranking/examples/flutter/ios/Runner/Runner-Bridging-Header.h
+  s_a6bae72442ec35::t_885cc9b05fb995 1
+.wt-mcp-ranking/examples/flutter/ios/Runner/SceneDelegate.swift
+  s_a6bae72442ec35::t_ad0c27eb581918 1-23
+.wt-mcp-ranking/examples/flutter/ios/RunnerTests/RunnerTests.swift
+  s_a6bae72442ec35::t_7c4f61409d4693 1-12
+.wt-mcp-ranking/examples/flutter/lib/app/analytics.dart
+  s_a6bae72442ec35::t_db2011459d34f8 1-114
+.wt-mcp-ranking/examples/flutter/lib/app/app.dart
+  s_a6bae72442ec35::t_1ec1ab4edd829b 1-102
+.wt-mcp-ranking/examples/flutter/lib/app/feedback_service.dart
+  s_a6bae72442ec35::t_eed1a5d00ab36d 1-99
+.wt-mcp-ranking/examples/flutter/lib/app/language_scope.dart
+  s_a6bae72442ec35::t_6a31813eea601a 1-39
+.wt-mcp-ranking/examples/flutter/lib/app/preferences.dart
+  s_a6bae72442ec35::t_cceabbf93900ce 1-44
+.wt-mcp-ranking/examples/flutter/lib/app/scenario_settings.dart
+  s_a6bae72442ec35::t_d162f7a4b44df7 1-368
+.wt-mcp-ranking/examples/flutter/lib/app/strings.dart
+  s_a6bae72442ec35::t_135a11284960bf 1-1361
+.wt-mcp-ranking/examples/flutter/lib/app/update_service.dart
+  s_a6bae72442ec35::t_0770f7da2d2090 1-360
+.wt-mcp-ranking/examples/flutter/lib/assistant_markdown.dart
+  s_a6bae72442ec35::t_689e767e7283ba 1-564
+.wt-mcp-ranking/examples/flutter/lib/chat_attachment_store.dart
+  s_a6bae72442ec35::t_468304b38e6166 1-164
+.wt-mcp-ranking/examples/flutter/lib/demo_client/cli_engine_bridge.dart
+  s_a6bae72442ec35::t_be80679b921c7e 1-2366
+.wt-mcp-ranking/examples/flutter/lib/demo_client/demo_git_provider.dart
+  s_a6bae72442ec35::t_34bc12e432b0ad 1-2295
+.wt-mcp-ranking/examples/flutter/lib/demo_client/demo_qq_channel_provider.dart
+  s_a6bae72442ec35::t_d02d66ccaaaac8 1-445
+.wt-mcp-ranking/examples/flutter/lib/demo_client/napaxi_chat_client.dart
+  s_a6bae72442ec35::t_095254a1ed3e23 1-11162
+.wt-mcp-ranking/examples/flutter/lib/main.dart
+  s_a6bae72442ec35::t_d5b6c88be9222d 1-157
+.wt-mcp-ranking/examples/flutter/lib/models/chat_models.dart
+  s_a6bae72442ec35::t_1b9010a90291cb 1-1047
+.wt-mcp-ranking/examples/flutter/lib/models/demo_agent.dart
+  s_a6bae72442ec35::t_f20e5b1782059d 1-60
+.wt-mcp-ranking/examples/flutter/lib/models/llm_models.dart
+  s_a6bae72442ec35::t_f6a9f047e021cd 1-623
+.wt-mcp-ranking/examples/flutter/lib/panels/environment_panel.dart
+  s_a6bae72442ec35::t_952915793a0ce8 1-2109
+.wt-mcp-ranking/examples/flutter/lib/panels/files_panel.dart
+  s_a6bae72442ec35::t_db36c97653399c 1-1371
+.wt-mcp-ranking/examples/flutter/lib/panels/repo_workbench_panel.dart
+  s_a6bae72442ec35::t_c0090a51897548 1-5578
+.wt-mcp-ranking/examples/flutter/lib/panels/scenarios_panel.dart
+  s_a6bae72442ec35::t_1637097bf6f9a6 1-1238
+.wt-mcp-ranking/examples/flutter/lib/panels/session_history.dart
+  s_a6bae72442ec35::t_66c41d75ed9621 1-4915
+.wt-mcp-ranking/examples/flutter/lib/panels/skills_panel.dart
+  s_a6bae72442ec35::t_6a9d09bf7c813d 1-4170
+.wt-mcp-ranking/examples/flutter/lib/panels/workbench_drawer.dart
+  s_a6bae72442ec35::t_da9d23bc42d660 1-171
+.wt-mcp-ranking/examples/flutter/lib/screens/agent_manager.dart
+  s_a6bae72442ec35::t_ed64f2a60377bd 1-530
+.wt-mcp-ranking/examples/flutter/lib/screens/chat_attachment_widgets.dart
+  s_a6bae72442ec35::t_4ffee9dcbc38d1 1-259
+.wt-mcp-ranking/examples/flutter/lib/screens/chat_browser_widgets.dart
+  s_a6bae72442ec35::t_7bd042e094213a 1-573
+.wt-mcp-ranking/examples/flutter/lib/screens/chat_context_status_widgets.dart
+  s_a6bae72442ec35::t_804c8ecbb2874d 1-1013
+.wt-mcp-ranking/examples/flutter/lib/screens/chat_screen.dart
+  s_a6bae72442ec35::t_1dbf430a7c013b 1-7936
+.wt-mcp-ranking/examples/flutter/lib/screens/chat_screen_a2a.dart
+  s_a6bae72442ec35::t_28e72cf08bf05d 1-5039
+.wt-mcp-ranking/examples/flutter/lib/screens/chat_screen_channel.dart
+  s_a6bae72442ec35::t_547c7989ce2026 1-1392
+.wt-mcp-ranking/examples/flutter/lib/screens/chat_top_bar_widgets.dart
+  s_a6bae72442ec35::t_458ff9a80ea5a8 1-417
+.wt-mcp-ranking/examples/flutter/lib/screens/config_screen.dart
+  s_a6bae72442ec35::t_5a7e3a49032d20 1-1967
+.wt-mcp-ranking/examples/flutter/lib/terminal/fake_terminal_backend.dart
+  s_a6bae72442ec35::t_8f68f3e8ef9912 1-45
+.wt-mcp-ranking/examples/flutter/lib/terminal/pty_terminal_backend.dart
+  s_a6bae72442ec35::t_1d56be3539183a 1-166
+.wt-mcp-ranking/examples/flutter/lib/terminal/repl_terminal_backend.dart
+  s_a6bae72442ec35::t_87fd27d5ea9ca5 1-156
+.wt-mcp-ranking/examples/flutter/lib/terminal/sandbox_pty_events.dart
+  s_a6bae72442ec35::t_5f72e8c737df04 1-37
+.wt-mcp-ranking/examples/flutter/lib/terminal/sandbox_terminal_screen.dart
+  s_a6bae72442ec35::t_8b80fd53172595 1-88
+.wt-mcp-ranking/examples/flutter/lib/terminal/terminal_backend.dart
+  s_a6bae72442ec35::t_52240e0dc035f7 1-36
+.wt-mcp-ranking/examples/flutter/lib/terminal/terminal_toolbar.dart
+  s_a6bae72442ec35::t_1f3974e2e0b2ec 1-220
+.wt-mcp-ranking/examples/flutter/lib/terminal/terminal_view_wrapper.dart
+  s_a6bae72442ec35::t_d2d714cf18aab3 1-97
+.wt-mcp-ranking/examples/flutter/lib/widgets/chat_input.dart
+  s_a6bae72442ec35::t_73f2b233dafb79 1-3066
+.wt-mcp-ranking/examples/flutter/lib/widgets/chat_message.dart
+  s_a6bae72442ec35::t_f87e59d8ddb61a 1-736
+.wt-mcp-ranking/examples/flutter/lib/widgets/chat_tool_read_file.dart
+  s_a6bae72442ec35::t_bcff56318dc6f0 1-121
+.wt-mcp-ranking/examples/flutter/lib/widgets/chat_tool_trace.dart
+  s_a6bae72442ec35::t_93e18a92156267 1-4445
+.wt-mcp-ranking/examples/flutter/lib/widgets/chat_tool_write_file.dart
+  s_a6bae72442ec35::t_ec26c27ea21aee 1-564
+.wt-mcp-ranking/examples/flutter/lib/widgets/web_preview_page.dart
+  s_a6bae72442ec35::t_8463d513ce7856 1-154
+.wt-mcp-ranking/examples/flutter/pubspec.lock
+  s_a6bae72442ec35::t_fda84c2d02635d 1-1289
+.wt-mcp-ranking/examples/flutter/pubspec.yaml
+  s_a6bae72442ec35::t_4597a95292ad99 1-107
+.wt-mcp-ranking/examples/flutter/test/a2a_slash_contract_test.dart
+  s_a6bae72442ec35::t_84b1b9c01286de 1-810
+.wt-mcp-ranking/examples/flutter/test/assistant_markdown_links_test.dart
+  s_a6bae72442ec35::t_d124ae552dbeb8 1-109
+.wt-mcp-ranking/examples/flutter/test/assistant_markdown_test.dart
+  s_a6bae72442ec35::t_c433857f0cab63 1-349
+.wt-mcp-ranking/examples/flutter/test/channel_slash_contract_test.dart
+  s_a6bae72442ec35::t_73729e74d5a5ed 1-275
+.wt-mcp-ranking/examples/flutter/test/check-flutter-test-hangs.py
+  s_a6bae72442ec35::t_fd826e9cecb135 1-350
+.wt-mcp-ranking/examples/flutter/test/demo_git_provider_test.dart
+  s_a6bae72442ec35::t_814bf4e4ba71c8 1-1090
+.wt-mcp-ranking/examples/flutter/test/shell_tool_view_test.dart
+  s_a6bae72442ec35::t_6721768f26f19d 1-136
+.wt-mcp-ranking/examples/flutter/test/test_support.dart
+  s_a6bae72442ec35::t_952d9dfd149d78 1-2079
+.wt-mcp-ranking/examples/flutter/test/widget_test.dart
+  s_a6bae72442ec35::t_19c7c49b705702 1-7529
+.wt-mcp-ranking/examples/flutter/tool/check_a2a_user_contract.dart
+  s_a6bae72442ec35::t_21d27180b66bfb 1-471
+.wt-mcp-ranking/examples/flutter/tool/check_channel_device_contract.dart
+  s_a6bae72442ec35::t_02f02809c0b218 1-233
+.wt-mcp-ranking/examples/integration/android/.gitignore
+  s_a6bae72442ec35::t_af0f894b06e833 1-3
+.wt-mcp-ranking/examples/integration/android/README.md
+  s_a6bae72442ec35::t_fb465ed43f2d86 1-47
+.wt-mcp-ranking/examples/integration/android/README.zh-CN.md
+  s_a6bae72442ec35::t_1f9d3a93f89315 1-34
+.wt-mcp-ranking/examples/integration/android/app/build.gradle.kts
+  s_a6bae72442ec35::t_7a2a5d62e4a831 1-33
+.wt-mcp-ranking/examples/integration/android/app/src/main/AndroidManifest.xml
+  s_a6bae72442ec35::t_0246a9a59aad19 1-17
+.wt-mcp-ranking/examples/integration/android/app/src/main/kotlin/com/napaxi/examples/androidintegration/MainActivity.kt
+  s_a6bae72442ec35::t_44edf9fd7eabd8 1-1027
+.wt-mcp-ranking/examples/integration/android/app/src/main/res/values/styles.xml
+  s_a6bae72442ec35::t_0798d456d71bbf 1-7
+.wt-mcp-ranking/examples/integration/android/build.gradle.kts
+  s_a6bae72442ec35::t_325c9501538a01 1-4
+.wt-mcp-ranking/examples/integration/android/settings.gradle.kts
+  s_a6bae72442ec35::t_b26427cb04a0d9 1-33
+.wt-mcp-ranking/examples/integration/ios/app/.gitignore
+  s_a6bae72442ec35::t_f332242b9ee85e 1-3
+.wt-mcp-ranking/examples/integration/ios/app/NapaxiIOSIntegrationApp.xcodeproj/project.pbxproj
+  s_a6bae72442ec35::t_373ada19972dfe 1-274
+.wt-mcp-ranking/examples/integration/ios/app/NapaxiIOSIntegrationApp/AppDelegate.swift
+  s_a6bae72442ec35::t_9fe767fb49ce31 1-12
+.wt-mcp-ranking/examples/integration/ios/app/NapaxiIOSIntegrationApp/Info.plist
+  s_a6bae72442ec35::t_3dd53a5cbf3515 1-53
+.wt-mcp-ranking/examples/integration/ios/app/NapaxiIOSIntegrationApp/MainViewController.swift
+  s_a6bae72442ec35::t_bd36e1007e316f 1-150
+.wt-mcp-ranking/examples/integration/ios/app/NapaxiIOSIntegrationApp/SceneDelegate.swift
+  s_a6bae72442ec35::t_579992258ab5a7 1-17
+.wt-mcp-ranking/examples/integration/ios/app/README.md
+  s_a6bae72442ec35::t_a08dcbdd0985b3 1-52
+.wt-mcp-ranking/examples/integration/ios/app/README.zh-CN.md
+  s_a6bae72442ec35::t_772572972e5054 1-27
+.wt-mcp-ranking/examples/integration/ios/host/.gitignore
+  s_a6bae72442ec35::t_8d6a94aedae0e0 1
+.wt-mcp-ranking/examples/integration/ios/host/Package.swift
+  s_a6bae72442ec35::t_36124109859ef6 1-28
+.wt-mcp-ranking/examples/integration/ios/host/README.md
+  s_a6bae72442ec35::t_9b3f057da474fa 1-25
+.wt-mcp-ranking/examples/integration/ios/host/README.zh-CN.md
+  s_a6bae72442ec35::t_16abf62521a3b3 1-19
+.wt-mcp-ranking/examples/integration/ios/host/Sources/NapaxiIOSIntegrationSmoke/SmokeHost.swift
+  s_a6bae72442ec35::t_94eb723cad7320 1-140
+.wt-mcp-ranking/examples/integration/ios/host/Tests/NapaxiIOSIntegrationSmokeTests/SmokeHostTests.swift
+  s_a6bae72442ec35::t_ee056ce09ae899 1-69
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/.gitignore
+  s_a6bae72442ec35::t_4569a901d59d4e 1-4
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/build.gradle.kts
+  s_a6bae72442ec35::t_d5e87404b1ea69 1-32
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/AndroidManifest.xml
+  s_a6bae72442ec35::t_54b83bbfa30104 1-44
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/kotlin/demo/smartdesk/provider/AgentActionActivity.kt
+  s_a6bae72442ec35::t_1e5f0192b09893 1-171
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/kotlin/demo/smartdesk/provider/AgentInstallActivity.kt
+  s_a6bae72442ec35::t_962b033ab277aa 1-22
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/kotlin/demo/smartdesk/provider/AppContext.kt
+  s_a6bae72442ec35::t_243fee54b14b0d 1-17
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/kotlin/demo/smartdesk/provider/DeskSceneView.kt
+  s_a6bae72442ec35::t_20a43ae19da207 1-168
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/kotlin/demo/smartdesk/provider/MainActivity.kt
+  s_a6bae72442ec35::t_fab8a26c6f6a4e 1-200
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/kotlin/demo/smartdesk/provider/SmartDeskPackage.kt
+  s_a6bae72442ec35::t_aa625e9798b323 1-95
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/kotlin/demo/smartdesk/provider/Ui.kt
+  s_a6bae72442ec35::t_46b2a290e4069f 1-34
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/kotlin/demo/smartdesk/provider/VirtualDeskState.kt
+  s_a6bae72442ec35::t_1772bc0c6c88b3 1-138
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/app/src/main/res/values/styles.xml
+  s_a6bae72442ec35::t_fd88195fb091be 1-9
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/build.gradle.kts
+  s_a6bae72442ec35::t_5a12616ea04d09 1-4
+.wt-mcp-ranking/examples/provider_app/android_smart_desk/settings.gradle.kts
+  s_a6bae72442ec35::t_1aa86fc8e3e7fa 1-25
+.wt-mcp-ranking/examples/provider_app/android_smart_home/.gitignore
+  s_a6bae72442ec35::t_0c257b8dccce44 1-4
+.wt-mcp-ranking/examples/provider_app/android_smart_home/README.md
+  s_a6bae72442ec35::t_2310d801e4afa4 1-76
+.wt-mcp-ranking/examples/provider_app/android_smart_home/README.zh-CN.md
+  s_a6bae72442ec35::t_74fd0d6eb36090 1-45
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/build.gradle.kts
+  s_a6bae72442ec35::t_12a78f2f0eb3f8 1-36
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/AndroidManifest.xml
+  s_a6bae72442ec35::t_493f8be7e66a1f 1-65
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/AIniceEventBridge.kt
+  s_a6bae72442ec35::t_63682189437080 1-155
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/AgentActionActivity.kt
+  s_a6bae72442ec35::t_b0b3da54e726b6 1-266
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/AgentInstallActivity.kt
+  s_a6bae72442ec35::t_f0dae1e8f720f4 1-22
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/AppContext.kt
+  s_a6bae72442ec35::t_caad74a4418ee7 1-17
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/HomeSceneView.kt
+  s_a6bae72442ec35::t_2383bc9ba85631 1-356
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/LightCatalog.kt
+  s_a6bae72442ec35::t_3e59594a85f027 1-116
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/MainActivity.kt
+  s_a6bae72442ec35::t_99c5ed6e3de644 1-719
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/MijiaNotificationBridgeService.kt
+  s_a6bae72442ec35::t_79a1a2de2aad05 1-29
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/SmartHomeAgentRuntime.kt
+  s_a6bae72442ec35::t_41297fa2d319e6 1-622
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/SmartHomePackage.kt
+  s_a6bae72442ec35::t_dd77f5b8d16d36 1-85
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/SmartHomeTriggerBridge.kt
+  s_a6bae72442ec35::t_64ae41fea08171 1-80
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/Ui.kt
+  s_a6bae72442ec35::t_4eaf70868992eb 1-88
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/VirtualHomeState.kt
+  s_a6bae72442ec35::t_74d684f2a794c8 1-538
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/YeelightLanClient.kt
+  s_a6bae72442ec35::t_d78b07c983465d 1-298
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/kotlin/demo/smarthome/provider/YeelightMatrixActivity.kt
+  s_a6bae72442ec35::t_2e884e48070c05 1-368
+.wt-mcp-ranking/examples/provider_app/android_smart_home/app/src/main/res/values/styles.xml
+  s_a6bae72442ec35::t_b4f8aff53d634f 1-9
+.wt-mcp-ranking/examples/provider_app/android_smart_home/build.gradle.kts
+  s_a6bae72442ec35::t_47ab3df1f0d55e 1-4
+.wt-mcp-ranking/examples/provider_app/android_smart_home/settings.gradle.kts
+  s_a6bae72442ec35::t_42e56bc3bcbf53 1-32
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/.gitignore
+  s_a6bae72442ec35::t_5ef24206f4b5aa 1-4
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/build.gradle.kts
+  s_a6bae72442ec35::t_e4f8b6bb3e76f6 1-32
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/src/main/AndroidManifest.xml
+  s_a6bae72442ec35::t_0d46e9e5374d31 1-44
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/src/main/kotlin/demo/wallet/provider/AgentActionActivity.kt
+  s_a6bae72442ec35::t_68d484db15ff7d 1-297
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/src/main/kotlin/demo/wallet/provider/AgentInstallActivity.kt
+  s_a6bae72442ec35::t_a7e2cdac8a3f46 1-21
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/src/main/kotlin/demo/wallet/provider/MainActivity.kt
+  s_a6bae72442ec35::t_0640084d0be269 1-279
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/src/main/kotlin/demo/wallet/provider/WalletPackage.kt
+  s_a6bae72442ec35::t_4f95dc05b72aed 1-81
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/src/main/kotlin/demo/wallet/provider/WalletState.kt
+  s_a6bae72442ec35::t_548d34b1dcee42 1-201
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/src/main/kotlin/demo/wallet/provider/WalletUi.kt
+  s_a6bae72442ec35::t_d09b978a40f250 1-54
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/app/src/main/res/values/styles.xml
+  s_a6bae72442ec35::t_7d23b6fe469d32 1-19
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/build.gradle.kts
+  s_a6bae72442ec35::t_7a59c7826126aa 1-4
+.wt-mcp-ranking/examples/provider_app/android_virtual_wallet/settings.gradle.kts
+  s_a6bae72442ec35::t_87ca7889090860 1-25
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/.gitignore
+  s_a6bae72442ec35::t_4e233870bd488b 1-3
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/VirtualWalletProvider.xcodeproj/project.pbxproj
+  s_a6bae72442ec35::t_7869e6609f433d 1-358
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/VirtualWalletProvider/AppDelegate.swift
+  s_a6bae72442ec35::t_32f06cabd537d2 1-12
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/VirtualWalletProvider/ConfirmationViewController.swift
+  s_a6bae72442ec35::t_2560659c11465f 1-126
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/VirtualWalletProvider/Info.plist
+  s_a6bae72442ec35::t_bd3d32da741882 1-64
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/VirtualWalletProvider/MainViewController.swift
+  s_a6bae72442ec35::t_1f05239b1b308f 1-528
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/VirtualWalletProvider/SceneDelegate.swift
+  s_a6bae72442ec35::t_b66320eae77cd8 1-57
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/VirtualWalletProvider/WalletPackage.swift
+  s_a6bae72442ec35::t_1cd84a48eec07f 1-114
+.wt-mcp-ranking/examples/provider_app/ios_virtual_wallet/VirtualWalletProvider/WalletStore.swift
+  s_a6bae72442ec35::t_a7f58fe9594572 1-191
+.wt-mcp-ranking/flutter_rust_bridge.yaml
+  s_a6bae72442ec35::t_8a5cb70b7c27da 1-6
+.wt-mcp-ranking/packages/README.md
+  s_a6bae72442ec35::t_d0549e05f25f58 1-44
+.wt-mcp-ranking/packages/README.zh-CN.md
+  s_a6bae72442ec35::t_c8d6376ff541c0 1-35
+.wt-mcp-ranking/packages/agent_provider/README.md
+  s_a6bae72442ec35::t_b994237edac88f 1-102
+.wt-mcp-ranking/packages/agent_provider/README.zh-CN.md
+  s_a6bae72442ec35::t_890bfc4fab75e1 1-80
+.wt-mcp-ranking/packages/agent_provider/android/.gitignore
+  s_a6bae72442ec35::t_6d36b30accb1e2 1-3
+.wt-mcp-ranking/packages/agent_provider/android/build.gradle.kts
+  s_a6bae72442ec35::t_e9f080834b71dc 1-40
+.wt-mcp-ranking/packages/agent_provider/android/settings.gradle.kts
+  s_a6bae72442ec35::t_c2fccc4ad3d598 1-17
+.wt-mcp-ranking/packages/agent_provider/android/src/main/AndroidManifest.xml
+  s_a6bae72442ec35::t_556e5d0b453066 1
+.wt-mcp-ranking/packages/agent_provider/android/src/main/aidl/agent/provider/sdk/IAgentTriggerIngress.aidl
+  s_a6bae72442ec35::t_e7b48c0b654c20 1-5
+.wt-mcp-ranking/packages/agent_provider/android/src/main/kotlin/agent/provider/sdk/AgentProvider.kt
+  s_a6bae72442ec35::t_c535498d4d92f9 1-271
+.wt-mcp-ranking/packages/agent_provider/android/src/main/kotlin/agent/provider/sdk/AgentProviderContract.kt
+  s_a6bae72442ec35::t_6a81e58d201bcb 1-47
+.wt-mcp-ranking/packages/agent_provider/android/src/main/kotlin/agent/provider/sdk/Models.kt
+  s_a6bae72442ec35::t_85bf21f3e6600b 1-514
+.wt-mcp-ranking/packages/agent_provider/android/src/main/kotlin/agent/provider/sdk/TrustedHost.kt
+  s_a6bae72442ec35::t_222f154f6f5d1d 1-368
+.wt-mcp-ranking/packages/agent_provider/android/src/test/kotlin/agent/provider/sdk/AgentProviderTest.kt
+  s_a6bae72442ec35::t_a1cd3b79d0c8d6 1-749
+.wt-mcp-ranking/packages/agent_provider/ios/.gitignore
+  s_a6bae72442ec35::t_fd1aef66616daf 1-2
+.wt-mcp-ranking/packages/agent_provider/ios/Package.swift
+  s_a6bae72442ec35::t_7eb69a60332750 1-17
+.wt-mcp-ranking/packages/agent_provider/ios/Sources/AgentProvider/AgentProvider.swift
+  s_a6bae72442ec35::t_dacc9477c4b44f 1-374
+.wt-mcp-ranking/packages/agent_provider/ios/Sources/AgentProvider/Models.swift
+  s_a6bae72442ec35::t_18160a78e5cd21 1-434
+.wt-mcp-ranking/packages/agent_provider/ios/Tests/AgentProviderTests/AgentProviderTests.swift
+  s_a6bae72442ec35::t_49db6bd70c2f2a 1-267
+.wt-mcp-ranking/packages/agent_provider/shared/README.md
+  s_a6bae72442ec35::t_c5587486a0282e 1-29
+.wt-mcp-ranking/packages/agent_provider/shared/README.zh-CN.md
+  s_a6bae72442ec35::t_3a32d6b253d541 1-15
+.wt-mcp-ranking/packages/agent_provider/shared/parity_fixtures.json
+  s_a6bae72442ec35::t_83915c3735ad98 1-94
+.wt-mcp-ranking/packages/android/.gitignore
+  s_a6bae72442ec35::t_3542b8128ae1d9 1-3
+.wt-mcp-ranking/packages/android/README.md
+  s_a6bae72442ec35::t_8e41f1d24b6720 1-339
+.wt-mcp-ranking/packages/android/README.zh-CN.md
+  s_a6bae72442ec35::t_64f6a078f8c74c 1-98
+.wt-mcp-ranking/packages/android/build.gradle.kts
+  s_a6bae72442ec35::t_3fdf8c275be4ae 1-89
+.wt-mcp-ranking/packages/android/consumer-rules.pro
+  s_a6bae72442ec35::t_2efd5a887b8e61 1
+.wt-mcp-ranking/packages/android/gradle.properties
+  s_a6bae72442ec35::t_ecd2b2417fa463 1-3
+.wt-mcp-ranking/packages/android/settings.gradle.kts
+  s_a6bae72442ec35::t_9c7a7558cf2b7e 1-23
+.wt-mcp-ranking/packages/android/src/main/AndroidManifest.xml
+  s_a6bae72442ec35::t_db64e2baf3d5fa 1-70
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/A2APairing.kt
+  s_a6bae72442ec35::t_0d81fa72e55f83 1-169
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/AgentProviders.kt
+  s_a6bae72442ec35::t_c850c96f25b949 1-1142
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/Apis.kt
+  s_a6bae72442ec35::t_febb450fc02ae5 1-2107
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/Background.kt
+  s_a6bae72442ec35::t_274d0b73a39958 1-850
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/ChannelProviders.kt
+  s_a6bae72442ec35::t_d7cda73fb8eaaf 1-318
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/ConfigStore.kt
+  s_a6bae72442ec35::t_82159a0e3b6d8a 1-346
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/Models.kt
+  s_a6bae72442ec35::t_640f271521cf68 1-5696
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/NapaxiEngine.kt
+  s_a6bae72442ec35::t_a32c7ef999a4c9 1-1513
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/NapaxiFileProvider.kt
+  s_a6bae72442ec35::t_542ff54a916e09 1-110
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/NapaxiNative.kt
+  s_a6bae72442ec35::t_113b5102fad7bd 1-87
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/PlatformContext.kt
+  s_a6bae72442ec35::t_88060a93ff94dc 1-30
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/PlatformTools.kt
+  s_a6bae72442ec35::t_ecf4330698f134 1-855
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/ProviderProtocolAliases.kt
+  s_a6bae72442ec35::t_cc024cfbe0883a 1-13
+.wt-mcp-ranking/packages/android/src/main/kotlin/com/napaxi/android/Tooling.kt
+  s_a6bae72442ec35::t_5c9720c308c497 1-343
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/A2APairingTest.kt
+  s_a6bae72442ec35::t_886927feec06d7 1-71
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/AgentProviderHostProtocolTest.kt
+  s_a6bae72442ec35::t_4f266c8fb717db 1-524
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/AndroidBridgeContractTest.kt
+  s_a6bae72442ec35::t_bb2ce2565b7dce 1-2195
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/BackgroundTest.kt
+  s_a6bae72442ec35::t_9bd1d963194696 1-141
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/ChatEventContractTest.kt
+  s_a6bae72442ec35::t_349236884712ae 1-70
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/ConfigStoreTest.kt
+  s_a6bae72442ec35::t_acd2d818df57c8 1-207
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/ModelsTest.kt
+  s_a6bae72442ec35::t_4fbd1e4d44e353 1-2969
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/PlatformToolContractTest.kt
+  s_a6bae72442ec35::t_1d82fad78c8870 1-51
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/RuntimeContractTest.kt
+  s_a6bae72442ec35::t_ee985e1fff5755 1-89
+.wt-mcp-ranking/packages/android/src/test/kotlin/com/napaxi/android/ToolingTest.kt
+  s_a6bae72442ec35::t_231f167bb443bc 1-466
+.wt-mcp-ranking/packages/api_bridge/Cargo.toml
+  s_a6bae72442ec35::t_b301bd3d2a3e57 1-71
+.wt-mcp-ranking/packages/api_bridge/README.md
+  s_a6bae72442ec35::t_d89e274d68476d 1-87
+.wt-mcp-ranking/packages/api_bridge/README.zh-CN.md
+  s_a6bae72442ec35::t_e46890ede2445b 1-50
+.wt-mcp-ranking/packages/api_bridge/android_assets.rs
+  s_a6bae72442ec35::t_d7ae8815b2b919 1-121
+.wt-mcp-ranking/packages/api_bridge/android_jni.rs
+  s_a6bae72442ec35::t_db058c677aeaf8 1-576
+.wt-mcp-ranking/packages/api_bridge/bridge/capability.rs
+  s_a6bae72442ec35::t_2a441b97410bf5 1-75
+.wt-mcp-ranking/packages/api_bridge/bridge/channel_agent.rs
+  s_a6bae72442ec35::t_57d9491166d324 1-55
+.wt-mcp-ranking/packages/api_bridge/bridge/channel_qqbot.rs
+  s_a6bae72442ec35::t_103cae38bf5ac6 1-69
+.wt-mcp-ranking/packages/api_bridge/bridge/file_bridge.rs
+  s_a6bae72442ec35::t_449107bbdb542b 1-203
+.wt-mcp-ranking/packages/api_bridge/bridge/mcp.rs
+  s_a6bae72442ec35::t_af4654d57ac6d7 1-50
+.wt-mcp-ranking/packages/api_bridge/bridge/mod.rs
+  s_a6bae72442ec35::t_463707caa4ddd6 1-947
+.wt-mcp-ranking/packages/api_bridge/bridge/skill.rs
+  s_a6bae72442ec35::t_5e03338927a544 1-340
+.wt-mcp-ranking/packages/api_bridge/bridge/wire.rs
+  s_a6bae72442ec35::t_dfbe92aca06a6e 1-162
+.wt-mcp-ranking/packages/api_bridge/bridge/workspace.rs
+  s_a6bae72442ec35::t_a32b10c499103d 1-109
+.wt-mcp-ranking/packages/api_bridge/c_api/a2a_dispatch.rs
+  s_a6bae72442ec35::t_d8e70a12871e1e 1-118
+.wt-mcp-ranking/packages/api_bridge/c_api/channel_agent_dispatch.rs
+  s_a6bae72442ec35::t_4a1843c0a9a885 1-40
+.wt-mcp-ranking/packages/api_bridge/c_api/channel_dispatch.rs
+  s_a6bae72442ec35::t_f44a159f1cf15e 1-82
+.wt-mcp-ranking/packages/api_bridge/c_api/channel_qqbot_dispatch.rs
+  s_a6bae72442ec35::t_f533c245691b7b 1-46
+.wt-mcp-ranking/packages/api_bridge/c_api/dispatch.rs
+  s_a6bae72442ec35::t_89f4b771f800d1 1-791
+.wt-mcp-ranking/packages/api_bridge/c_api/mod.rs
+  s_a6bae72442ec35::t_e0dc3caca44dd5 1-999
+.wt-mcp-ranking/packages/api_bridge/c_api/skill_dispatch.rs
+  s_a6bae72442ec35::t_4728a615588835 1-243
+.wt-mcp-ranking/packages/api_bridge/generated/frb_generated.rs
+  s_a6bae72442ec35::t_96ab19cd26184f 1-9086
+.wt-mcp-ranking/packages/api_bridge/include/module.modulemap
+  s_a6bae72442ec35::t_e6b3c5166fa1b0 1-4
+.wt-mcp-ranking/packages/api_bridge/include/napaxi_api_bridge.h
+  s_a6bae72442ec35::t_528da810e1f11d 1-88
+.wt-mcp-ranking/packages/api_bridge/lib.rs
+  s_a6bae72442ec35::t_f290a98264b8cb 1-30
+.wt-mcp-ranking/packages/api_bridge/tests/ffi_roundtrip.rs
+  s_a6bae72442ec35::t_ab35edf5284c72 1-210
+.wt-mcp-ranking/packages/api_contract/README.md
+  s_a6bae72442ec35::t_42ef0a553f7a0a 1-56
+.wt-mcp-ranking/packages/api_contract/README.zh-CN.md
+  s_a6bae72442ec35::t_655dd6743ffa4b 1-42
+.wt-mcp-ranking/packages/api_contract/capability_matrix.yaml
+  s_a6bae72442ec35::t_9884d0a93b4063 1-77
+.wt-mcp-ranking/packages/api_contract/errors.yaml
+  s_a6bae72442ec35::t_5a2b40c05e5c13 1-46
+.wt-mcp-ranking/packages/api_contract/fixtures/a2a/local_pairing_invite.json
+  s_a6bae72442ec35::t_9c369db12b0ab7 1-16
+.wt-mcp-ranking/packages/api_contract/fixtures/automation/automation_job.json
+  s_a6bae72442ec35::t_530bd9b52082fd 1-30
+.wt-mcp-ranking/packages/api_contract/fixtures/browser/tool_descriptors.json
+  s_a6bae72442ec35::t_add4de6b898724 1-243
+.wt-mcp-ranking/packages/api_contract/fixtures/capability/capability_status.json
+  s_a6bae72442ec35::t_2b6829c62e2a29 1-16
+.wt-mcp-ranking/packages/api_contract/fixtures/channel/qqbot/gateway.json
+  s_a6bae72442ec35::t_c7ae12287cfa45 1-296
+.wt-mcp-ranking/packages/api_contract/fixtures/channel/qqbot/protocol.json
+  s_a6bae72442ec35::t_ea2779d5a3ef3a 1-263
+.wt-mcp-ranking/packages/api_contract/fixtures/chat_event/response_delta.json
+  s_a6bae72442ec35::t_9f6c6580c2f113 1-4
+.wt-mcp-ranking/packages/api_contract/fixtures/chat_event/run_started.json
+  s_a6bae72442ec35::t_3d8550a55aa2db 1-6
+.wt-mcp-ranking/packages/api_contract/fixtures/chat_event/tool_call.json
+  s_a6bae72442ec35::t_c4e6c6604d3f45 1-6
+.wt-mcp-ranking/packages/api_contract/fixtures/chat_event/tool_result.json
+  s_a6bae72442ec35::t_a303a4c4e3745f 1-7
+.wt-mcp-ranking/packages/api_contract/fixtures/platform_tools/tool_descriptors.json
+  s_a6bae72442ec35::t_b1e07b95a6b687 1-329
+.wt-mcp-ranking/packages/api_contract/fixtures/session_run/session_run_record.json
+  s_a6bae72442ec35::t_a07bfbf9f52a47 1-22
+.wt-mcp-ranking/packages/api_contract/fixtures/workspace/journal_result.json
+  s_a6bae72442ec35::t_c1a9b9fdc56e64 1-24
+.wt-mcp-ranking/packages/api_contract/fixtures/workspace/list_files_result.json
+  s_a6bae72442ec35::t_d338016dd1b999 1-17
+.wt-mcp-ranking/packages/api_contract/fixtures/workspace/recall_index_stats.json
+  s_a6bae72442ec35::t_dcaaef4312c86d 1-12
+.wt-mcp-ranking/packages/api_contract/fixtures/workspace/recall_sessions_result.json
+  s_a6bae72442ec35::t_9ba35179fdbe24 1-31
+.wt-mcp-ranking/packages/api_contract/fixtures/workspace/result_envelope_error.json
+  s_a6bae72442ec35::t_b969856a1bbe02 1-10
+.wt-mcp-ranking/packages/api_contract/fixtures/workspace/result_envelope_success.json
+  s_a6bae72442ec35::t_a8b7d9e55f73c9 1-6
+.wt-mcp-ranking/packages/api_contract/fixtures/workspace/search_memory_result.json
+  s_a6bae72442ec35::t_af50dcbed0cd03 1-15
+.wt-mcp-ranking/packages/api_contract/fixtures/workspace/workspace_file.json
+  s_a6bae72442ec35::t_f02e746102e920 1-6
+.wt-mcp-ranking/packages/api_contract/goals.md
+  s_a6bae72442ec35::t_da8f825a1b27af 1-78
+.wt-mcp-ranking/packages/api_contract/methods.yaml
+  s_a6bae72442ec35::t_47708dfb8187b0 1-432
+.wt-mcp-ranking/packages/api_contract/workspace.json
+  s_a6bae72442ec35::t_9248dde0de8531 1-819
+.wt-mcp-ranking/packages/flutter/README.md
+  s_a6bae72442ec35::t_eb466bd60a5a9a 1-619
+.wt-mcp-ranking/packages/flutter/README.zh-CN.md
+  s_a6bae72442ec35::t_a461a6050c7e83 1-12
+.wt-mcp-ranking/packages/flutter/analysis_options.yaml
+  s_a6bae72442ec35::t_f61b31c92dd9a1 1-20
+.wt-mcp-ranking/packages/flutter/android/AndroidManifest.xml
+  s_a6bae72442ec35::t_b038387e5e0a4d 1-117
+.wt-mcp-ranking/packages/flutter/android/assets/alpine-rootfs.bin
+  s_a6bae72442ec35::t_f29e9eb4c5e234 1-3
+.wt-mcp-ranking/packages/flutter/android/assets/libtalloc.so.2
+  s_a6bae72442ec35::t_1d3c9996a0705a 1-3
+.wt-mcp-ranking/packages/flutter/android/build.gradle
+  s_a6bae72442ec35::t_ef26fe046e9a94 1-97
+.wt-mcp-ranking/packages/flutter/android/jniLibs/THIRD-PARTY.md
+  s_a6bae72442ec35::t_250776637af42c 1-56
+.wt-mcp-ranking/packages/flutter/android/jniLibs/arm64-v8a/libldmusl.so
+  s_a6bae72442ec35::t_305f11e7c0ccd4 1-3
+.wt-mcp-ranking/packages/flutter/android/jniLibs/arm64-v8a/libloader.so
+  s_a6bae72442ec35::t_cc7fa85a4ccc19 1-3
+.wt-mcp-ranking/packages/flutter/android/jniLibs/arm64-v8a/libproot.so
+  s_a6bae72442ec35::t_64d8e44d40fd81 1-3
+.wt-mcp-ranking/packages/flutter/android/res/xml/napaxi_file_paths.xml
+  s_a6bae72442ec35::t_a95978fa646570 1-7
+.wt-mcp-ranking/packages/flutter/android/src/main/aidl/agent/provider/sdk/IAgentTriggerIngress.aidl
+  s_a6bae72442ec35::t_b3046ee6004305 1-5
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/A2ALocalTransport.kt
+  s_a6bae72442ec35::t_d5752b35fe55b8 1-573
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/AgentTriggerIngressService.kt
+  s_a6bae72442ec35::t_7754ba66b77063 1-280
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/AgentTriggerStore.kt
+  s_a6bae72442ec35::t_dff4a24764369a 1-50
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/NapaxiActionReceiver.kt
+  s_a6bae72442ec35::t_96e730a57fd80d 1-54
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/NapaxiAgentService.kt
+  s_a6bae72442ec35::t_ab8cc09aa22a14 1-247
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/NapaxiAutomationScheduler.kt
+  s_a6bae72442ec35::t_c143de42e4cae7 1-214
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/NapaxiAutomationWakeReceiver.kt
+  s_a6bae72442ec35::t_04257d2af54832 1-13
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/NapaxiFlutterPlugin.kt
+  s_a6bae72442ec35::t_c3bfbaa009ce3d 1-2565
+.wt-mcp-ranking/packages/flutter/android/src/main/kotlin/com/napaxi/flutter/NapaxiNotificationManager.kt
+  s_a6bae72442ec35::t_b7da33c400c3b7 1-416
+.wt-mcp-ranking/packages/flutter/ios/Classes/A2ALocalTransport.swift
+  s_a6bae72442ec35::t_1d375f0b0ccd12 1-542
+.wt-mcp-ranking/packages/flutter/ios/Classes/ISH/ish_bridge.c
+  s_a6bae72442ec35::t_e661aa952b4b17 1-515
+.wt-mcp-ranking/packages/flutter/ios/Classes/ISH/ish_bridge.h
+  s_a6bae72442ec35::t_e36e6029d8117a 1-50
+.wt-mcp-ranking/packages/flutter/ios/Classes/NapaxiFlutterPlugin.swift
+  s_a6bae72442ec35::t_20b53e47f172ef 1-958
+.wt-mcp-ranking/packages/flutter/ios/Classes/force_link.c
+  s_a6bae72442ec35::t_3c7c91062c9940 1-46
+.wt-mcp-ranking/packages/flutter/ios/Classes/frb_generated.h
+  s_a6bae72442ec35::t_f19c294c4be946 1
+.wt-mcp-ranking/packages/flutter/ios/Resources/alpine-rootfs.tar.gz
+  s_a6bae72442ec35::t_ea34d00f937e5b 1
+.wt-mcp-ranking/packages/flutter/ios/napaxi_flutter.podspec
+  s_a6bae72442ec35::t_5bbf9a7ce41bd4 1-44
+.wt-mcp-ranking/packages/flutter/lib/advanced.dart
+  s_a6bae72442ec35::t_c2146d146a7464 1-3
+.wt-mcp-ranking/packages/flutter/lib/agent_engine.dart
+  s_a6bae72442ec35::t_5a29b1fd4a8773 1-390
+.wt-mcp-ranking/packages/flutter/lib/api/a2a_api.dart
+  s_a6bae72442ec35::t_aa25c13586af66 1-490
+.wt-mcp-ranking/packages/flutter/lib/api/a2a_invite.dart
+  s_a6bae72442ec35::t_647414d65b6895 1-152
+.wt-mcp-ranking/packages/flutter/lib/api/a2a_local_pairing_session.dart
+  s_a6bae72442ec35::t_a80ef958e8acbf 1-296
+.wt-mcp-ranking/packages/flutter/lib/api/a2a_local_pairing_store.dart
+  s_a6bae72442ec35::t_78ebf92ff5bb2a 1-232
+.wt-mcp-ranking/packages/flutter/lib/api/a2a_local_transport_impl.dart
+  s_a6bae72442ec35::t_d442da28ec04c2 1-162
+.wt-mcp-ranking/packages/flutter/lib/api/a2a_pairing.dart
+  s_a6bae72442ec35::t_8c06b5054c4bd7 1-78
+.wt-mcp-ranking/packages/flutter/lib/api/agent_api.dart
+  s_a6bae72442ec35::t_80bba0da957f3d 1-136
+.wt-mcp-ranking/packages/flutter/lib/api/agent_app_api.dart
+  s_a6bae72442ec35::t_86fb073b9f9261 1-76
+.wt-mcp-ranking/packages/flutter/lib/api/agent_provider_install_api.dart
+  s_a6bae72442ec35::t_059116e992882e 1-237
+.wt-mcp-ranking/packages/flutter/lib/api/agent_provider_trigger_api.dart
+  s_a6bae72442ec35::t_256aff7d10b910 1-159
+.wt-mcp-ranking/packages/flutter/lib/api/automation_api.dart
+  s_a6bae72442ec35::t_08665cae176636 1-129
+.wt-mcp-ranking/packages/flutter/lib/api/background_api.dart
+  s_a6bae72442ec35::t_777d6856d79ba8 1-23
+.wt-mcp-ranking/packages/flutter/lib/api/capability_api.dart
+  s_a6bae72442ec35::t_463bbe7cd0b612 1-101
+.wt-mcp-ranking/packages/flutter/lib/api/channel_agent_bridge.dart
+  s_a6bae72442ec35::t_de57667e39382a 1-469
+.wt-mcp-ranking/packages/flutter/lib/api/channel_api.dart
+  s_a6bae72442ec35::t_faa49cd238cf62 1-281
+.wt-mcp-ranking/packages/flutter/lib/api/channel_bluetooth_headset_provider.dart
+  s_a6bae72442ec35::t_2a10638e6b991b 1-7
+.wt-mcp-ranking/packages/flutter/lib/api/channel_provider_host.dart
+  s_a6bae72442ec35::t_08d5ad29b58cae 1-329
+.wt-mcp-ranking/packages/flutter/lib/api/channel_qqbot_provider.dart
+  s_a6bae72442ec35::t_82dba3f52b1956 1-7
+.wt-mcp-ranking/packages/flutter/lib/api/chat_api.dart
+  s_a6bae72442ec35::t_b766bd1e2f7f4a 1-39
+.wt-mcp-ranking/packages/flutter/lib/api/engine_core.dart
+  s_a6bae72442ec35::t_a1e0ffc4447d82 1-924
+.wt-mcp-ranking/packages/flutter/lib/api/evolution_api.dart
+  s_a6bae72442ec35::t_26a5656a2b8395 1-70
+.wt-mcp-ranking/packages/flutter/lib/api/group_api.dart
+  s_a6bae72442ec35::t_004fff23993360 1-146
+.wt-mcp-ranking/packages/flutter/lib/api/json_codec.dart
+  s_a6bae72442ec35::t_ee3b5554f931d8 1-58
+.wt-mcp-ranking/packages/flutter/lib/api/session_api.dart
+  s_a6bae72442ec35::t_8059754aed2c5b 1-123
+.wt-mcp-ranking/packages/flutter/lib/api/session_run_api.dart
+  s_a6bae72442ec35::t_87a8ee470ac4b4 1-49
+.wt-mcp-ranking/packages/flutter/lib/api/skill_api.dart
+  s_a6bae72442ec35::t_9b6a5fbee19ee1 1-453
+.wt-mcp-ranking/packages/flutter/lib/api/tool_api.dart
+  s_a6bae72442ec35::t_806c1d9cfe82c1 1-18
+.wt-mcp-ranking/packages/flutter/lib/api/workspace_api.dart
+  s_a6bae72442ec35::t_3ce1b79f2cfca2 1-230
+.wt-mcp-ranking/packages/flutter/lib/apk_installer.dart
+  s_a6bae72442ec35::t_b1c5e7abf2fd3f 1-99
+.wt-mcp-ranking/packages/flutter/lib/background/automation_scheduler.dart
+  s_a6bae72442ec35::t_b35f79b63c706b 1-240
+.wt-mcp-ranking/packages/flutter/lib/background/background_controller.dart
+  s_a6bae72442ec35::t_c511d21c4ff82b 1-184
+.wt-mcp-ranking/packages/flutter/lib/background/background_permissions.dart
+  s_a6bae72442ec35::t_cdf837756e72e9 1-45
+.wt-mcp-ranking/packages/flutter/lib/browser_controller.dart
+  s_a6bae72442ec35::t_a9a55c06a460de 1-2204
+.wt-mcp-ranking/packages/flutter/lib/browser_surface.dart
+  s_a6bae72442ec35::t_082ef62d9ce50f 1-34
+.wt-mcp-ranking/packages/flutter/lib/browser_tool_host.dart
+  s_a6bae72442ec35::t_60b0041e485e05 1-425
+.wt-mcp-ranking/packages/flutter/lib/convenience.dart
+  s_a6bae72442ec35::t_4cefd68a33595d 1-5
+.wt-mcp-ranking/packages/flutter/lib/convenience/channel_bluetooth_headset_provider.dart
+  s_a6bae72442ec35::t_e33f488e592016 1-1066
+.wt-mcp-ranking/packages/flutter/lib/convenience/channel_qqbot_provider.dart
+  s_a6bae72442ec35::t_6624dad8f718eb 1-1047
+.wt-mcp-ranking/packages/flutter/lib/convenience/config_store.dart
+  s_a6bae72442ec35::t_70b7f383975fc7 1-396
+.wt-mcp-ranking/packages/flutter/lib/engine.dart
+  s_a6bae72442ec35::t_1b16f3822f2827 1-1247
+.wt-mcp-ranking/packages/flutter/lib/file_bridge.dart
+  s_a6bae72442ec35::t_8198570f20f8e6 1-349
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/a2a.dart
+  s_a6bae72442ec35::t_618edef7f86105 1-53
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/agent.dart
+  s_a6bae72442ec35::t_8fa5f81ddbe647 1-21
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/agent_app.dart
+  s_a6bae72442ec35::t_125c72fd719ae8 1-29
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/agent_defs.dart
+  s_a6bae72442ec35::t_b3c6e0e1a14c49 1-29
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/automation.dart
+  s_a6bae72442ec35::t_7755a174a24ae8 1-31
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/capability.dart
+  s_a6bae72442ec35::t_67a4514aa24c6a 1-33
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/channel.dart
+  s_a6bae72442ec35::t_d8789e06f0b56d 1-39
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/channel_agent.dart
+  s_a6bae72442ec35::t_b353fb6bd5e3e7 1-25
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/channel_qqbot.dart
+  s_a6bae72442ec35::t_dd99c7dcba542e 1-46
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/evolution.dart
+  s_a6bae72442ec35::t_818674e6b688b2 1-25
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/file_bridge.dart
+  s_a6bae72442ec35::t_3dc5bd3e1bc77b 1-64
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/group.dart
+  s_a6bae72442ec35::t_381c77c7d61415 1-39
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/init.dart
+  s_a6bae72442ec35::t_116c94d1a10a8c 1-50
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/mcp.dart
+  s_a6bae72442ec35::t_dad5a6e67fff1f 1-29
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/session.dart
+  s_a6bae72442ec35::t_e6558178eb411d 1-41
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/session_runs.dart
+  s_a6bae72442ec35::t_bdf45936e625b4 1-19
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/skill.dart
+  s_a6bae72442ec35::t_a8a9adc33ca700 1-79
+.wt-mcp-ranking/packages/flutter/lib/generated/bridge/workspace.dart
+  s_a6bae72442ec35::t_5f9b080ddd6730 1-39
+.wt-mcp-ranking/packages/flutter/lib/generated/frb_generated.dart
+  s_a6bae72442ec35::t_5d830aa0275f52 1-6515
+.wt-mcp-ranking/packages/flutter/lib/generated/frb_generated.io.dart
+  s_a6bae72442ec35::t_653e8fdd9d30e0 1-142
+.wt-mcp-ranking/packages/flutter/lib/generated/frb_generated.web.dart
+  s_a6bae72442ec35::t_8df93157cb6883 1-139
+.wt-mcp-ranking/packages/flutter/lib/log.dart
+  s_a6bae72442ec35::t_30d95396fe269e 1-5
+.wt-mcp-ranking/packages/flutter/lib/mcp.dart
+  s_a6bae72442ec35::t_c7469e64d36288 1-234
+.wt-mcp-ranking/packages/flutter/lib/models/a2a.dart
+  s_a6bae72442ec35::t_986a983afb8fc3 1-1076
+.wt-mcp-ranking/packages/flutter/lib/models/agent.dart
+  s_a6bae72442ec35::t_2d69506a800519 1-114
+.wt-mcp-ranking/packages/flutter/lib/models/agent_app.dart
+  s_a6bae72442ec35::t_343bfb957de83e 1-455
+.wt-mcp-ranking/packages/flutter/lib/models/agent_provider_install.dart
+  s_a6bae72442ec35::t_8ffc4df998a45d 1-191
+.wt-mcp-ranking/packages/flutter/lib/models/agent_provider_trigger.dart
+  s_a6bae72442ec35::t_80efebda0ece9c 1-104
+.wt-mcp-ranking/packages/flutter/lib/models/automation.dart
+  s_a6bae72442ec35::t_6993478e25801f 1-555
+.wt-mcp-ranking/packages/flutter/lib/models/background.dart
+  s_a6bae72442ec35::t_eb3f662356e3a0 1-150
+.wt-mcp-ranking/packages/flutter/lib/models/capability.dart
+  s_a6bae72442ec35::t_e2e19c3a3e036e 1-628
+.wt-mcp-ranking/packages/flutter/lib/models/channel.dart
+  s_a6bae72442ec35::t_5561d8675ef5f5 1-626
+.wt-mcp-ranking/packages/flutter/lib/models/channel_provider.dart
+  s_a6bae72442ec35::t_b1ba410123d9ab 1-139
+.wt-mcp-ranking/packages/flutter/lib/models/chat_event.dart
+  s_a6bae72442ec35::t_48d285498c216c 1-638
+.wt-mcp-ranking/packages/flutter/lib/models/config.dart
+  s_a6bae72442ec35::t_cc3af14ae03940 1-530
+.wt-mcp-ranking/packages/flutter/lib/models/custom_tool.dart
+  s_a6bae72442ec35::t_b799c4fb2b738d 1-87
+.wt-mcp-ranking/packages/flutter/lib/models/evolution.dart
+  s_a6bae72442ec35::t_59676eccc3a401 1-181
+.wt-mcp-ranking/packages/flutter/lib/models/group.dart
+  s_a6bae72442ec35::t_1daddb0a130e11 1-110
+.wt-mcp-ranking/packages/flutter/lib/models/json_model.dart
+  s_a6bae72442ec35::t_d345159dd8c5bf 1-99
+.wt-mcp-ranking/packages/flutter/lib/models/mcp.dart
+  s_a6bae72442ec35::t_abb487b4083b22 1-161
+.wt-mcp-ranking/packages/flutter/lib/models/session.dart
+  s_a6bae72442ec35::t_79b8148695ac43 1-847
+.wt-mcp-ranking/packages/flutter/lib/models/session_run.dart
+  s_a6bae72442ec35::t_b98c8ab8a5e311 1-252
+.wt-mcp-ranking/packages/flutter/lib/models/skill.dart
+  s_a6bae72442ec35::t_901948dbbecf4d 1-1271
+.wt-mcp-ranking/packages/flutter/lib/models/workspace.dart
+  s_a6bae72442ec35::t_ad8c289b421bd8 1-448
+.wt-mcp-ranking/packages/flutter/lib/napaxi_flutter.dart
+  s_a6bae72442ec35::t_b4d4fd07e3b16a 1-60
+.wt-mcp-ranking/packages/flutter/lib/platform_context.dart
+  s_a6bae72442ec35::t_530dfb7074f547 1-72
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/capability_context.dart
+  s_a6bae72442ec35::t_a0208dbcbb2703 1-114
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/capability_host.dart
+  s_a6bae72442ec35::t_4c4bfe18114f66 1-332
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/platform_tool_executor.dart
+  s_a6bae72442ec35::t_45c2b1e2008f9b 1-5
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/platform_tool_provider.dart
+  s_a6bae72442ec35::t_9c6282170239de 1-50
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/alarm_tool.dart
+  s_a6bae72442ec35::t_632f410b770202 1-219
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/audio_tool.dart
+  s_a6bae72442ec35::t_a419a439484c29 1-64
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/calendar_tool.dart
+  s_a6bae72442ec35::t_f890bdc4345789 1-113
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/camera_tool.dart
+  s_a6bae72442ec35::t_17e92f0ff79c7e 1-41
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/clipboard_tool.dart
+  s_a6bae72442ec35::t_17017aa9d25294 1-21
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/contacts_tool.dart
+  s_a6bae72442ec35::t_49659851f3b6b4 1-41
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/device_info_tool.dart
+  s_a6bae72442ec35::t_d7e93136a1336a 1-36
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/install_app_tool.dart
+  s_a6bae72442ec35::t_588cf2bbe27af6 1-53
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/location_tool.dart
+  s_a6bae72442ec35::t_3d8153ce024389 1-79
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/notification_tool.dart
+  s_a6bae72442ec35::t_2c420d19386620 1-67
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/phone_tool.dart
+  s_a6bae72442ec35::t_d056ea32afb923 1-33
+.wt-mcp-ranking/packages/flutter/lib/platform_tools/tools/url_tool.dart
+  s_a6bae72442ec35::t_62ab151b62dcda 1-18
+.wt-mcp-ranking/packages/flutter/lib/stable.dart
+  s_a6bae72442ec35::t_9283ef9524592b 1-3
+.wt-mcp-ranking/packages/flutter/lib/tool_executor.dart
+  s_a6bae72442ec35::t_f4abb1dcff5842 1-65
+.wt-mcp-ranking/packages/flutter/pubspec.lock
+  s_a6bae72442ec35::t_eb3cb09ab76632 1-1249
+.wt-mcp-ranking/packages/flutter/pubspec.yaml
+  s_a6bae72442ec35::t_9eb9f7c8e7abd1 1-46
+.wt-mcp-ranking/packages/flutter/test/a2a_invite_codec_test.dart
+  s_a6bae72442ec35::t_d5fbb7dab2ff4c 1-120
+.wt-mcp-ranking/packages/flutter/test/a2a_invite_parity_test.dart
+  s_a6bae72442ec35::t_088b3dbfb30ca2 1-69
+.wt-mcp-ranking/packages/flutter/test/a2a_local_pairing_session_test.dart
+  s_a6bae72442ec35::t_7c1c7bca939ed7 1-226
+.wt-mcp-ranking/packages/flutter/test/a2a_local_pairing_store_test.dart
+  s_a6bae72442ec35::t_a2569eb632bf50 1-87
+.wt-mcp-ranking/packages/flutter/test/a2a_model_test.dart
+  s_a6bae72442ec35::t_3979be6f11fcdc 1-280
+.wt-mcp-ranking/packages/flutter/test/agent_app_model_test.dart
+  s_a6bae72442ec35::t_4a33e13f4adff7 1-86
+.wt-mcp-ranking/packages/flutter/test/agent_engine_test.dart
+  s_a6bae72442ec35::t_28bae15da29eb0 1-139
+.wt-mcp-ranking/packages/flutter/test/agent_provider_install_api_test.dart
+  s_a6bae72442ec35::t_7b0b4e37358f12 1-242
+.wt-mcp-ranking/packages/flutter/test/agent_provider_trigger_api_test.dart
+  s_a6bae72442ec35::t_35cca78fb95954 1-198
+.wt-mcp-ranking/packages/flutter/test/alarm_tool_test.dart
+  s_a6bae72442ec35::t_e6d836e5a15844 1-69
+.wt-mcp-ranking/packages/flutter/test/api_wrappers_test.dart
+  s_a6bae72442ec35::t_b63016b701e496 1-104
+.wt-mcp-ranking/packages/flutter/test/apk_installer_test.dart
+  s_a6bae72442ec35::t_1bad48d2429c1b 1-14
+.wt-mcp-ranking/packages/flutter/test/attachment_test.dart
+  s_a6bae72442ec35::t_4f99a8750b6d84 1-55
+.wt-mcp-ranking/packages/flutter/test/automation_decode_test.dart
+  s_a6bae72442ec35::t_ccf2f70c3c714b 1-243
+.wt-mcp-ranking/packages/flutter/test/automation_model_test.dart
+  s_a6bae72442ec35::t_2f995b5cd9a811 1-109
+.wt-mcp-ranking/packages/flutter/test/automation_scheduler_test.dart
+  s_a6bae72442ec35::t_5b0b9d1db2e4a2 1-113
+.wt-mcp-ranking/packages/flutter/test/background_config_test.dart
+  s_a6bae72442ec35::t_e0b7e5e35f8381 1-94
+.wt-mcp-ranking/packages/flutter/test/browser_controller_test.dart
+  s_a6bae72442ec35::t_17662bfd10293c 1-488
+.wt-mcp-ranking/packages/flutter/test/browser_tool_contract_fixture_test.dart
+  s_a6bae72442ec35::t_9ea66fdbfaf411 1-63
+.wt-mcp-ranking/packages/flutter/test/capability_context_test.dart
+  s_a6bae72442ec35::t_3cc0fa2dd49837 1-49
+.wt-mcp-ranking/packages/flutter/test/capability_model_test.dart
+  s_a6bae72442ec35::t_f9b35251aafce8 1-266
+.wt-mcp-ranking/packages/flutter/test/channel_model_test.dart
+  s_a6bae72442ec35::t_f0dbf7ec3ead85 1-143
+.wt-mcp-ranking/packages/flutter/test/channel_provider_host_test.dart
+  s_a6bae72442ec35::t_fa67baa46d32f8 1-363
+.wt-mcp-ranking/packages/flutter/test/channel_qqbot_gateway_glue_test.dart
+  s_a6bae72442ec35::t_eabd5cb8f31697 1-133
+.wt-mcp-ranking/packages/flutter/test/channel_sdk_public_api_test.dart
+  s_a6bae72442ec35::t_a07fffd8b2712b 1-593
+.wt-mcp-ranking/packages/flutter/test/chat_event_action_proposal_test.dart
+  s_a6bae72442ec35::t_0f0de7a1b375ce 1-77
+.wt-mcp-ranking/packages/flutter/test/chat_event_contract_fixture_test.dart
+  s_a6bae72442ec35::t_5f742840271f35 1-60
+.wt-mcp-ranking/packages/flutter/test/chat_event_delegation_test.dart
+  s_a6bae72442ec35::t_fc138da5e1c262 1-109
+.wt-mcp-ranking/packages/flutter/test/chat_event_evolution_test.dart
+  s_a6bae72442ec35::t_84e97e169ed879 1-125
+.wt-mcp-ranking/packages/flutter/test/chat_event_test.dart
+  s_a6bae72442ec35::t_cc95f72ec601cf 1-121
+.wt-mcp-ranking/packages/flutter/test/config_model_test.dart
+  s_a6bae72442ec35::t_8ce2f766b2b676 1-307
+.wt-mcp-ranking/packages/flutter/test/config_store_test.dart
+  s_a6bae72442ec35::t_cdce47d7a6c3fa 1-141
+.wt-mcp-ranking/packages/flutter/test/custom_tool_model_test.dart
+  s_a6bae72442ec35::t_1fd83ad52468d5 1-97
+.wt-mcp-ranking/packages/flutter/test/engine_core_session_run_test.dart
+  s_a6bae72442ec35::t_14bcb7662c65cc 1-171
+.wt-mcp-ranking/packages/flutter/test/evolution_model_test.dart
+  s_a6bae72442ec35::t_abdc9fe4990776 1-182
+.wt-mcp-ranking/packages/flutter/test/group_model_test.dart
+  s_a6bae72442ec35::t_2191cb92486734 1-105
+.wt-mcp-ranking/packages/flutter/test/json_codec_test.dart
+  s_a6bae72442ec35::t_b76259cd199f44 1-78
+.wt-mcp-ranking/packages/flutter/test/mcp_model_test.dart
+  s_a6bae72442ec35::t_97747fd8698505 1-138
+.wt-mcp-ranking/packages/flutter/test/runtime_contract_fixture_test.dart
+  s_a6bae72442ec35::t_4e93b941e114cf 1-67
+.wt-mcp-ranking/packages/flutter/test/session_model_test.dart
+  s_a6bae72442ec35::t_0ba7c57c964a50 1-155
+.wt-mcp-ranking/packages/flutter/test/session_run_test.dart
+  s_a6bae72442ec35::t_131236b75a2901 1-73
+.wt-mcp-ranking/packages/flutter/test/skill_model_test.dart
+  s_a6bae72442ec35::t_a193ab30c77658 1-356
+.wt-mcp-ranking/packages/flutter/test/support/contract_fixtures.dart
+  s_a6bae72442ec35::t_441d7e4bb855d2 1-29
+.wt-mcp-ranking/packages/flutter/test/workspace_contract_fixture_test.dart
+  s_a6bae72442ec35::t_6f0dd966db0199 1-173
+.wt-mcp-ranking/packages/flutter/test/workspace_model_test.dart
+  s_a6bae72442ec35::t_bf091ee6f480dd 1-45
+.wt-mcp-ranking/packages/ios/.gitignore
+  s_a6bae72442ec35::t_49fbde7d7cdcb6 1-2
+.wt-mcp-ranking/packages/ios/Package.swift
+  s_a6bae72442ec35::t_cdd02a46542426 1-54
+.wt-mcp-ranking/packages/ios/README.md
+  s_a6bae72442ec35::t_84dbabc65294d8 1-427
+.wt-mcp-ranking/packages/ios/README.zh-CN.md
+  s_a6bae72442ec35::t_06baf7406d3abc 1-81
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/A2ALocalPairing.swift
+  s_a6bae72442ec35::t_88b6047b58d855 1-504
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/A2ALocalTransport.swift
+  s_a6bae72442ec35::t_ef7a64d2118281 1-648
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/A2AModels.swift
+  s_a6bae72442ec35::t_2710363477da53 1-1150
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/A2APairing.swift
+  s_a6bae72442ec35::t_7e0ec7bdf481b5 1-227
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/AgentAppModels.swift
+  s_a6bae72442ec35::t_fb9a5aec0e21ff 1-675
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/AgentEngine.swift
+  s_a6bae72442ec35::t_d946560acb7738 1-193
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/AgentModels.swift
+  s_a6bae72442ec35::t_495126a5387bdd 1-286
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/AgentProviderAPI.swift
+  s_a6bae72442ec35::t_16e2e61bfacd4e 1-239
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/AgentProviderHost.swift
+  s_a6bae72442ec35::t_2dbb7ef820126f 1-1161
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/ApkInstaller.swift
+  s_a6bae72442ec35::t_4812ad97eeb411 1-86
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/AutomationModels.swift
+  s_a6bae72442ec35::t_b6d9a0882238aa 1-734
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/AutomationScheduler.swift
+  s_a6bae72442ec35::t_d250cd40ed7a8d 1-189
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/Background.swift
+  s_a6bae72442ec35::t_aecfb4c48a21c6 1-447
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/Browser.swift
+  s_a6bae72442ec35::t_580888f3964f1c 1-710
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/BrowserRuntime.swift
+  s_a6bae72442ec35::t_01e9f1c0815874 1-1905
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/BrowserSurface.swift
+  s_a6bae72442ec35::t_0171569b3c3fa6 1-68
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/ChannelProviders.swift
+  s_a6bae72442ec35::t_f718d9149049cd 1-379
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/ConfigStore.swift
+  s_a6bae72442ec35::t_c267cdb95758d1 1-558
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/CoreAPIs.swift
+  s_a6bae72442ec35::t_84350ef4091e3a 1-3848
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/CustomTools.swift
+  s_a6bae72442ec35::t_ef7280343de7f7 1-97
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/Engine.swift
+  s_a6bae72442ec35::t_1b56f066365bd5 1-1473
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/EvolutionModels.swift
+  s_a6bae72442ec35::t_c028f7516f25b3 1-184
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/FileBridgeModels.swift
+  s_a6bae72442ec35::t_4e86de66475565 1-191
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/FlutterAliases.swift
+  s_a6bae72442ec35::t_9e2debfe2f851c 1-203
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/GeneratedBridgeAliases.swift
+  s_a6bae72442ec35::t_3f8cb585eaf107 1-1286
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/GroupModels.swift
+  s_a6bae72442ec35::t_2277b3fce63477 1-215
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/JSONValue.swift
+  s_a6bae72442ec35::t_8796fd6685fe3a 1-231
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/JsonModel.swift
+  s_a6bae72442ec35::t_f5f02f3300a80a 1-126
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/Log.swift
+  s_a6bae72442ec35::t_7df30a204cd31b 1-5
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/McpModels.swift
+  s_a6bae72442ec35::t_707244e5ae8930 1-276
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/Models.swift
+  s_a6bae72442ec35::t_95093635581fe5 1-3066
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/Napaxi.swift
+  s_a6bae72442ec35::t_e8025c71a6bd76 1
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/NapaxiIshSupport.swift
+  s_a6bae72442ec35::t_b0387ad6c9c3f2 1-32
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/NativeBridge.swift
+  s_a6bae72442ec35::t_97934bfa429354 1-310
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/PlatformContext.swift
+  s_a6bae72442ec35::t_50bd33fd747c46 1-86
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/PlatformTools.swift
+  s_a6bae72442ec35::t_083de8586046eb 1-1400
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/RawAPI.swift
+  s_a6bae72442ec35::t_ac90d36c6425a8 1-101
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/Resources/README.md
+  s_a6bae72442ec35::t_abd265f34c51f7 1-8
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/Resources/alpine-rootfs.tar.gz
+  s_a6bae72442ec35::t_c58e5063bc2745 1-3
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/SessionModels.swift
+  s_a6bae72442ec35::t_499d9a0d28e7f4 1-1167
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/SessionRunModels.swift
+  s_a6bae72442ec35::t_222b173f7eaa85 1-181
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/SessionRunTracker.swift
+  s_a6bae72442ec35::t_dbe8a58013cf1b 1-215
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/SkillCatalogClient.swift
+  s_a6bae72442ec35::t_a47141c45f2097 1-95
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/SkillModels.swift
+  s_a6bae72442ec35::t_369b4221808079 1-1055
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/StableModels.swift
+  s_a6bae72442ec35::t_2daca3d3c898ba 1-237
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/ToolRequestRouter.swift
+  s_a6bae72442ec35::t_22480ac654404e 1-204
+.wt-mcp-ranking/packages/ios/Sources/Napaxi/WorkspaceModels.swift
+  s_a6bae72442ec35::t_bbd8361476dade 1-293
+.wt-mcp-ranking/packages/ios/Sources/NapaxiIsh/include/ish_bridge.h
+  s_a6bae72442ec35::t_071702411d02d6 1-25
+.wt-mcp-ranking/packages/ios/Sources/NapaxiIsh/ish_bridge.c
+  s_a6bae72442ec35::t_425cece61a4ae1 1-515
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/A2ALocalTransportTests.swift
+  s_a6bae72442ec35::t_e4e4e9408d9faf 1-95
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/A2AModelTests.swift
+  s_a6bae72442ec35::t_fead99a2818380 1-38
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/A2APairingTests.swift
+  s_a6bae72442ec35::t_0cd0c8c9620349 1-133
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/AgentAppModelTests.swift
+  s_a6bae72442ec35::t_de348f1346a9cc 1-440
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/AgentModelTests.swift
+  s_a6bae72442ec35::t_f2ad672207bda0 1-375
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/AgentProviderHostTests.swift
+  s_a6bae72442ec35::t_f0807b45517c63 1-1039
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/ApkInstallerTests.swift
+  s_a6bae72442ec35::t_b0022703f00718 1-56
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/AutomationTests.swift
+  s_a6bae72442ec35::t_820a61b78e41e6 1-357
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/BackgroundTests.swift
+  s_a6bae72442ec35::t_a0744b906a296f 1-274
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/BrowserTests.swift
+  s_a6bae72442ec35::t_f62e07c34cfebc 1-748
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/CapabilityTests.swift
+  s_a6bae72442ec35::t_d0d823d0a5968c 1-410
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/ChatEventContractTests.swift
+  s_a6bae72442ec35::t_d9b33edbbe5dab 1-61
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/ConfigStoreTests.swift
+  s_a6bae72442ec35::t_e2427bcf609c26 1-373
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/CustomToolTests.swift
+  s_a6bae72442ec35::t_a52c0f0fd47f54 1-224
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/EvolutionModelTests.swift
+  s_a6bae72442ec35::t_a32b5adee5b263 1-219
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/FileBridgeTests.swift
+  s_a6bae72442ec35::t_bfa9830e60ce30 1-391
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/FlutterAliasTests.swift
+  s_a6bae72442ec35::t_3d0d2659c9f8b5 1-517
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/GroupModelTests.swift
+  s_a6bae72442ec35::t_0f67f30f601aeb 1-359
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/JSONValueTests.swift
+  s_a6bae72442ec35::t_d7ebaad53a7813 1-60
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/McpModelTests.swift
+  s_a6bae72442ec35::t_3b21929eb712db 1-294
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/ModelTests.swift
+  s_a6bae72442ec35::t_257c874c51460c 1-933
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/PlatformContextTests.swift
+  s_a6bae72442ec35::t_266d4d303dff38 1-407
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/PlatformToolContractTests.swift
+  s_a6bae72442ec35::t_b8487f49c3ad8e 1-75
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/RuntimeContractTests.swift
+  s_a6bae72442ec35::t_e8e0eea5a08da8 1-97
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/SessionModelTests.swift
+  s_a6bae72442ec35::t_1e1c1fd26d061c 1-741
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/SessionRunModelTests.swift
+  s_a6bae72442ec35::t_95af86aecb2970 1-202
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/SessionRunTrackerTests.swift
+  s_a6bae72442ec35::t_814329bcf27142 1-88
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/SkillModelTests.swift
+  s_a6bae72442ec35::t_6f4a9dd37b2f5a 1-1315
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/ToolRequestRouterTests.swift
+  s_a6bae72442ec35::t_0aae1c850b1e12 1-394
+.wt-mcp-ranking/packages/ios/Tests/NapaxiTests/WorkspaceModelTests.swift
+  s_a6bae72442ec35::t_eaa343bf86cc8e 1-427
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/THIRD-PARTY.md
+  s_a6bae72442ec35::t_4e71c2a2db5838 1-60
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/iSHCore.podspec
+  s_a6bae72442ec35::t_81045d670ec248 1-16
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/archive.h
+  s_a6bae72442ec35::t_dfc10a06a5ed7a 1-1197
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/archive_entry.h
+  s_a6bae72442ec35::t_4ada0950a3ecad 1-708
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/asbestos/asbestos.h
+  s_a6bae72442ec35::t_871a0b066063bd 1-74
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/asbestos/frame.h
+  s_a6bae72442ec35::t_589729709dd63a 1-15
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/asbestos/gadgets-generic.h
+  s_a6bae72442ec35::t_579e9cddf84bb2 1-93
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/asbestos/gadgets.h
+  s_a6bae72442ec35::t_972e848d206f26 1-212
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/asbestos/gen.h
+  s_a6bae72442ec35::t_6898506033a327 1-25
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/asbestos/math.h
+  s_a6bae72442ec35::t_40d71d4ccdcb69 1-49
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/cpu-offsets.h
+  s_a6bae72442ec35::t_935530fbb1c088 1-56
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/debug.h
+  s_a6bae72442ec35::t_9839446a6d1e1f 1-88
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/cpu.h
+  s_a6bae72442ec35::t_0217ac4bc550f2 1-235
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/cpuid.h
+  s_a6bae72442ec35::t_da67be1934c78e 1-33
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/decode.h
+  s_a6bae72442ec35::t_97dc0f4c05e441 1-1564
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/float80.h
+  s_a6bae72442ec35::t_954418bbb79fab 1-62
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/fpu.h
+  s_a6bae72442ec35::t_4f50c0eeaf2a2b 1-124
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/interrupt.h
+  s_a6bae72442ec35::t_16a6eed046eb81 1-15
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/mmu.h
+  s_a6bae72442ec35::t_39146307fa7128 1-41
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/modrm.h
+  s_a6bae72442ec35::t_3b705d40b643bc 1-106
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/tlb.h
+  s_a6bae72442ec35::t_e2994ea9b639f3 1-74
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/emu/vec.h
+  s_a6bae72442ec35::t_d756037b4a2724 1-286
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/dev.h
+  s_a6bae72442ec35::t_b8da68919d1503 1-48
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/devices.h
+  s_a6bae72442ec35::t_11a41f9a70bec3 1-44
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/dyndev.h
+  s_a6bae72442ec35::t_21c5bf493e9ffd 1-31
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/fake-db.h
+  s_a6bae72442ec35::t_3b6fbc1311bdac 1-63
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/fake.h
+  s_a6bae72442ec35::t_937d396bb7a49a 1-14
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/fd.h
+  s_a6bae72442ec35::t_5476a2b52616e3 1-192
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/fix_path.h
+  s_a6bae72442ec35::t_ad7e303f77bcfe 1-12
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/inode.h
+  s_a6bae72442ec35::t_f2be67a550f55f 1-78
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/ish.h
+  s_a6bae72442ec35::t_2b308a84fb682e 1-15
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/mem.h
+  s_a6bae72442ec35::t_a045d62a2247ec 1-9
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/path.h
+  s_a6bae72442ec35::t_0ca9534bac842f 1-40
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/poll.h
+  s_a6bae72442ec35::t_0b45046d19327a 1-93
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/proc.h
+  s_a6bae72442ec35::t_664ad22c4db9b1 1-80
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/real.h
+  s_a6bae72442ec35::t_7bfd697fd7555b 1-51
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/sock.h
+  s_a6bae72442ec35::t_34d5de2282f676 1-304
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/sockrestart.h
+  s_a6bae72442ec35::t_bebac7588fb9a4 1-37
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/sqlutil.h
+  s_a6bae72442ec35::t_8a928a7175986c 1-39
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/stat.h
+  s_a6bae72442ec35::t_083374e00ccfc2 1-161
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/fs/tty.h
+  s_a6bae72442ec35::t_fa31c6a328f98f 1-170
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/calls.h
+  s_a6bae72442ec35::t_b29d787ddf941f 1-260
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/elf.h
+  s_a6bae72442ec35::t_d776f039daaaee 1-109
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/errno.h
+  s_a6bae72442ec35::t_2fbf4198252eb5 1-120
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/fs.h
+  s_a6bae72442ec35::t_3715e4125af105 1-179
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/futex.h
+  s_a6bae72442ec35::t_a638253edd7bb0 1-6
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/init.h
+  s_a6bae72442ec35::t_02ccb424f4df21 1-14
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/memory.h
+  s_a6bae72442ec35::t_2b9a40556cf1e4 1-97
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/mm.h
+  s_a6bae72442ec35::t_af4d6008053096 1-36
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/personality.h
+  s_a6bae72442ec35::t_c12b4e5b8b955c 1-6
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/ptrace.h
+  s_a6bae72442ec35::t_127fd6ecd1de56 1-62
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/random.h
+  s_a6bae72442ec35::t_8798f7bdd6051a 1-8
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/resource.h
+  s_a6bae72442ec35::t_2eecfd89180274 1-82
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/signal.h
+  s_a6bae72442ec35::t_b2f18d3fa5b35e 1-299
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/task.h
+  s_a6bae72442ec35::t_0ae608aae9924e 1-201
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/time.h
+  s_a6bae72442ec35::t_3000bfd13cd271 1-80
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/kernel/vdso.h
+  s_a6bae72442ec35::t_5d0ff18495b4cc 1-8
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/misc.h
+  s_a6bae72442ec35::t_780e04316beec4 1-132
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/tools/fakefs.h
+  s_a6bae72442ec35::t_fee612a48b0283 1-25
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/util/bits.h
+  s_a6bae72442ec35::t_f86f8996f7d813 1-22
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/util/fchdir.h
+  s_a6bae72442ec35::t_92803c8939daa3 1-4
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/util/fifo.h
+  s_a6bae72442ec35::t_83fbdfb1cf2049 1-31
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/util/list.h
+  s_a6bae72442ec35::t_ecbb329003fdd0 1-101
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/util/refcount.h
+  s_a6bae72442ec35::t_4d639adec87048 1-42
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/util/sync.h
+  s_a6bae72442ec35::t_a12606f1a8e333 1-176
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/util/timer.h
+  s_a6bae72442ec35::t_f007d8a4ea9d24 1-81
+.wt-mcp-ranking/packages/ios/Vendor/iSHCore/include/xX_main_Xx.h
+  s_a6bae72442ec35::t_fb5421f8bd056d 1-126
+.wt-mcp-ranking/rust-toolchain.toml
+  s_a6bae72442ec35::t_6d15d409baf87e 1-4
+.wt-mcp-ranking/rustfmt.toml
+  s_a6bae72442ec35::t_21f2c242c02deb 1-7
+.wt-mcp-ranking/tools/README.md
+  s_a6bae72442ec35::t_9723fc46e30c9a 1-4
+.wt-mcp-ranking/tools/README.zh-CN.md
+  s_a6bae72442ec35::t_a63ae77384d095 1-21
+.wt-mcp-ranking/tools/scripts/README.md
+  s_a6bae72442ec35::t_23a7433c6ff8bd 1-105
+.wt-mcp-ranking/tools/scripts/README.zh-CN.md
+  s_a6bae72442ec35::t_d2da3e36945bef 1-54
+.wt-mcp-ranking/tools/scripts/bake_android_rootfs.sh
+  s_a6bae72442ec35::t_291a924ce8be8b 1-148
+.wt-mcp-ranking/tools/scripts/build.sh
+  s_a6bae72442ec35::t_55aa5c7e94d067 1-1196
+.wt-mcp-ranking/tools/scripts/check-android-flutter-parity.js
+  s_a6bae72442ec35::t_f6926538e1b942 1-350
+.wt-mcp-ranking/tools/scripts/check-api-contract.js
+  s_a6bae72442ec35::t_eac0fbd431dc20 1-458
+.wt-mcp-ranking/tools/scripts/check-ios-flutter-parity.js
+  s_a6bae72442ec35::t_2cff2617a9762e 1-244
+.wt-mcp-ranking/tools/scripts/check-packages-architecture.sh
+  s_a6bae72442ec35::t_9152130b525df6 1-68
+.wt-mcp-ranking/tools/scripts/check-test-stability.sh
+  s_a6bae72442ec35::t_7248c5615bfe04 1-108
+.wt-mcp-ranking/tools/scripts/coverage-baseline.txt
+  s_a6bae72442ec35::t_798b5e33d77bc3 1-16
+.wt-mcp-ranking/tools/scripts/coverage-floor.sh
+  s_a6bae72442ec35::t_1a8f61c2c5c565 1-105
+.wt-mcp-ranking/tools/scripts/flutter-coverage-baseline.txt
+  s_a6bae72442ec35::t_3b68f96d07ff1e 1-12
+.wt-mcp-ranking/tools/scripts/flutter-coverage-floor.sh
+  s_a6bae72442ec35::t_9586c59076cefe 1-68
+.wt-mcp-ranking/tools/scripts/prepare_ios_ish_spm.sh
+  s_a6bae72442ec35::t_541f32921a28fc 1-44
+.wt-mcp-ranking/tools/scripts/rename-mobile-generated.sh
+  s_a6bae72442ec35::t_beeea409b5c78b 1-146
+.wt-mcp-ranking/tools/scripts/rename-mobile.sh
+  s_a6bae72442ec35::t_5c2c235619678f 1-225
+.wt-mcp-ranking/tools/scripts/sync_prebuilt_to_release_repo.sh
+  s_a6bae72442ec35::t_e6a5b2aac4c551 1-60
+.wt-mcp-ranking/tools/scripts/test-skip-baseline.txt
+  s_a6bae72442ec35::t_709364526e1f71 1-18
+.wt-mcp-ranking/vendor/PATCHES.md
+  s_a6bae72442ec35::t_74ba48664cff58 1-61
+.wt-mcp-ranking/vendor/libsql-patched/Cargo.toml
+  s_a6bae72442ec35::t_b1732be3b55822 1-342
+.wt-mcp-ranking/vendor/libsql-patched/DEVELOPING.md
+  s_a6bae72442ec35::t_05e8f503771f10 1-32
+.wt-mcp-ranking/vendor/libsql-patched/NAPAXI-PATCH.md
+  s_a6bae72442ec35::t_64e3c1ef9a1e9a 1-110
+.wt-mcp-ranking/vendor/libsql-patched/README.md
+  s_a6bae72442ec35::t_50fad519f4522d 1-27
+.wt-mcp-ranking/vendor/libsql-patched/benches/benchmark.rs
+  s_a6bae72442ec35::t_39c3f7493c3059 1-224
+.wt-mcp-ranking/vendor/libsql-patched/examples/deserialization.rs
+  s_a6bae72442ec35::t_390c34259bcd83 1-58
+.wt-mcp-ranking/vendor/libsql-patched/examples/example.rs
+  s_a6bae72442ec35::t_123223cb7ca5de 1-43
+.wt-mcp-ranking/vendor/libsql-patched/examples/example_v2.rs
+  s_a6bae72442ec35::t_f6e29f187cd1d7 1-43
+.wt-mcp-ranking/vendor/libsql-patched/examples/flutter.rs
+  s_a6bae72442ec35::t_59b779e99d58a5 1-52
+.wt-mcp-ranking/vendor/libsql-patched/examples/local_sync.rs
+  s_a6bae72442ec35::t_8abcb34b767ca0 1-63
+.wt-mcp-ranking/vendor/libsql-patched/examples/remote_sync.rs
+  s_a6bae72442ec35::t_190392177ce8ba 1-86
+.wt-mcp-ranking/vendor/libsql-patched/examples/replica.rs
+  s_a6bae72442ec35::t_99d989033abfdc 1-93
+.wt-mcp-ranking/vendor/libsql-patched/examples/transaction.rs
+  s_a6bae72442ec35::t_087e61c51e87ed 1-42
+.wt-mcp-ranking/vendor/libsql-patched/src/connection.rs
+  s_a6bae72442ec35::t_e71cfee91f61fe 1-247
+.wt-mcp-ranking/vendor/libsql-patched/src/database.rs
+  s_a6bae72442ec35::t_32a9077b3b6209 1-651
+.wt-mcp-ranking/vendor/libsql-patched/src/database/builder.rs
+  s_a6bae72442ec35::t_051f72336f4862 1-453
+.wt-mcp-ranking/vendor/libsql-patched/src/de.rs
+  s_a6bae72442ec35::t_394be54c37f411 1-86
+.wt-mcp-ranking/vendor/libsql-patched/src/errors.rs
+  s_a6bae72442ec35::t_8b777e72bef8e7 1-102
+.wt-mcp-ranking/vendor/libsql-patched/src/hrana/connection.rs
+  s_a6bae72442ec35::t_43fb2fa7fa9e39 1-101
+.wt-mcp-ranking/vendor/libsql-patched/src/hrana/cursor.rs
+  s_a6bae72442ec35::t_dbe01785df3c26 1-490
+.wt-mcp-ranking/vendor/libsql-patched/src/hrana/hyper.rs
+  s_a6bae72442ec35::t_0896106c56b4d4 1-364
+.wt-mcp-ranking/vendor/libsql-patched/src/hrana/mod.rs
+  s_a6bae72442ec35::t_c6da6f659931da 1-448
+.wt-mcp-ranking/vendor/libsql-patched/src/hrana/stream.rs
+  s_a6bae72442ec35::t_2c76c575c228d5 1-551
+.wt-mcp-ranking/vendor/libsql-patched/src/hrana/transaction.rs
+  s_a6bae72442ec35::t_04a3afc2a794b9 1-81
+.wt-mcp-ranking/vendor/libsql-patched/src/lib.rs
+  s_a6bae72442ec35::t_8fbdfbb55bc43f 1-184
+.wt-mcp-ranking/vendor/libsql-patched/src/load_extension_guard.rs
+  s_a6bae72442ec35::t_42cabe5e7856d8 1-29
+.wt-mcp-ranking/vendor/libsql-patched/src/local/connection.rs
+  s_a6bae72442ec35::t_3ab7f74fa8016b 1-444
+.wt-mcp-ranking/vendor/libsql-patched/src/local/database.rs
+  s_a6bae72442ec35::t_9840e83d26420d 1-362
+.wt-mcp-ranking/vendor/libsql-patched/src/local/impls.rs
+  s_a6bae72442ec35::t_6d74d46fd3cffd 1-208
+.wt-mcp-ranking/vendor/libsql-patched/src/local/mod.rs
+  s_a6bae72442ec35::t_a22f49ebbc6fc1 1-36
+.wt-mcp-ranking/vendor/libsql-patched/src/local/rows.rs
+  s_a6bae72442ec35::t_04170571a10812 1-396
+.wt-mcp-ranking/vendor/libsql-patched/src/local/statement.rs
+  s_a6bae72442ec35::t_71a55e3801b5da 1-355
+.wt-mcp-ranking/vendor/libsql-patched/src/local/transaction.rs
+  s_a6bae72442ec35::t_4d51ff65bbcc39 1-93
+.wt-mcp-ranking/vendor/libsql-patched/src/macros.rs
+  s_a6bae72442ec35::t_42ee99f0e91ea8 1-91
+.wt-mcp-ranking/vendor/libsql-patched/src/params.rs
+  s_a6bae72442ec35::t_301c4e66ab4015 1-344
+.wt-mcp-ranking/vendor/libsql-patched/src/parser.rs
+  s_a6bae72442ec35::t_8a0fdaf9fe25fb 1-301
+.wt-mcp-ranking/vendor/libsql-patched/src/replication/client.rs
+  s_a6bae72442ec35::t_4c1515442c32fc 1-217
+.wt-mcp-ranking/vendor/libsql-patched/src/replication/connection.rs
+  s_a6bae72442ec35::t_8f51254ff3bef6 1-990
+.wt-mcp-ranking/vendor/libsql-patched/src/replication/local_client.rs
+  s_a6bae72442ec35::t_c377c290e4bc58 1-121
+.wt-mcp-ranking/vendor/libsql-patched/src/replication/mod.rs
+  s_a6bae72442ec35::t_bc51974ec47c40 1-333
+.wt-mcp-ranking/vendor/libsql-patched/src/replication/remote_client.rs
+  s_a6bae72442ec35::t_5cf48c7ca2740c 1-301
+.wt-mcp-ranking/vendor/libsql-patched/src/rows.rs
+  s_a6bae72442ec35::t_bf8dfdce538b9c 1-296
+.wt-mcp-ranking/vendor/libsql-patched/src/statement.rs
+  s_a6bae72442ec35::t_de17e549692fae 1-95
+.wt-mcp-ranking/vendor/libsql-patched/src/transaction.rs
+  s_a6bae72442ec35::t_ac2ed4d3990e01 1-58
+.wt-mcp-ranking/vendor/libsql-patched/src/util/box_clone_service.rs
+  s_a6bae72442ec35::t_2067610e7dc84b 1-86
+.wt-mcp-ranking/vendor/libsql-patched/src/util/http.rs
+  s_a6bae72442ec35::t_7a71557e2f07a2 1-24
+.wt-mcp-ranking/vendor/libsql-patched/src/util/mod.rs
+  s_a6bae72442ec35::t_ec0941ef22c33f 1-21
+.wt-mcp-ranking/vendor/libsql-patched/src/value.rs
+  s_a6bae72442ec35::t_394507087c82db 1-821
+.wt-mcp-ranking/vendor/libsql-patched/src/wasm/cloudflare.rs
+  s_a6bae72442ec35::t_0025c9c3ac3a40 1-96
+.wt-mcp-ranking/vendor/libsql-patched/src/wasm/mod.rs
+  s_a6bae72442ec35::t_1c3fc6153f1192 1-190
+.wt-mcp-ranking/vendor/libsql-patched/src/wasm/rows.rs
+  s_a6bae72442ec35::t_cccefdb3b3c12a 1-60
+.wt-mcp-ranking/vendor/libsql-patched/tests/integration_tests.rs
+  s_a6bae72442ec35::t_2e8ee9a1513985 1-785
+.wt-mcp-ranking/vendor/libsql-patched/tests/replication.rs
+  s_a6bae72442ec35::t_56ffbb01a3c8d4 1-164
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/.cargo-ok
+  s_a6bae72442ec35::t_476490bc13eeae 1
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/.cargo_vcs_info.json
+  s_a6bae72442ec35::t_7b27a0bab080ea 1-6
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/.gitignore
+  s_a6bae72442ec35::t_1bf85e71f23f53 1-6
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/CMakeLists.txt
+  s_a6bae72442ec35::t_02079254f9d362 1-5
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/Cargo.toml
+  s_a6bae72442ec35::t_06040ccca46fff 1-90
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/LICENSE
+  s_a6bae72442ec35::t_11ffe1d1f0b84f 1-24
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/NAPAXI-PATCH.md
+  s_a6bae72442ec35::t_574d2e2dd48f7b 1-83
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/README.md
+  s_a6bae72442ec35::t_416fbb86f44522 1-74
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/Sync.md
+  s_a6bae72442ec35::t_5b6aa70b389778 1-7
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/benches/keyword.rs
+  s_a6bae72442ec35::t_41fdd7cc0a0ce7 1-154
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/build.rs
+  s_a6bae72442ec35::t_fd66958de33589 1-222
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/generated/parse.rs
+  s_a6bae72442ec35::t_a0677f68fdcfae 1-6785
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/dialect/mod.rs
+  s_a6bae72442ec35::t_c3899761955f39 1-405
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/dialect/token.rs
+  s_a6bae72442ec35::t_d529b7a87098e5 1-180
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/lexer/README.md
+  s_a6bae72442ec35::t_81ce3e0599fe12 1-15
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/lexer/mod.rs
+  s_a6bae72442ec35::t_036fa231101e77 1-6
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/lexer/scan.rs
+  s_a6bae72442ec35::t_3ef675ca460941 1-170
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/lexer/sql/error.rs
+  s_a6bae72442ec35::t_7abb992fa77557 1-83
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/lexer/sql/mod.rs
+  s_a6bae72442ec35::t_507ace4350c57c 1-647
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/lexer/sql/test.rs
+  s_a6bae72442ec35::t_2d9371c8b008e5 1-123
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/lib.rs
+  s_a6bae72442ec35::t_e2e94d1d03cbc5 1-5
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/parser/ast/mod.rs
+  s_a6bae72442ec35::t_ec260750d36da5 1-3270
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/parser/mod.rs
+  s_a6bae72442ec35::t_04b075d80cb3ff 1-149
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/src/parser/parse.y
+  s_a6bae72442ec35::t_bb2241de463522 1-1513
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/tests/regression.rs
+  s_a6bae72442ec35::t_59c3eeb06bb777 1-22
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/tests/regression_files/bad_table_arg1.sql
+  s_a6bae72442ec35::t_4a72c0cc0aee60 1
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/tests/regression_files/bad_table_arg2.sql
+  s_a6bae72442ec35::t_1920a7c65bcad9 1
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/tests/regression_files/bad_table_arg3.sql
+  s_a6bae72442ec35::t_f65bce3a189c6b 1
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/tests/regression_files/on_missing_join.sql
+  s_a6bae72442ec35::t_da5ec32e87d25f 1-5
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/third_party/lemon/lemon.c
+  s_a6bae72442ec35::t_c07ddd94a2c902 1-5784
+.wt-mcp-ranking/vendor/libsql-sqlite3-parser-patched/third_party/lemon/lempar.rs
+  s_a6bae72442ec35::t_bf879170054cfe 1-954
+.wt-mcp-shutdown
+  s_a6bae72442ec35::t_5c247985189dba 1
+.wt-mcp-tool-result-cap
+  s_a6bae72442ec35::t_ccabab66366df6 1
+.wt-nfc-nfd
+  s_a6bae72442ec35::t_8bad4b386ad0c8 1
+crates/core/src/text_utils.rs
+  s_a6bae72442ec35::t_1d35839d4ce1d9 1-257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f8cc5e09afb8254c65e301dc7679876e9d199b0",
+  "prompts": {},
+  "sessions": {
+    "s_4b876bdd159ac7": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4a3af846-08c6-4eb5-8362-7de5b021643c",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    },
+    "s_a6bae72442ec35": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "9b1489be-829b-4967-b7fe-4d02e8e80759",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3f4f14752462be": 1,
+    "t_48c926e952e791": 1,
+    "t_4c6ec0604bd54f": 1,
+    "t_688398f7e0897d": 1,
+    "t_790235f06d75f8": 1,
+    "t_7c7da86861faeb": 1,
+    "t_9ffc76686a538d": 1,
+    "t_bcba2b28e2b983": 1,
+    "t_cb91451248ba7e": 1,
+    "t_d267366e3fc560": 1
+  }
+}

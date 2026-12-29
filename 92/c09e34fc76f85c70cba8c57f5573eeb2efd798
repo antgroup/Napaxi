@@ -1,0 +1,25 @@
+crates/core/src/storage/bridge.rs
+  s_59c97e7ea1ac6b::t_48e5155824f3fd 380-408,410-411
+  s_59c97e7ea1ac6b::t_98ec0f9fc6b2d4 157-161,185-202
+  s_59c97e7ea1ac6b::t_2de4950b12c9ae 203,409
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "92c09e34fc76f85c70cba8c57f5573eeb2efd798",
+  "prompts": {},
+  "sessions": {
+    "s_59c97e7ea1ac6b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f9a84e2d-f060-4ab9-aa94-5de9b34899ba",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_48e5155824f3fd": 1,
+    "t_98ec0f9fc6b2d4": 1
+  }
+}

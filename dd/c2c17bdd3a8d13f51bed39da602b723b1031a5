@@ -1,0 +1,62 @@
+crates/core/src/llm/gemini.rs
+  s_a1ad2906d88759::t_eae48f9904ab74 11
+  s_a1ad2906d88759::t_10203ea2ba3abc 266,280
+  s_a1ad2906d88759::t_eebafadfd02a22 10,12-13
+crates/core/src/llm/mod.rs
+  s_a1ad2906d88759::t_b8a095df27b9c5 25
+crates/core/Cargo.toml
+  s_a1ad2906d88759::t_a2bbfc8cbd8834 67-69
+  s_a1ad2906d88759::t_0da63ef971b5fd 75-76
+  s_a1ad2906d88759::t_80fc638d114712 55-56
+  s_a1ad2906d88759::t_cf1126f3766795 45
+  s_a1ad2906d88759::t_e2ad7bee06db22 35
+crates/features/skills/Cargo.toml
+  s_a1ad2906d88759::t_0b17c679345c08 28-31,34-37
+  s_a1ad2906d88759::t_a4907f68fc7734 44
+Cargo.toml
+  s_a1ad2906d88759::t_a34236b4f8c60d 41-52
+packages/api_bridge/Cargo.toml
+  s_a1ad2906d88759::t_4271932b373f80 64
+  s_a1ad2906d88759::t_f6213690d24fb4 44-45,48,51,54,57-58
+crates/features/evolution/Cargo.toml
+  s_a1ad2906d88759::t_5b21c247dd277c 31,34-35,43,45-48
+crates/core/src/context/resolver.rs
+  s_a1ad2906d88759::t_16637f82373309 12
+  s_a1ad2906d88759::t_49867d29d28ada 154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ddc2c17bdd3a8d13f51bed39da602b723b1031a5",
+  "prompts": {},
+  "sessions": {
+    "s_a1ad2906d88759": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "2b7ff537-40e5-4d84-bca6-e9be9206a945",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0b17c679345c08": 1,
+    "t_0da63ef971b5fd": 1,
+    "t_10203ea2ba3abc": 1,
+    "t_16637f82373309": 1,
+    "t_4271932b373f80": 1,
+    "t_49867d29d28ada": 1,
+    "t_5b21c247dd277c": 1,
+    "t_80fc638d114712": 1,
+    "t_88a1f17990b122": 1,
+    "t_a2bbfc8cbd8834": 1,
+    "t_a34236b4f8c60d": 1,
+    "t_a4907f68fc7734": 1,
+    "t_b8a095df27b9c5": 1,
+    "t_cf1126f3766795": 1,
+    "t_e2ad7bee06db22": 1,
+    "t_eae48f9904ab74": 1,
+    "t_eebafadfd02a22": 1,
+    "t_f6213690d24fb4": 1
+  }
+}

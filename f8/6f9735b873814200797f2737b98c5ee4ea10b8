@@ -1,0 +1,98 @@
+crates/core/src/util.rs
+  s_d7a06afcd38b09::t_d617d7761257d6 8
+  s_d7a06afcd38b09::t_8706087038bc17 1-7,9-51
+crates/core/src/platform/android_linux_env.rs
+  s_d7a06afcd38b09::t_9c00680716de9a 343-346
+  s_d7a06afcd38b09::t_c950cf6aa49c0c 294-298
+  s_d7a06afcd38b09::t_72f7ffb7cce824 326-329
+crates/core/src/runtime/handle.rs
+  s_d7a06afcd38b09::t_4b5f225dfac102 52
+  s_d7a06afcd38b09::t_83c3fc3c61033d 84-87,133-136
+crates/core/src/context/mod.rs
+  s_d7a06afcd38b09::t_b9aeeb45b31f43 383,385-399,401-406,413,431,433-434,436-443,974
+  s_d7a06afcd38b09::t_f58f89bfde24cb 129
+  s_d7a06afcd38b09::t_be41ce0c459857 384
+  s_d7a06afcd38b09::t_ec91fe7a529321 400,407,416-417,422,425
+  s_d7a06afcd38b09::t_3e9268d93d7b75 408,414,426,444,459,469,476
+crates/core/src/channel/mod.rs
+  s_d7a06afcd38b09::t_d859ab632dc2bd 8-9
+  s_d7a06afcd38b09::t_b0c162ee02100e 517,522,525,574,602,645,650,653,656,694,709,712,715,718,770,866,902,910
+crates/core/src/api/session.rs
+  s_d7a06afcd38b09::t_29e595a4726f73 33
+  s_d7a06afcd38b09::t_a68febc45a3d20 22
+crates/core/src/platform/ios_ish_env.rs
+  s_d7a06afcd38b09::t_0378f3537e0e44 330
+crates/core/src/runtime/messaging.rs
+  s_d7a06afcd38b09::t_a1b1da29e0b09f 277
+  s_d7a06afcd38b09::t_0455b1ad516fe4 244
+crates/core/src/automation/mod.rs
+  s_d7a06afcd38b09::t_53dab3c28539bc 35-36,40
+crates/core/src/channel_agent/mod.rs
+  s_d7a06afcd38b09::t_7a5f99897bb397 12
+  s_d7a06afcd38b09::t_a5b4cca8ee9caa 427
+  s_d7a06afcd38b09::t_85700378b0f5e6 248,255,269,302,305,309,385,414,422,439,446
+crates/core/src/a2a/mod.rs
+  s_d7a06afcd38b09::t_8cf48484df9dfc 774,778
+  s_d7a06afcd38b09::t_cb44edb9ca76c0 235
+crates/core/src/lib.rs
+  s_d7a06afcd38b09::t_10cf17f5eae5e3 219-221
+crates/core/src/automation/runner.rs
+  s_d7a06afcd38b09::t_34ae7d01d86697 559,596,601,784-787,803-806,822-825,841-844
+crates/core/src/mcp/oauth.rs
+  s_d7a06afcd38b09::t_037baac8037030 902-904,910-912
+crates/core/src/skills/secrets.rs
+  s_d7a06afcd38b09::t_9a07513db05bf2 176,224-229,304-306
+packages/api_bridge/c_api/mod.rs
+  s_d7a06afcd38b09::t_1974040765ef3e 8,193-196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f86f9735b873814200797f2737b98c5ee4ea10b8",
+  "prompts": {},
+  "sessions": {
+    "s_d7a06afcd38b09": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "53cd8659-343b-4137-a44b-2b7c087043b4",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0378f3537e0e44": 1,
+    "t_0455b1ad516fe4": 1,
+    "t_0988010d7bf623": 1,
+    "t_10cf17f5eae5e3": 1,
+    "t_29e595a4726f73": 1,
+    "t_2d31d1fabbd9d4": 1,
+    "t_4b5f225dfac102": 1,
+    "t_4ed750ef3fa63d": 1,
+    "t_525f2708b96110": 1,
+    "t_52fa9a620c056a": 1,
+    "t_53dab3c28539bc": 1,
+    "t_72f7ffb7cce824": 1,
+    "t_7a5f99897bb397": 1,
+    "t_85700378b0f5e6": 1,
+    "t_8706087038bc17": 1,
+    "t_8cf48484df9dfc": 1,
+    "t_9532e0c6919e55": 1,
+    "t_9c00680716de9a": 1,
+    "t_a1b1da29e0b09f": 1,
+    "t_a5b4cca8ee9caa": 1,
+    "t_a68febc45a3d20": 1,
+    "t_a83826ba20102a": 1,
+    "t_b0c162ee02100e": 1,
+    "t_b9aeeb45b31f43": 1,
+    "t_be41ce0c459857": 1,
+    "t_c950cf6aa49c0c": 1,
+    "t_cb44edb9ca76c0": 1,
+    "t_cfaf828e7ec9a2": 1,
+    "t_d36e76169f853f": 1,
+    "t_d617d7761257d6": 1,
+    "t_d859ab632dc2bd": 1,
+    "t_ec91fe7a529321": 1,
+    "t_f58f89bfde24cb": 1
+  }
+}

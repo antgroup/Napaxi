@@ -1,0 +1,28 @@
+crates/core/src/tools/memory.rs
+  s_b27cf1b1d48245::t_acc1594e95e42d 297-316,318-331,333,335-338
+  s_b27cf1b1d48245::t_c1ca5b789ac860 88-91
+  s_b27cf1b1d48245::t_d5f2900ee317b8 604-713
+  s_b27cf1b1d48245::t_352a80d99eeceb 317,332,334
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "3ece6007eacd21e41ab3fe0aaeaf92c5306b6f5b",
+  "prompts": {},
+  "sessions": {
+    "s_b27cf1b1d48245": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "004b8f2d-cf38-47c7-a098-ddaad7046c30",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_352a80d99eeceb": 1,
+    "t_acc1594e95e42d": 1,
+    "t_c1ca5b789ac860": 1,
+    "t_d5f2900ee317b8": 1
+  }
+}

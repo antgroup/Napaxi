@@ -1,0 +1,22 @@
+crates/core/src/storage/attachments.rs
+  s_4168a226b4f65c::t_0d88bfa0285892 41-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6c22b65c48f41847f8905ffdec6b49c3439c1a6c",
+  "prompts": {},
+  "sessions": {
+    "s_4168a226b4f65c": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "9024d45b-cc2f-468b-ac05-d68c06baa43a",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0d88bfa0285892": 1
+  }
+}

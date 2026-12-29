@@ -1,0 +1,72 @@
+crates/core/src/workspace/mod.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 100,136,150
+crates/core/src/automation/runner.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 28
+crates/core/src/runtime/tool_context.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 169,182
+crates/core/src/session/mutation.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 204
+crates/core/src/channel/mod.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 876,884,892,900,909,917,925,933,941,950,959,972,980
+crates/core/src/runtime/capability_api.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 6,43,72
+crates/core/src/evolution/pending_api.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 36,67,81,117,254
+crates/core/src/runtime/sessions.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 44,70,127
+crates/core/src/runtime/agents.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 14,29,38
+crates/core/src/api/tools.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 43,76,115,154,160,189,211,228,234,240,246
+crates/core/src/automation/handles.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 14,33,57,68,86,99,132,160,179
+crates/core/src/agents/mod.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 80,104,124,154,177,195,211,392
+crates/core/src/channel_agent/mod.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 415,425,434,443,457
+crates/core/src/mcp/handles.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 9,24,39,54,63,72,81,90
+crates/core/src/evolution/skill_consolidation.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 328
+crates/core/src/api/capability.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 30,37,47,58,64,74,83,92,102,125,136,162,168,174
+crates/core/src/api/session.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 23,34,45
+crates/core/src/session/history.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 24,127
+crates/core/src/workspace/files.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 29,66,120,182,203
+crates/core/src/workspace/prompt.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 43
+crates/core/src/workspace/reseed.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 69
+crates/core/src/runtime/messaging.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 74,103,131,218,249
+crates/core/src/workspace/search.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 21
+crates/core/src/workspace/journal.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 61,81
+crates/core/src/group/handles.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 24,32,40,48,56,64,72,80,88,96,114,144,152
+crates/core/src/session/lifecycle.rs
+  s_72d69d4191329a::t_e7d41473cdba6c 55,103,137,164,188,212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "863809d878cfe87d8f957483391f366fe72b3159",
+  "prompts": {},
+  "sessions": {
+    "s_72d69d4191329a": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4ed7e0f2-5ead-44e7-aa8b-93963e10fe5f",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_e7d41473cdba6c": 1
+  }
+}

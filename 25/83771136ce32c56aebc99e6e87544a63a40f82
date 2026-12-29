@@ -1,0 +1,47 @@
+crates/openclaw-gateway-client/Cargo.toml
+  s_3e8899a8ac3659::t_fbfbdf24ab4188 1-18
+Cargo.toml
+  s_3e8899a8ac3659::t_dc5031e4ef8340 6-7
+crates/openclaw-node-host/src/node.rs
+  s_3e8899a8ac3659::t_1eca3af39b9127 1-204
+crates/openclaw-node-host/Cargo.toml
+  s_3e8899a8ac3659::t_804a5b603f53fe 1-19
+crates/openclaw-gateway-client/src/lib.rs
+  s_3e8899a8ac3659::t_e188e7092d4e9b 12
+  s_3e8899a8ac3659::t_f230e3dcfdfc6c 1-11,13
+crates/openclaw-gateway-client/src/error.rs
+  s_3e8899a8ac3659::t_8955ee5e70081e 1-200
+crates/openclaw-gateway-client/src/session.rs
+  s_3e8899a8ac3659::t_feeedb7fb57c47 1-135
+crates/openclaw-node-host/src/lib.rs
+  s_3e8899a8ac3659::t_2fb627a74556b4 1-10
+Cargo.lock
+  s_3e8899a8ac3659::t_1da4c51cb8e1d9 2537-2551
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2583771136ce32c56aebc99e6e87544a63a40f82",
+  "prompts": {},
+  "sessions": {
+    "s_3e8899a8ac3659": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "21291c8d-39d0-4263-9a88-313b99a870fc",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1eca3af39b9127": 1,
+    "t_2fb627a74556b4": 1,
+    "t_804a5b603f53fe": 1,
+    "t_8955ee5e70081e": 1,
+    "t_dc5031e4ef8340": 1,
+    "t_e188e7092d4e9b": 1,
+    "t_f230e3dcfdfc6c": 1,
+    "t_fbfbdf24ab4188": 1,
+    "t_feeedb7fb57c47": 1
+  }
+}

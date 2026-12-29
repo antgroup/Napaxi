@@ -1,0 +1,28 @@
+crates/core/Cargo.toml
+  s_4b876bdd159ac7::t_fc911e93987ae2 127
+crates/core/src/crypto/mod.rs
+  s_4b876bdd159ac7::t_77a4341a462e32 196-345
+Cargo.lock
+  s_4b876bdd159ac7::t_500025240f61ec 999,1105,1515-1523,1742,1919,2389,2884,2922,2924,3189,3676,4402
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "81bd9397d32abf6c7fee090dfbb49a1eed2aec4b",
+  "prompts": {},
+  "sessions": {
+    "s_4b876bdd159ac7": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4a3af846-08c6-4eb5-8362-7de5b021643c",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_5d7aff17b1b7a5": 1,
+    "t_77a4341a462e32": 1,
+    "t_fc911e93987ae2": 1
+  }
+}

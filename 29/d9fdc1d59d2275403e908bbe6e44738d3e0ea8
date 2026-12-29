@@ -1,0 +1,40 @@
+crates/core/src/skills/remediation.rs
+  s_547f8d17216394::t_7b3955fd21164f 188,190-191,196,198,201-204,217,226
+crates/core/src/tools/file/paths.rs
+  s_547f8d17216394::t_ededdc991feeb2 121-124
+crates/core/src/tools/file/read.rs
+  s_547f8d17216394::t_bbdeff4338e2e4 52-53
+  s_547f8d17216394::t_f8aff3063fae53 68
+crates/core/src/evolution/store.rs
+  s_547f8d17216394::t_8deb53a015316b 252-253
+  s_547f8d17216394::t_5293503d210313 48-49,60,64,73-74,83-84
+  s_547f8d17216394::t_09070bfa04c9af 109-110
+crates/core/src/skills/install.rs
+  s_547f8d17216394::t_50652eab02195d 299-301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "29d9fdc1d59d2275403e908bbe6e44738d3e0ea8",
+  "prompts": {},
+  "sessions": {
+    "s_547f8d17216394": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "842c2c12-457b-47d1-98b5-e1945c13bde0",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_09070bfa04c9af": 1,
+    "t_50652eab02195d": 1,
+    "t_5293503d210313": 1,
+    "t_7b3955fd21164f": 1,
+    "t_8deb53a015316b": 1,
+    "t_bbdeff4338e2e4": 1,
+    "t_ededdc991feeb2": 1,
+    "t_f8aff3063fae53": 1
+  }
+}

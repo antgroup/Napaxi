@@ -1,0 +1,31 @@
+crates/core/src/automation/tests.rs
+  s_c497b13e028965::t_e5f1b9f6f5cf61 461
+  s_c497b13e028965::t_d765ecf2c28417 430-460,462-473
+  s_c497b13e028965::t_3a614e8b378f34 16-18
+crates/core/src/automation/runner.rs
+  s_c497b13e028965::t_07b41c6ae47f3a 228-232
+  s_c497b13e028965::t_e4de234e7b5280 173-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "30f1ab16465ee6c48ce20a62409a2f5ea9b4563f",
+  "prompts": {},
+  "sessions": {
+    "s_c497b13e028965": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79f64738-b176-44bf-ac87-356bb6dfdf06",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_07b41c6ae47f3a": 1,
+    "t_3a614e8b378f34": 1,
+    "t_d765ecf2c28417": 1,
+    "t_e4de234e7b5280": 1,
+    "t_e5f1b9f6f5cf61": 1
+  }
+}

@@ -1,0 +1,28 @@
+crates/core/Cargo.toml
+  s_a6bae72442ec35::t_918dc605cb9229 112
+crates/core/src/context/compaction.rs
+  s_a6bae72442ec35::t_a85a300993f1d6 859,861-862,865
+crates/core/src/mcp/helpers.rs
+  s_a6bae72442ec35::t_86772c3e726b12 178-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf9b60e7e26f39d64e518dea12b57e7b6baccab0",
+  "prompts": {},
+  "sessions": {
+    "s_a6bae72442ec35": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "9b1489be-829b-4967-b7fe-4d02e8e80759",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_86772c3e726b12": 1,
+    "t_918dc605cb9229": 1,
+    "t_a85a300993f1d6": 1
+  }
+}

@@ -1,0 +1,22 @@
+crates/core/src/automation/store.rs
+  s_0d3ece81a9892b::t_8bf17461516cea 97,100,102-104,106-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3fa91c6971a0bc5080bdfa6754a6ca47cf665e4b",
+  "prompts": {},
+  "sessions": {
+    "s_0d3ece81a9892b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "a9517376-856a-47c1-af29-d6d04cd1c5af",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_8bf17461516cea": 1
+  }
+}

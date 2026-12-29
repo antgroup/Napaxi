@@ -1,0 +1,223 @@
+crates/core/src/tools/builtin/handlers.rs
+  s_a1ad2906d88759::t_878e34c9d7692c 66-67
+  s_a1ad2906d88759::t_96063964a75efc 237-239
+  s_a1ad2906d88759::t_af2833fbe66768 119
+crates/core/src/turn/orchestration/streaming.rs
+  s_a1ad2906d88759::t_3e9cc5184e1f2d 441,449,452-453
+  s_a1ad2906d88759::t_0daf20e2120d75 527-532
+  s_a1ad2906d88759::t_708dbd52fca9d9 240,252-253
+  s_a1ad2906d88759::t_fee3f356c5d59d 424,432,434,436
+  s_a1ad2906d88759::t_e2e5fc5eaea875 6
+crates/core/src/tools/loop.rs
+  s_a1ad2906d88759::t_49d8185990dfc8 369,378
+  s_a1ad2906d88759::t_e04dfd4c6f2be8 333,335,538,540
+  s_a1ad2906d88759::t_f7c5a7052ad764 467
+  s_a1ad2906d88759::t_511c9b4cb2168a 220
+  s_a1ad2906d88759::t_2784c60d14cde2 415,433,444
+  s_a1ad2906d88759::t_f0af7bada9ef8f 566
+  s_a1ad2906d88759::t_cf8c3890bffb3f 499
+  s_a1ad2906d88759::t_ec0d4dfad0a87d 583,586
+  s_a1ad2906d88759::t_e8069104fd86b9 5
+  s_a1ad2906d88759::t_d617056ab9f17f 90
+  s_a1ad2906d88759::t_358f33dd49f518 150
+  s_a1ad2906d88759::t_3bbd60b4981ea9 283
+  s_a1ad2906d88759::t_cb96c2cfae7f7b 31
+  s_a1ad2906d88759::t_03e920cf5602e4 174
+  s_a1ad2906d88759::t_4f94b46fcf3307 231,242
+crates/core/src/tools/registry/bridge.rs
+  s_a1ad2906d88759::t_2f7ee32413be72 9,20,30,33-36,42,46,51,54
+crates/core/src/turn/prepare.rs
+  s_a1ad2906d88759::t_570e8f2412c885 156-158,278-280
+crates/core/src/tools/registry/registry.rs
+  s_a1ad2906d88759::t_e886a95c0fe166 142
+crates/core/src/tools/builtin/shell.rs
+  s_a1ad2906d88759::t_2d1ab1abd854f6 97
+crates/core/src/agent_definitions.rs
+  s_a1ad2906d88759::t_06167d04dc9908 52,58-60
+crates/core/src/agents/agent_app/mod.rs
+  s_a1ad2906d88759::t_1390f509f8d729 243
+crates/core/src/tools/file/apply_patch/apply.rs
+  s_a1ad2906d88759::t_413290e57f695c 351
+  s_a1ad2906d88759::t_cad2fbca3b6c77 362
+crates/core/src/context/tests.rs
+  s_a1ad2906d88759::t_98c6a7666bf003 618-619
+  s_a1ad2906d88759::t_310b498b5d37b9 307
+crates/core/src/tools/builtin/shell_policy.rs
+  s_a1ad2906d88759::t_802ff0e8fce3d2 5,21,23,26,29,31,39,41,44,50-52
+crates/core/src/context/mod.rs
+  s_a1ad2906d88759::t_b04471c9648723 319
+  s_a1ad2906d88759::t_855919e1b2b1f0 216,221
+  s_a1ad2906d88759::t_fa446f9cbe90fb 129,152
+  s_a1ad2906d88759::t_65734048d0a31d 39-40
+  s_a1ad2906d88759::t_ee51dcb368f39a 248-249
+crates/core/src/tools/file/read.rs
+  s_a1ad2906d88759::t_00e25ae4d44211 35
+crates/core/src/tools/builtin/tests.rs
+  s_a1ad2906d88759::t_00bf667abf0f38 110
+  s_a1ad2906d88759::t_17b457b0a658c8 169
+  s_a1ad2906d88759::t_35a99e9579cfe1 177
+crates/core/src/tools/builtin/mod.rs
+  s_a1ad2906d88759::t_06442eb1f5d31c 12-13
+  s_a1ad2906d88759::t_bb093aaa2356ac 73,75,87
+crates/core/src/tools/web_search.rs
+  s_a1ad2906d88759::t_6e53ac79b75c1b 182
+  s_a1ad2906d88759::t_c7516375fbbf1d 97,103
+  s_a1ad2906d88759::t_71a229e627b385 9
+  s_a1ad2906d88759::t_91d70b398ded8a 204
+  s_a1ad2906d88759::t_bcb4dd0bb71a8f 137,142,146
+  s_a1ad2906d88759::t_7c67192dc9a48e 169
+  s_a1ad2906d88759::t_a59ec21c2025ea 213,219,222,226,231,233
+crates/core/src/automation/store.rs
+  s_a1ad2906d88759::t_9871712ecf24bf 10-11,21,25,29,31,36-38
+crates/core/src/automation/handles.rs
+  s_a1ad2906d88759::t_57fe6906b08442 6-7,21,25,39,42
+  s_a1ad2906d88759::t_673c34c4f33aa2 274,281
+  s_a1ad2906d88759::t_5ca9cac1c12b75 170,176,189,191,195,210,214,218
+crates/core/src/tools/memory.rs
+  s_a1ad2906d88759::t_8fc2182df22e8a 273-274
+  s_a1ad2906d88759::t_cd82fa28021f95 353-354
+  s_a1ad2906d88759::t_429143f50a47c2 511
+  s_a1ad2906d88759::t_609996b447ae29 147,164,171
+  s_a1ad2906d88759::t_d8f4758b5960bd 286-287,289-290
+  s_a1ad2906d88759::t_0512bfea4e7491 365
+  s_a1ad2906d88759::t_fb1a36ab71190f 338
+  s_a1ad2906d88759::t_5c70767f83e098 421,427,430,432,434
+  s_a1ad2906d88759::t_592e2f1eb50ae2 539
+  s_a1ad2906d88759::t_a30c48747d2480 252-253
+  s_a1ad2906d88759::t_ad4ae69fb0478d 192,212-214
+  s_a1ad2906d88759::t_e56a2995648e61 302
+  s_a1ad2906d88759::t_e629a840a479b7 309-310
+  s_a1ad2906d88759::t_9544b9b5e00d4a 8
+  s_a1ad2906d88759::t_94c857298b1b68 232-233
+  s_a1ad2906d88759::t_566558b4875de0 193-194
+  s_a1ad2906d88759::t_a9a5a308a40f9f 219,243
+  s_a1ad2906d88759::t_6b92a646633146 175,182
+  s_a1ad2906d88759::t_c0f45fbe1cc2db 179-180
+crates/core/src/tools/loop/execution.rs
+  s_a1ad2906d88759::t_12da4c77432951 5
+  s_a1ad2906d88759::t_a1e9879f382ac2 40,50
+crates/core/src/context/resolver.rs
+  s_a1ad2906d88759::t_1bf1881d943a83 12
+  s_a1ad2906d88759::t_7a61d8111e534a 44
+  s_a1ad2906d88759::t_d6e5d1eaff0d5a 145,149,164,169,171-174,185
+crates/core/src/automation/runner.rs
+  s_a1ad2906d88759::t_1632b48a5cd184 7
+  s_a1ad2906d88759::t_29669d512f8c37 40
+  s_a1ad2906d88759::t_fd11da192f12f7 113
+crates/core/src/turn/orchestration/collected.rs
+  s_a1ad2906d88759::t_12a1c54b91b4d3 6
+  s_a1ad2906d88759::t_4c37b61a18eb1e 369,377,379,381,387,395,398-399
+  s_a1ad2906d88759::t_cb16b95d87d8ff 212-217
+crates/core/src/tools/file/paths.rs
+  s_a1ad2906d88759::t_248281055eee20 6,16,20,29,41,48-50,56,59,64,76,82-84,91,98,100,109,114,116,119,121,123-124,126,128,132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c4a096b491c0ea6639308a6f679fbd64f729ff52",
+  "prompts": {},
+  "sessions": {
+    "s_a1ad2906d88759": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "2b7ff537-40e5-4d84-bca6-e9be9206a945",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_00bf667abf0f38": 1,
+    "t_00e25ae4d44211": 1,
+    "t_03e920cf5602e4": 1,
+    "t_0512bfea4e7491": 1,
+    "t_06167d04dc9908": 1,
+    "t_06442eb1f5d31c": 1,
+    "t_0daf20e2120d75": 1,
+    "t_12a1c54b91b4d3": 1,
+    "t_12da4c77432951": 1,
+    "t_1390f509f8d729": 1,
+    "t_1632b48a5cd184": 1,
+    "t_17b457b0a658c8": 1,
+    "t_1bf1881d943a83": 1,
+    "t_248281055eee20": 1,
+    "t_2784c60d14cde2": 1,
+    "t_29669d512f8c37": 1,
+    "t_2d1ab1abd854f6": 1,
+    "t_2f7ee32413be72": 1,
+    "t_310b498b5d37b9": 1,
+    "t_358f33dd49f518": 1,
+    "t_35a99e9579cfe1": 1,
+    "t_3bbd60b4981ea9": 1,
+    "t_3e9cc5184e1f2d": 1,
+    "t_413290e57f695c": 1,
+    "t_429143f50a47c2": 1,
+    "t_49d8185990dfc8": 1,
+    "t_4c37b61a18eb1e": 1,
+    "t_4f94b46fcf3307": 1,
+    "t_511c9b4cb2168a": 1,
+    "t_566558b4875de0": 1,
+    "t_570e8f2412c885": 1,
+    "t_57fe6906b08442": 1,
+    "t_592e2f1eb50ae2": 1,
+    "t_5c70767f83e098": 1,
+    "t_5ca9cac1c12b75": 1,
+    "t_609996b447ae29": 1,
+    "t_65734048d0a31d": 1,
+    "t_673c34c4f33aa2": 1,
+    "t_6b92a646633146": 1,
+    "t_6e53ac79b75c1b": 1,
+    "t_708dbd52fca9d9": 1,
+    "t_71a229e627b385": 1,
+    "t_7a61d8111e534a": 1,
+    "t_7c67192dc9a48e": 1,
+    "t_802ff0e8fce3d2": 1,
+    "t_855919e1b2b1f0": 1,
+    "t_878e34c9d7692c": 1,
+    "t_8ad8f7a518c7ab": 1,
+    "t_8fc2182df22e8a": 1,
+    "t_917aca7ba361f5": 1,
+    "t_91d70b398ded8a": 1,
+    "t_94c857298b1b68": 1,
+    "t_9544b9b5e00d4a": 1,
+    "t_96063964a75efc": 1,
+    "t_9871712ecf24bf": 1,
+    "t_98c6a7666bf003": 1,
+    "t_a1e9879f382ac2": 1,
+    "t_a30c48747d2480": 1,
+    "t_a59ec21c2025ea": 1,
+    "t_a8e0abbaa75bb1": 1,
+    "t_a9a5a308a40f9f": 1,
+    "t_ad4ae69fb0478d": 1,
+    "t_af2833fbe66768": 1,
+    "t_b04471c9648723": 1,
+    "t_bb093aaa2356ac": 1,
+    "t_bcb4dd0bb71a8f": 1,
+    "t_c0f45fbe1cc2db": 1,
+    "t_c7516375fbbf1d": 1,
+    "t_cad2fbca3b6c77": 1,
+    "t_cb16b95d87d8ff": 1,
+    "t_cb96c2cfae7f7b": 1,
+    "t_cd82fa28021f95": 1,
+    "t_cf588473245e03": 1,
+    "t_cf8c3890bffb3f": 1,
+    "t_d617056ab9f17f": 1,
+    "t_d6e5d1eaff0d5a": 1,
+    "t_d8f4758b5960bd": 1,
+    "t_e04dfd4c6f2be8": 1,
+    "t_e2e5fc5eaea875": 1,
+    "t_e56a2995648e61": 1,
+    "t_e629a840a479b7": 1,
+    "t_e8069104fd86b9": 1,
+    "t_e886a95c0fe166": 1,
+    "t_ec0d4dfad0a87d": 1,
+    "t_ee51dcb368f39a": 1,
+    "t_f0af7bada9ef8f": 1,
+    "t_f7c5a7052ad764": 1,
+    "t_f932b23c569060": 1,
+    "t_fa446f9cbe90fb": 1,
+    "t_fb1a36ab71190f": 1,
+    "t_fd11da192f12f7": 1,
+    "t_fee3f356c5d59d": 1
+  }
+}

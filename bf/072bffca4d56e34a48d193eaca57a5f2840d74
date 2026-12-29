@@ -1,0 +1,66 @@
+crates/core/src/turn/orchestration/collected.rs
+  s_6b671c4d9f469b::t_4ca0c7bb084990 232
+  s_6b671c4d9f469b::t_63b353d6d471b0 201
+  s_6b671c4d9f469b::t_19742efda90319 41
+  s_6b671c4d9f469b::t_494d1660fc169f 118
+  s_6b671c4d9f469b::t_a06d9cb67472e8 354
+crates/core/src/turn/tests/lifecycle.rs
+  s_6b671c4d9f469b::t_2da2bbb345c5cd 208,228,236-238
+  s_6b671c4d9f469b::t_19c1a483e10db1 301,316
+  s_6b671c4d9f469b::t_c10270e3d1e353 584,587-589
+  s_6b671c4d9f469b::t_a6fd21cf7130bf 557-583,585-586,590-635,640-675
+  s_6b671c4d9f469b::t_39cbba99db6857 636-639
+  s_6b671c4d9f469b::t_7415d2849222b4 239
+crates/core/src/turn/prepare.rs
+  s_6b671c4d9f469b::t_6e8cdc2461982e 31-67
+crates/core/src/turn/history.rs
+  s_6b671c4d9f469b::t_8905bdde58549c 63-79
+crates/core/src/turn/orchestration/streaming.rs
+  s_6b671c4d9f469b::t_bf22ad2e7a4c37 43
+  s_6b671c4d9f469b::t_49b6ad1cdf491f 143
+  s_6b671c4d9f469b::t_c4987bc96cda5e 229
+  s_6b671c4d9f469b::t_6ed95da4108cc6 276
+  s_6b671c4d9f469b::t_0fc10ac20076fb 413
+crates/core/src/turn/finalize.rs
+  s_6b671c4d9f469b::t_6b1bf704320300 189-191
+  s_6b671c4d9f469b::t_c683e3437a5f34 145-149
+  s_6b671c4d9f469b::t_6db442918b2f80 78,94-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "bf072bffca4d56e34a48d193eaca57a5f2840d74",
+  "prompts": {},
+  "sessions": {
+    "s_6b671c4d9f469b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "b88c3b2c-0794-49a3-8ce2-eb0a002d5804",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0fc10ac20076fb": 1,
+    "t_19742efda90319": 1,
+    "t_19c1a483e10db1": 1,
+    "t_2da2bbb345c5cd": 1,
+    "t_39cbba99db6857": 1,
+    "t_494d1660fc169f": 1,
+    "t_49b6ad1cdf491f": 1,
+    "t_4ca0c7bb084990": 1,
+    "t_63b353d6d471b0": 1,
+    "t_6b1bf704320300": 1,
+    "t_6db442918b2f80": 1,
+    "t_6e8cdc2461982e": 1,
+    "t_6ed95da4108cc6": 1,
+    "t_8905bdde58549c": 1,
+    "t_a06d9cb67472e8": 1,
+    "t_a6fd21cf7130bf": 1,
+    "t_bf22ad2e7a4c37": 1,
+    "t_c10270e3d1e353": 1,
+    "t_c4987bc96cda5e": 1,
+    "t_c683e3437a5f34": 1
+  }
+}

@@ -1,0 +1,24 @@
+crates/core/src/group/state.rs
+  s_bed514e0fb45d9::t_e976826af14ef5 114-128,130-135,138
+  s_bed514e0fb45d9::t_68c23a06468044 165-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "c23d933eae4a46e90563d40234f4397fb658cc00",
+  "prompts": {},
+  "sessions": {
+    "s_bed514e0fb45d9": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "7c7913e7-9d69-493a-8e89-dd63e30bad12",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_68c23a06468044": 1,
+    "t_e976826af14ef5": 1
+  }
+}

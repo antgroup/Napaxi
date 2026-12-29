@@ -1,0 +1,108 @@
+crates/core/src/llm/sse.rs
+  s_d7a06afcd38b09::t_5737174bb9b36e 750-754,846-849,981-984
+crates/core/src/skills/types.rs
+  s_d7a06afcd38b09::t_f5a7d69211d45e 112-114,120-133
+  s_d7a06afcd38b09::t_c589fd28d93eda 134-135
+crates/core/src/error.rs
+  s_d7a06afcd38b09::t_5737174bb9b36e 114-122
+  s_d7a06afcd38b09::t_9695fccff62db8 89-91,96,105-109
+  s_d7a06afcd38b09::t_69210fb9df8882 110-113,123-177
+  s_d7a06afcd38b09::t_bdf55eabbd87b5 178
+crates/core/src/skills/install.rs
+  s_d7a06afcd38b09::t_5737174bb9b36e 260
+  s_d7a06afcd38b09::t_0a27cadff8f52d 252-253,256-259,261-262
+  s_d7a06afcd38b09::t_afa0131016a505 10
+crates/core/src/crypto/mod.rs
+  s_d7a06afcd38b09::t_8e3575943e9fa8 15,27-30,32,34-35
+  s_d7a06afcd38b09::t_5737174bb9b36e 33
+crates/core/src/a2a/signing.rs
+  s_d7a06afcd38b09::t_da3ae8a6de51d7 83-86
+  s_d7a06afcd38b09::t_dabe6600f783fb 116-122,127-135
+  s_d7a06afcd38b09::t_5737174bb9b36e 123-126
+crates/core/src/context/mod.rs
+  s_d7a06afcd38b09::t_a387647769b094 773-779,789-813
+  s_d7a06afcd38b09::t_5737174bb9b36e 780-788
+crates/core/Cargo.toml
+  s_d7a06afcd38b09::t_4374e8165738ae 93
+crates/core/src/skills/catalog.rs
+  s_d7a06afcd38b09::t_5737174bb9b36e 266
+  s_d7a06afcd38b09::t_dbf9d84b21d971 4
+  s_d7a06afcd38b09::t_5d0627427104ef 209,217-265,267-268
+crates/core/src/mcp/oauth.rs
+  s_d7a06afcd38b09::t_2c1344bcce1737 312
+  s_d7a06afcd38b09::t_db34c008dd9c22 399
+  s_d7a06afcd38b09::t_b43fe67b070fe3 540
+  s_d7a06afcd38b09::t_fc9a6b6abb597d 286
+  s_d7a06afcd38b09::t_b7b0df95bb898e 433
+  s_d7a06afcd38b09::t_5737174bb9b36e 257-258,280-284,291-293
+  s_d7a06afcd38b09::t_a2ac50eb600b3e 371,400
+  s_d7a06afcd38b09::t_c603c3d18569b7 311
+  s_d7a06afcd38b09::t_9c847539743948 229,237,244-246,252-256,259-263,271-279,285,287-289
+  s_d7a06afcd38b09::t_a454ce28457283 434
+  s_d7a06afcd38b09::t_0a4f28c717c754 466
+  s_d7a06afcd38b09::t_bfa58efca6bb87 467
+  s_d7a06afcd38b09::t_9e7146eaa5f381 205,208-209,217
+  s_d7a06afcd38b09::t_76c3774063c22f 290,412-419,423-425
+  s_d7a06afcd38b09::t_e9761b5abcb13c 370
+  s_d7a06afcd38b09::t_2181ef6cf0c278 2
+  s_d7a06afcd38b09::t_21bf07ee03a960 422
+  s_d7a06afcd38b09::t_f31537aeca9e9e 541
+  s_d7a06afcd38b09::t_96e8ce3507fb21 420-421
+crates/core/src/llm/tests.rs
+  s_d7a06afcd38b09::t_5737174bb9b36e 164-168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "345b394a4b3eb2d2620c92c7ab9423b04289ffdb",
+  "prompts": {},
+  "sessions": {
+    "s_d7a06afcd38b09": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "53cd8659-343b-4137-a44b-2b7c087043b4",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0a27cadff8f52d": 1,
+    "t_0a4f28c717c754": 1,
+    "t_172e8911e80c68": 1,
+    "t_2181ef6cf0c278": 1,
+    "t_21bf07ee03a960": 1,
+    "t_2c1344bcce1737": 1,
+    "t_3d9555de475ed3": 1,
+    "t_4374e8165738ae": 1,
+    "t_5737174bb9b36e": 1,
+    "t_5d0627427104ef": 1,
+    "t_69210fb9df8882": 1,
+    "t_76c3774063c22f": 1,
+    "t_8b348030bc1619": 1,
+    "t_8e3575943e9fa8": 1,
+    "t_91880a98cbfa28": 1,
+    "t_9695fccff62db8": 1,
+    "t_96e8ce3507fb21": 1,
+    "t_9c847539743948": 1,
+    "t_9e7146eaa5f381": 1,
+    "t_a2ac50eb600b3e": 1,
+    "t_a387647769b094": 1,
+    "t_a454ce28457283": 1,
+    "t_afa0131016a505": 1,
+    "t_b02255e41f96a3": 1,
+    "t_b43fe67b070fe3": 1,
+    "t_b7b0df95bb898e": 1,
+    "t_bfa58efca6bb87": 1,
+    "t_c603c3d18569b7": 1,
+    "t_da3ae8a6de51d7": 1,
+    "t_dabe6600f783fb": 1,
+    "t_db34c008dd9c22": 1,
+    "t_dbf9d84b21d971": 1,
+    "t_e9761b5abcb13c": 1,
+    "t_f31537aeca9e9e": 1,
+    "t_f5571b4ef43a64": 1,
+    "t_f5a7d69211d45e": 1,
+    "t_fc9a6b6abb597d": 1
+  }
+}

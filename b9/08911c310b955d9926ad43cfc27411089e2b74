@@ -1,0 +1,26 @@
+crates/core/src/mcp/transport.rs
+  s_511c9f77f6f69b::t_02838bd148aec9 47-51
+  s_511c9f77f6f69b::t_f6dd52388a64fb 678,680-683
+  s_511c9f77f6f69b::t_d2aefbc6317b26 711,713-716
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b908911c310b955d9926ad43cfc27411089e2b74",
+  "prompts": {},
+  "sessions": {
+    "s_511c9f77f6f69b": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "5279e75a-2b02-430f-b5c8-434ae5e6533a",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_02838bd148aec9": 1,
+    "t_d2aefbc6317b26": 1,
+    "t_f6dd52388a64fb": 1
+  }
+}

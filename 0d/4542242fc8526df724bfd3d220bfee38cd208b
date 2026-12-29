@@ -1,0 +1,25 @@
+crates/core/src/automation/tests.rs
+  s_c7b86ffbd7a1c2::t_dfe96f33793846 223-336
+crates/core/src/automation/store.rs
+  s_c7b86ffbd7a1c2::t_ce574a3f98e325 83-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "0d4542242fc8526df724bfd3d220bfee38cd208b",
+  "prompts": {},
+  "sessions": {
+    "s_c7b86ffbd7a1c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10409cb4-ec90-4c1b-bed3-3b1b25778ccc",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "文裕 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_ce574a3f98e325": 1,
+    "t_dfe96f33793846": 1
+  }
+}

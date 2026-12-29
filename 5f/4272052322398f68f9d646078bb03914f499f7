@@ -1,0 +1,29 @@
+crates/core/src/mcp/mod.rs
+  s_72d69d4191329a::t_5370241c784cc8 83
+  s_72d69d4191329a::t_ac5c51f603bd1c 64,66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5f4272052322398f68f9d646078bb03914f499f7",
+  "prompts": {},
+  "sessions": {
+    "s_72d69d4191329a": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4ed7e0f2-5ead-44e7-aa8b-93963e10fe5f",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "MCW Bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_10efde6c61ea59": 1,
+    "t_5370241c784cc8": 1,
+    "t_7b75491699256e": 1,
+    "t_84c9c023fa1314": 1,
+    "t_8e2b99bc7e4249": 1,
+    "t_ac5c51f603bd1c": 1,
+    "t_c6054d49887ca6": 1
+  }
+}

@@ -1,0 +1,99 @@
+examples/flutter/test/a2a_slash_contract_test.dart
+  s_1162b75ac75bbb::t_8154740c946b4a 28,77,85-94,99,102,108-109,112,116,120,454
+  s_1162b75ac75bbb::t_ae51099d77e3ab 79-84,95-98
+  s_1162b75ac75bbb::t_acc2b0ec7bdf68 455-459
+crates/core/src/runtime/mod.rs
+  s_1162b75ac75bbb::t_c5f2448e4b7a9a 21,74
+  s_1162b75ac75bbb::t_cac46a2f624db4 75
+examples/flutter/lib/screens/chat_screen_a2a.dart
+  s_1162b75ac75bbb::t_75a6b6d3be0dac 1174,1176
+  s_1162b75ac75bbb::t_9cd60f1e1c2a36 2233-2237,2264
+  s_1162b75ac75bbb::t_340dc41027f2b1 2742-2745
+  s_1162b75ac75bbb::t_ae51099d77e3ab 550-556,1175,1205-1209,2196-2200,2255-2258
+  s_1162b75ac75bbb::t_daf9483d64eec2 1149-1153,1161,2119,4456,4778
+  s_1162b75ac75bbb::t_acc2b0ec7bdf68 54-57,557-558,561,569,1160,1165-1166,1168-1169,1171-1173,1177,2095-2098,2109,2132-2147,2158,2188-2190,2291,2309,2315,4763,4770,4772-4777
+  s_1162b75ac75bbb::t_3d46ed2c5b8be6 329-332,1146,1229-1230,1238-1239,2062,2120,2127,2148,2186-2187,2193-2195,2201,2203-2207,2230-2232,2238-2242,2254,2259-2260,2789-2798
+crates/core/src/a2a/mod.rs
+  s_1162b75ac75bbb::t_c5f2448e4b7a9a 11-12,18,236-240,246-248
+  s_1162b75ac75bbb::t_10cb870335ac78 15,252-255,373-376,378-380,382-384,386,388-399
+  s_1162b75ac75bbb::t_6ff77a5aea82c6 21-23
+  s_1162b75ac75bbb::t_3d4651e5a95e1f 249-251
+examples/flutter/tool/check_a2a_user_contract.dart
+  s_1162b75ac75bbb::t_9cd60f1e1c2a36 102-110,112,129,370
+  s_1162b75ac75bbb::t_ae51099d77e3ab 114
+docs/mobile-capabilities.md
+  s_1162b75ac75bbb::t_8618fcd5c96716 518-523
+examples/flutter/lib/demo_client/napaxi_chat_client.dart
+  s_1162b75ac75bbb::t_daf9483d64eec2 678-687
+  s_1162b75ac75bbb::t_340dc41027f2b1 1350-1352,6571-6572,6577
+  s_1162b75ac75bbb::t_ae51099d77e3ab 254-257,5880-5887,11301-11303
+  s_1162b75ac75bbb::t_8154740c946b4a 251-253,258-269,5860,5878-5879
+  s_1162b75ac75bbb::t_3d46ed2c5b8be6 1349,1397,1541,1695,1698,5428-5430,5432,5435,5440-5442,5446,5453,5455,6370,6444,6454,6648
+  s_1162b75ac75bbb::t_baad509c8f4067 6573-6576
+examples/flutter/test/widget_test.dart
+  s_1162b75ac75bbb::t_486101fcce59da 314-317,330-331
+  s_1162b75ac75bbb::t_75a6b6d3be0dac 309-313,318-320,325-326,328-329,332-351,354,357-358,363-372,9852-9862,9864-9865,9871-9910
+  s_1162b75ac75bbb::t_daf9483d64eec2 9863,9866-9870
+  s_1162b75ac75bbb::t_7ddefed9547a09 321-324,327,352-353
+  s_1162b75ac75bbb::t_73a70f00e63414 355-356,359-362
+  s_1162b75ac75bbb::t_94ecd15ec8d190 9911-9912
+crates/core/src/runtime/peer_reply.rs
+  s_1162b75ac75bbb::t_6ff77a5aea82c6 69,71,88,90-91,93,95,120-124,141-156,160-162,170-185
+  s_1162b75ac75bbb::t_acc2b0ec7bdf68 82
+  s_1162b75ac75bbb::t_10cb870335ac78 1-7,10-26,72-73,84,86-87,92,96-99,104-107,109-119,125-130,135-140,157-159,163-169,186-219
+  s_1162b75ac75bbb::t_c5f2448e4b7a9a 8-9
+  s_1162b75ac75bbb::t_9cd60f1e1c2a36 27-68,70,74,77-81,83,85,89,94,100-103,108,131-134
+  s_1162b75ac75bbb::t_6192bfcdba41fa 75-76
+crates/core/src/channel_agent/mod.rs
+  s_1162b75ac75bbb::t_c5f2448e4b7a9a 14
+  s_1162b75ac75bbb::t_6ff77a5aea82c6 527-528,530-531,563,566
+  s_1162b75ac75bbb::t_ecef089cc10a10 21,26-27,529
+docs/local-a2a-xchannel.md
+  s_1162b75ac75bbb::t_8618fcd5c96716 17-18,33-52
+examples/flutter/test/a2a_peer_artifact_test.dart
+  s_1162b75ac75bbb::t_ae51099d77e3ab 13-26
+  s_1162b75ac75bbb::t_8154740c946b4a 1-12,27-32
+crates/core/src/a2a/tests.rs
+  s_1162b75ac75bbb::t_e785baca2c25e0 1030-1193
+crates/core/src/channel_agent/execution.rs
+  s_1162b75ac75bbb::t_c8373abdbe1f5a 1-58
+crates/core/src/channel_agent/tests.rs
+  s_1162b75ac75bbb::t_5eaeb2cbf9a8bb 634-792
+crates/core/src/channel_agent/text.rs
+  s_1162b75ac75bbb::t_71c93bd70e7be4 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "6fcf07ceadba12ff28812e99a8f216e5bda591ae",
+  "prompts": {},
+  "sessions": {
+    "s_1162b75ac75bbb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfbb-4c7e-7383-be0b-4f048660af20",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "m294955408 <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_10cb870335ac78": 3,
+    "t_340dc41027f2b1": 3,
+    "t_3d46ed2c5b8be6": 3,
+    "t_486101fcce59da": 3,
+    "t_6ff77a5aea82c6": 3,
+    "t_73a70f00e63414": 3,
+    "t_75a6b6d3be0dac": 3,
+    "t_7ddefed9547a09": 3,
+    "t_8154740c946b4a": 3,
+    "t_8618fcd5c96716": 3,
+    "t_9cd60f1e1c2a36": 3,
+    "t_9e10697567d550": 3,
+    "t_acc2b0ec7bdf68": 3,
+    "t_ae51099d77e3ab": 3,
+    "t_baad509c8f4067": 3,
+    "t_c5f2448e4b7a9a": 3,
+    "t_daf9483d64eec2": 3
+  }
+}

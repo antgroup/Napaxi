@@ -1,0 +1,35 @@
+crates/core/src/tools/web_search.rs
+  s_cf0fda77c859b1::t_851f071f25a5f4 494-509,511-550
+  s_cf0fda77c859b1::t_7db22509bb81f1 510
+  s_cf0fda77c859b1::t_fc695661899f21 124,130-164
+  s_547f8d17216394::t_d057b0b08d088f 165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "82381514578833487d534bfd47f04705a4d92526",
+  "prompts": {},
+  "sessions": {
+    "s_547f8d17216394": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "842c2c12-457b-47d1-98b5-e1945c13bde0",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    },
+    "s_cf0fda77c859b1": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "587fcd3c-ad70-4b35-b89a-61e32dcc9972",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7db22509bb81f1": 1,
+    "t_851f071f25a5f4": 1,
+    "t_fc695661899f21": 1
+  }
+}

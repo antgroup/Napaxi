@@ -1,0 +1,66 @@
+packages/api_bridge/c_api/channel_agent_dispatch.rs
+  s_a6db430d0c108f::t_c76a7c1632c6f2 6
+packages/api_bridge/c_api/dispatch.rs
+  s_a6db430d0c108f::t_5493a279d45f8d 106,109,115
+  s_a6db430d0c108f::t_4f43cfb76efc82 627
+  s_a6db430d0c108f::t_1aeae535c55337 44,47-48
+  s_a6db430d0c108f::t_3c7fe685dd7ef8 694,699
+  s_a6db430d0c108f::t_61269cb9f9750b 29
+  s_a6db430d0c108f::t_217907aa896be6 716
+  s_a6db430d0c108f::t_d8f6c613cae153 756
+packages/api_bridge/bridge/capability.rs
+  s_a6db430d0c108f::t_f19a1db7d0f7ac 1
+packages/api_bridge/bridge/workspace.rs
+  s_a6db430d0c108f::t_d3efe4aa0056dc 3
+packages/api_bridge/c_api/mod.rs
+  s_a6db430d0c108f::t_4dc86941d6b6d4 404
+  s_a6db430d0c108f::t_2221f278558f48 267-272
+  s_a6db430d0c108f::t_604ee25f04169e 350
+  s_a6db430d0c108f::t_cbf0c28a8f6366 374
+  s_a6db430d0c108f::t_17bd2ab20e0bfe 437
+packages/api_bridge/bridge/mod.rs
+  s_a6db430d0c108f::t_3c636517d6386f 6
+packages/api_bridge/bridge/channel_agent.rs
+  s_a6db430d0c108f::t_546da1bf752615 1
+packages/api_bridge/c_api/channel_dispatch.rs
+  s_a6db430d0c108f::t_683bbf0641430e 6
+packages/api_bridge/bridge/mcp.rs
+  s_a6db430d0c108f::t_01f3fdad8bbd8b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "2480a50f7998056e0c33a003c7b998c419b8b3f9",
+  "prompts": {},
+  "sessions": {
+    "s_a6db430d0c108f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "28c3ceaa-2502-4a8a-865e-f12d91ca8f5c",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "wenyu <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_01f3fdad8bbd8b": 1,
+    "t_17bd2ab20e0bfe": 1,
+    "t_1aeae535c55337": 1,
+    "t_217907aa896be6": 1,
+    "t_2221f278558f48": 1,
+    "t_3c636517d6386f": 1,
+    "t_3c7fe685dd7ef8": 1,
+    "t_4dc86941d6b6d4": 1,
+    "t_4f43cfb76efc82": 1,
+    "t_546da1bf752615": 1,
+    "t_5493a279d45f8d": 1,
+    "t_604ee25f04169e": 1,
+    "t_61269cb9f9750b": 1,
+    "t_683bbf0641430e": 1,
+    "t_c76a7c1632c6f2": 1,
+    "t_cbf0c28a8f6366": 1,
+    "t_d3efe4aa0056dc": 1,
+    "t_d8f6c613cae153": 1,
+    "t_f19a1db7d0f7ac": 1
+  }
+}

@@ -1,0 +1,30 @@
+crates/core/src/mcp/tools.rs
+  s_4b876bdd159ac7::t_129161ba69738d 356-414
+  s_4b876bdd159ac7::t_0e70ee560d3f60 166,170,173-188,192-204
+  s_4b876bdd159ac7::t_6b03af6a1c3640 13-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1fe46ddbfd5a8aef4ff0e3bab75b19985cb09a82",
+  "prompts": {},
+  "sessions": {
+    "s_4b876bdd159ac7": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "4a3af846-08c6-4eb5-8362-7de5b021643c",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0e70ee560d3f60": 1,
+    "t_129161ba69738d": 1,
+    "t_467612bfaba029": 1,
+    "t_6b03af6a1c3640": 1,
+    "t_9d0601f47bf34e": 1,
+    "t_c36860fa196ac7": 1,
+    "t_fba8d325f4557d": 1
+  }
+}

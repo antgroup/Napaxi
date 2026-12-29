@@ -1,0 +1,30 @@
+crates/core/src/mcp/usage.rs
+  s_a6bae72442ec35::t_d267366e3fc560 1-98,101-154
+  s_a6bae72442ec35::t_7c7da86861faeb 99-100
+crates/core/src/mcp/mod.rs
+  s_a6bae72442ec35::t_cb91451248ba7e 45
+  s_a6bae72442ec35::t_48c926e952e791 79-80
+crates/core/src/mcp/tools.rs
+  s_a6bae72442ec35::t_790235f06d75f8 75
+  s_a6bae72442ec35::t_4c6ec0604bd54f 98-102
+  s_a6bae72442ec35::t_bcba2b28e2b983 32,42-44,53-65,68-70,74,77-78
+  s_a6bae72442ec35::t_688398f7e0897d 12
+  s_a6bae72442ec35::t_3f4f14752462be 33-35,71-73,76,79
+  s_a6bae72442ec35::t_9ffc76686a538d 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c6f9f673600789ce1cab1a9c60655bd94e2e6dd",
+  "prompts": {},
+  "sessions": {
+    "s_a6bae72442ec35": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "9b1489be-829b-4967-b7fe-4d02e8e80759",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "mclaw-bot <wenyu.mwt@antgroup.com>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+crates/core/src/automation/store.rs
+  s_bed514e0fb45d9::t_bc6af53dd250f4 101-109
+crates/core/src/storage/attachments.rs
+  s_bed514e0fb45d9::t_7d27a9703f9e71 28-33,45-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "5868e9ba8be5a1591440b95a42059878421ab18d",
+  "prompts": {},
+  "sessions": {
+    "s_bed514e0fb45d9": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "7c7913e7-9d69-493a-8e89-dd63e30bad12",
+        "model": "antchat/GLM-5.1"
+      },
+      "human_author": "Claude <wenyu.mwt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7d27a9703f9e71": 1,
+    "t_bc6af53dd250f4": 1
+  }
+}
