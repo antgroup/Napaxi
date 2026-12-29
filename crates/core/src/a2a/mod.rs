@@ -8,20 +8,19 @@ mod store;
 mod tests;
 pub mod types;
 
+use std::sync::Arc;
+
 use chrono::{SecondsFormat, Utc};
 use serde::Serialize;
-use serde_json::{Map, Value, json};
+use serde_json::{Value, json};
 use uuid::Uuid;
 
-use crate::runtime::{
-    Engine, SessionTurnInput, prepare_session_tool_context_with_config_for_core, run_session_turn,
-};
-use crate::types::ChatEvent;
+use crate::runtime::{Engine, PeerRequest, run_peer_reply};
 
 use self::types::{
-    A2A_LOCAL_CAPABILITY_ID, A2AAgentCard, A2AArtifact, A2ACallback, A2ADeepLinkEnvelope,
-    A2AEnvelopeKind, A2AEventRecord, A2AParty, A2APeer, A2APeerTrustLevel, A2AResultLink,
-    A2ASessionMode, A2ATaskRecord, A2ATaskResult, A2ATaskStatus, A2ATaskTrust,
+    A2A_LOCAL_CAPABILITY_ID, A2AAgentCard, A2ACallback, A2ADeepLinkEnvelope, A2AEnvelopeKind,
+    A2AEventRecord, A2AParty, A2APeer, A2APeerTrustLevel, A2AResultLink, A2ATaskRecord,
+    A2ATaskResult, A2ATaskStatus, A2ATaskTrust,
 };
 
 pub use types::{
@@ -234,20 +233,26 @@ pub fn accept_deep_link_handle(handle: i64, envelope_json: &str, source: &str) -
     }
 }
 
-pub async fn run_task_handle(handle: i64, task_id: &str, mode: &str) -> String {
-    // SAFETY: `handle` is a live engine handle produced by `create_engine_handle`; invalid handles return `None`.
-    let Some(engine) = (unsafe { crate::runtime::handle_to_arc(handle) }) else {
-        return error_json("invalid engine handle");
-    };
-    if let Err(error) = crate::capabilities::admit_service_for_config(
+pub(crate) fn peer_task_engine(handle: i64) -> Result<Arc<Engine>, String> {
+    // SAFETY: As for the other runtime entry points, the caller holds a live
+    // engine handle throughout the call. Retain our own Arc across awaits.
+    let engine = unsafe { crate::runtime::handle_to_arc(handle) }.ok_or("invalid engine handle")?;
+    crate::capabilities::admit_service_for_config(
         A2A_LOCAL_CAPABILITY_ID,
         "a2a.local.run_task",
         engine.platform(),
         &engine.capability_profile(),
         &engine.capability_selection(),
-    ) {
-        return error_json(error.to_string());
-    }
+    )
+    .map_err(|error| error.to_string())?;
+    Ok(engine)
+}
+
+pub async fn run_task_handle(handle: i64, task_id: &str, mode: &str) -> String {
+    let engine = match peer_task_engine(handle) {
+        Ok(engine) => engine,
+        Err(error) => return error_json(error),
+    };
     let Some(mut task) = store::load_task(engine.files_dir(), task_id) else {
         return error_json("A2A task not found");
     };
@@ -364,190 +369,34 @@ pub fn record_result_envelope_handle(handle: i64, envelope_json: &str) -> String
     record_result_envelope(&files_dir, envelope)
 }
 
-/// Capabilities denied to a peer-driven A2A task. The task runs in the owner's
-/// real workspace, so beyond the obvious egress tools this also removes
-/// workspace file access, memory read/write, web fetch/search, and skill
-/// execution — the confused-deputy surface a paired peer could use to read and
-/// leak the owner's files or poison MEMORY.md.
-fn peer_task_denied_capabilities() -> &'static [&'static str] {
-    &[
-        "napaxi.tool.shell",
-        "napaxi.tool.http",
-        "napaxi.tool.agent_app_action",
-        "napaxi.tool.file",
-        "napaxi.tool.memory",
-        "napaxi.tool.web_fetch",
-        "napaxi.tool.web_search",
-        "napaxi.tool.skill",
-    ]
-}
-
-fn attachments_json_from_artifacts(artifacts: &[A2AArtifact]) -> String {
-    if artifacts.is_empty() {
-        return "[]".to_string();
-    }
-    let attachments = artifacts
-        .iter()
-        .take(20)
-        .filter_map(attachment_from_artifact)
-        .collect::<Vec<_>>();
-    serde_json::to_string(&attachments).unwrap_or_else(|_| "[]".to_string())
-}
-
-fn attachment_from_artifact(artifact: &A2AArtifact) -> Option<Value> {
-    let mime_type = artifact.mime_type.trim();
-    let filename = artifact.name.trim();
-    let uri = artifact.uri.as_deref().map(str::trim).unwrap_or_default();
-    let text = artifact.text.as_deref().map(str::trim).unwrap_or_default();
-    if mime_type.is_empty() && filename.is_empty() && uri.is_empty() && text.is_empty() {
-        return None;
-    }
-
-    let effective_mime = if mime_type.is_empty() && !text.is_empty() {
-        "text/plain"
-    } else {
-        mime_type
-    };
-    let mut out = Map::new();
-    if !artifact.artifact_id.trim().is_empty() {
-        out.insert("id".to_string(), json!(artifact.artifact_id.trim()));
-    }
-    out.insert(
-        "kind".to_string(),
-        json!(artifact_kind(effective_mime, &artifact.metadata)),
-    );
-    if !effective_mime.is_empty() {
-        out.insert("mime_type".to_string(), json!(effective_mime));
-    }
-    if !filename.is_empty() {
-        out.insert("filename".to_string(), json!(filename));
-    }
-    if let Some(size) = metadata_u64(&artifact.metadata, &["sizeBytes", "size_bytes"]) {
-        out.insert("size_bytes".to_string(), json!(size));
-    }
-    if let Some(data) = metadata_string(&artifact.metadata, &["dataBase64", "data_base64"])
-        && data.len() <= 12 * 1024 * 1024
-    {
-        out.insert("data_base64".to_string(), json!(data));
-    }
-    if !text.is_empty() {
-        out.insert("extracted_text".to_string(), json!(text));
-    }
-    if let Some(sandbox_path) =
-        metadata_string(&artifact.metadata, &["sandboxPath", "sandbox_path"])
-            .or_else(|| uri.strip_prefix("napaxi-sandbox://").map(str::to_string))
-            .or_else(|| uri.starts_with("/workspace/").then(|| uri.to_string()))
-    {
-        out.insert("sandbox_path".to_string(), json!(sandbox_path));
-    } else if let Some(local_path) = uri.strip_prefix("file://") {
-        out.insert("path".to_string(), json!(local_path));
-    } else if !uri.is_empty() {
-        out.insert("source_url".to_string(), json!(uri));
-    }
-    Some(Value::Object(out))
-}
-
-fn artifact_kind(mime_type: &str, metadata: &Value) -> &'static str {
-    if let Some(kind) = metadata_string(metadata, &["kind"]).as_deref() {
-        return match kind {
-            "image" => "image",
-            "audio" => "audio",
-            _ => "document",
-        };
-    }
-    if mime_type.starts_with("image/") {
-        "image"
-    } else if mime_type.starts_with("audio/") {
-        "audio"
-    } else {
-        "document"
-    }
-}
-
-fn metadata_string(value: &Value, keys: &[&str]) -> Option<String> {
-    keys.iter()
-        .find_map(|key| value.get(*key).and_then(Value::as_str))
-        .map(str::trim)
-        .filter(|item| !item.is_empty())
-        .map(str::to_string)
-}
-
-fn metadata_u64(value: &Value, keys: &[&str]) -> Option<u64> {
-    keys.iter()
-        .find_map(|key| value.get(*key).and_then(Value::as_u64))
-}
-
 async fn execute_task(engine: &Engine, mut task: A2ATaskRecord) -> String {
-    let session_key = match task.request.session_mode {
-        A2ASessionMode::Main => crate::session::create_session(
-            engine.files_dir(),
-            &task.agent_id,
-            "app",
-            crate::runtime::DEFAULT_ACCOUNT_ID,
-            None,
-        ),
-        A2ASessionMode::Isolated => crate::session::create_session(
-            engine.files_dir(),
-            &task.agent_id,
-            "a2a",
-            crate::runtime::DEFAULT_ACCOUNT_ID,
-            Some(&task.task_id),
-        ),
-    };
-    task.session_key = Some(session_key.clone());
-    let mut config = engine.config_with_capabilities(engine.config());
-    // A2A tasks are driven by a *peer*, not the owner, but run in the owner's
-    // real workspace under DEFAULT_ACCOUNT_ID — a confused-deputy boundary. Deny
-    // not just the obvious egress tools (shell/http/agent_app) but the whole
-    // workspace-read / exfiltration / memory-write surface, so a paired peer
-    // cannot drive the agent to read and leak the owner's files or poison
-    // MEMORY.md. A peer task is reasoning + a response, not filesystem access.
-    config.capability_selection.disabled_capabilities.extend(
-        peer_task_denied_capabilities()
-            .iter()
-            .map(|id| id.to_string()),
-    );
-    config.capability_selection.disabled_capabilities.sort();
-    config.capability_selection.disabled_capabilities.dedup();
-    let tool_context = prepare_session_tool_context_with_config_for_core(
-        engine,
-        crate::runtime::DEFAULT_ACCOUNT_ID,
+    // Both the requested session mode and the task ID come from the peer.
+    // Only the receiver can allocate the transcript, including for retries.
+    let key = crate::session::create_session(
+        engine.files_dir(),
         &task.agent_id,
-        config.clone(),
+        "a2a",
+        crate::runtime::DEFAULT_ACCOUNT_ID,
+        None,
     );
-    engine.clear_session_cancellation(&session_key);
-    let cancellation_key = session_key.clone();
-    let attachments_json = attachments_json_from_artifacts(&task.request.artifacts);
-    let events = crate::capabilities::with_admission_sink(
-        engine.admission_sink(),
-        run_session_turn(
-            SessionTurnInput {
-                files_dir: engine.files_dir().to_string(),
-                workspace_files_dir: tool_context.workspace_files_dir,
-                config_json: json_string(&config),
-                agent_id: task.agent_id.clone(),
-                session_key_json: session_key,
-                message: task.request.message.clone(),
-                display_message: None,
-                attachments_json,
-                tools: Some(engine.tools()),
-                max_iterations: 0,
-                extra_tools: tool_context.extra_tools,
-                internal_tool_handler: tool_context.internal_tool_handler,
-                is_group_context: false,
-                agent_engine: None,
-            },
-            || engine.is_session_cancelled(&cancellation_key),
-        ),
-    )
-    .await;
-    task.summary = final_response(&events);
-    task.error = first_error(&events);
-    task.status = if task.error.is_some() {
-        A2ATaskStatus::Failed
+    let result = if serde_json::from_str::<crate::session::SessionKey>(&key).is_ok() {
+        task.session_key = Some(key.clone());
+        run_peer_reply(engine, &key, PeerRequest::Task(&task.request), |_| {}).await
     } else {
-        A2ATaskStatus::Succeeded
+        Err("failed to create A2A session".into())
     };
+    match result {
+        Ok(content) => {
+            task.summary = Some(content).filter(|text| !text.trim().is_empty());
+            task.error = None;
+            task.status = A2ATaskStatus::Succeeded;
+        }
+        Err(error) => {
+            task.summary = None;
+            task.error = Some(error);
+            task.status = A2ATaskStatus::Failed;
+        }
+    }
     task.updated_at = now();
     if !store::save_task(engine.files_dir(), &task) {
         return error_json("failed to persist A2A task result");
@@ -735,20 +584,6 @@ fn percent_encode(value: &str) -> String {
             }
         })
         .collect()
-}
-
-fn final_response(events: &[ChatEvent]) -> Option<String> {
-    events.iter().rev().find_map(|event| match event {
-        ChatEvent::Response { content } if !content.trim().is_empty() => Some(content.clone()),
-        _ => None,
-    })
-}
-
-fn first_error(events: &[ChatEvent]) -> Option<String> {
-    events.iter().find_map(|event| match event {
-        ChatEvent::Error { message } if !message.trim().is_empty() => Some(message.clone()),
-        _ => None,
-    })
 }
 
 fn files_dir(handle: i64) -> Option<String> {

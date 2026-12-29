@@ -25,7 +25,7 @@ void main() {
     expect(helpSource, contains('`/a2a trace <编号>`'));
     expect(helpSource, contains('`/a2a scan`'));
     expect(helpSource, contains('配对后可以直接在聊天里说'));
-    expect(helpSource, contains('一般不需要手动输入任务编号'));
+    expect(helpSource, contains('`/a2a accept <编号>`'));
     expect(helpSource, isNot(contains('taskId')));
     expect(helpSource, isNot(contains('sessionId')));
     expect(helpSource, isNot(contains('peerId')));
@@ -74,44 +74,50 @@ void main() {
     expect(source, contains('不会让对端自动信任本机'));
   });
 
-  test('local A2A auto-run displays inbound text before processing', () {
+  test('local A2A intake only records the task until local acceptance', () {
     final source = File('lib/screens/chat_screen_a2a.dart').readAsStringSync();
-    final branchStart = source.indexOf('} else if (autoRunCollaboration) {');
-    expect(branchStart, isNonNegative);
-    final appendIndex = source.indexOf(
-      '_appendA2AInboundChatMessage(',
-      branchStart,
+    final client = File(
+      'lib/demo_client/napaxi_chat_client.dart',
+    ).readAsStringSync();
+    final start = client.indexOf(
+      'Future<void> _handleLocalA2AInboxListenerEvent(',
     );
-    final runIndex = source.indexOf(
-      '_autoRunA2ACollaborationTask(',
-      branchStart,
+    final end = client.indexOf('Future<bool> _handleLocalA2ABlobFrame(', start);
+    final listener = client.substring(start, end);
+    expect(listener, contains('await recordLocalA2AMessage(message)'));
+    expect(listener, isNot(contains('runLocalA2A')));
+    expect(listener, isNot(contains('submitLocalA2A')));
+    expect(source, contains('_appendA2AInboundChatMessage('));
+    expect(source, contains("'pending_user_confirmation'"));
+    expect(source, isNot(contains('autoAcceptLowRisk')));
+    expect(client, isNot(contains('autoAcceptLowRisk')));
+    expect(client, contains("'napaxi.a2a.local'"));
+    expect(
+      'client.submitLocalA2AChannelTask('.allMatches(source),
+      hasLength(1),
     );
-    expect(appendIndex, isNonNegative);
-    expect(runIndex, isNonNegative);
-    expect(appendIndex, lessThan(runIndex));
+    expect('client.runLocalA2AChannelTask('.allMatches(source), hasLength(1));
   });
 
-  test('local A2A auto-run shows a transient local thinking bubble', () {
+  test('locally accepted A2A tasks show a transient thinking bubble', () {
     final source = File('lib/screens/chat_screen_a2a.dart').readAsStringSync();
     final bubbleSource = File(
       'lib/widgets/chat_message.dart',
     ).readAsStringSync();
 
-    final autoRunStart = source.indexOf(
-      'Future<void> _autoRunA2ACollaborationTask',
-    );
-    expect(autoRunStart, isNonNegative);
+    final acceptStart = source.indexOf('Future<void> _acceptA2ASlashTask');
+    expect(acceptStart, isNonNegative);
     final submitIndex = source.indexOf(
       'await client.submitLocalA2AChannelTask',
-      autoRunStart,
+      acceptStart,
     );
     final pendingIndex = source.indexOf(
       '_appendA2AConversationPendingReply(',
-      autoRunStart,
+      acceptStart,
     );
     final runIndex = source.indexOf(
       'await client.runLocalA2AChannelTask',
-      autoRunStart,
+      acceptStart,
     );
     expect(pendingIndex, isNonNegative);
     expect(submitIndex, isNonNegative);
@@ -445,44 +451,18 @@ void main() {
 
     expect(source, isNot(contains("'我：\\n\\n\$summary'")));
     expect(source, contains('content: sanitized'));
-    expect(source, contains('client.claimLocalA2AAutoRunTask(taskId)'));
-    expect(source, contains('Future<void> _projectClaimedA2AAutoRunTask'));
-    expect(source, contains('_projectClaimedA2AAutoRunTask('));
-    expect(
-      source,
-      contains('client.releaseLocalA2AAutoRunTask(taskId, handled: handled)'),
-    );
-    expect(source, contains('var handled = false;'));
+    expect(source, contains('final taskId = taskInfo.taskId;'));
+    expect(source, contains('!taskInfo.matches(record)'));
+    expect(source, contains('record.sender.peerId == fromPeerId'));
+    expect(source, contains('record.sessionId == sessionId'));
+    expect(source, contains('_displayedA2AInbox[index - 1]'));
+    expect(source, isNot(contains('_latestA2AAgentAnswer()')));
     expect(source, contains('run.summary.trim()'));
     expect(source, contains("messageId: '\$taskId-local-reply'"));
     final localReplyStart = source.indexOf("messageId: '\$taskId-local-reply'");
     expect(localReplyStart, isNonNegative);
     expect(
       source.indexOf('role: ChatRole.assistant', localReplyStart),
-      isNonNegative,
-    );
-    final projectedStart = source.indexOf(
-      'Future<void> _projectClaimedA2AAutoRunTask',
-    );
-    expect(projectedStart, isNonNegative);
-    expect(
-      source.indexOf('_appendA2AConversationPendingReply(', projectedStart),
-      isNonNegative,
-    );
-    expect(
-      source.indexOf('const Duration(minutes: 3)', projectedStart),
-      isNonNegative,
-    );
-    expect(
-      source.indexOf('_a2aTaskHasUserVisibleResult(record)', projectedStart),
-      isNonNegative,
-    );
-    expect(
-      source.indexOf('_removeA2AConversationPendingReply(', projectedStart),
-      isNonNegative,
-    );
-    expect(
-      source.indexOf("messageId: '\$taskId-local-reply'", projectedStart),
       isNonNegative,
     );
     expect(source, contains('void _removeA2AConversationPendingReply'));
@@ -605,16 +585,6 @@ void main() {
       contains('sanitizedContent.trim().isEmpty && attachments.isEmpty'),
     );
 
-    expect(demoSource, contains('_localA2AAutoResponderTaskIds'));
-    expect(demoSource, contains('_localA2AAutoResponderHandledTaskIds'));
-    expect(demoSource, contains('bool claimLocalA2AAutoRunTask'));
-    expect(
-      demoSource,
-      contains(
-        'void releaseLocalA2AAutoRunTask(String taskId, {bool handled = true})',
-      ),
-    );
-    expect(demoSource, contains('if (!handled) return;'));
     expect(demoSource, contains('takeTaskResultSummary'));
     expect(
       demoSource,

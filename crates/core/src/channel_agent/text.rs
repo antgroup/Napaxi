@@ -19,7 +19,7 @@ pub(super) fn display_text(inbound: &ChannelInboundMessage) -> String {
 }
 
 pub(super) fn agent_input(inbound: &ChannelInboundMessage) -> String {
-    if inbound.channel_name == "local_a2a" {
+    if super::is_peer_channel(&inbound.channel_name) {
         return local_a2a_agent_input(inbound);
     }
     let mut lines = vec![

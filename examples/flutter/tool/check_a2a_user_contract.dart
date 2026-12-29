@@ -99,15 +99,19 @@ void main() {
     'if (message.content.isEmpty &&\n            !hasVisibleAgentTrace &&\n            message.isStreaming)',
   );
 
-  has('auto responder', demo, '_ensureLocalA2AAutoResponder');
-  has('auto responder claim', demo, 'bool claimLocalA2AAutoRunTask');
-  has(
-    'foreground claim-lost projection',
-    a2a,
-    'Future<void> _projectClaimedA2AAutoRunTask',
+  has('A2A inbox listener', demo, '_ensureLocalA2AInboxListener');
+  lacks('foreground consent', a2a, 'autoAcceptLowRisk');
+  lacks('background consent', demo, 'autoAcceptLowRisk');
+  blockLacks(
+    'A2A inbox records without executing',
+    demo,
+    'Future<void> _handleLocalA2AInboxListenerEvent(',
+    'Future<bool> _handleLocalA2ABlobFrame(',
+    const ['runLocalA2A', 'submitLocalA2A'],
   );
+  has('local acceptance', a2a, 'Future<void> _acceptA2ASlashTask');
   has(
-    'claim-lost projection pending bubble',
+    'accepted task pending bubble',
     a2a,
     '_appendA2AConversationPendingReply(',
   );
@@ -122,7 +126,7 @@ void main() {
     'existingMessage.copyWith(',
   );
   has(
-    'claim-lost stale pending cleanup',
+    'accepted task failure cleanup',
     a2a,
     '_removeA2AConversationPendingReply(',
   );
@@ -146,16 +150,6 @@ void main() {
     'A2A raw iOS ids are weak titles',
     a2a,
     r"RegExp(r'\bios-[a-z0-9_.:-]{6,}\b')",
-  );
-  has(
-    'A2A auto-run honors expectsReply',
-    a2a,
-    "final expectsReply = collaboration['expectsReply'] != false;",
-  );
-  has(
-    'A2A fallback responder honors expectsReply',
-    demo,
-    "final expectsReply = collaboration['expectsReply'] != false;",
   );
   has('A2A failure reply stays conversational', a2a, '我暂时没能完成回复。');
   has('A2A delivery failure reply stays conversational', a2a, '我刚才的回复没有送达。');
@@ -373,7 +367,7 @@ void main() {
     '/a2a help user text',
     a2a,
     'String _slashA2AHelpMessage()',
-    'Future<String> _slashA2AE2EGuideMessage',
+    'Future<String> _slashA2AStatusMessage',
     const ['taskId', 'sessionId', 'peerId', 'endpoint', '/a2a panel'],
   );
   blockLacks(

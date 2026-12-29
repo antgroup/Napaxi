@@ -18,6 +18,7 @@ mod capability_api;
 mod engine;
 mod handle;
 mod messaging;
+mod peer_reply;
 mod session_runtime;
 mod sessions;
 mod tool_context;
@@ -69,6 +70,8 @@ pub(crate) use tool_context::{
     prepare_session_tool_context_with_config_for_core,
     prepare_session_tool_context_with_workspace_for_core,
 };
+
+pub(crate) use peer_reply::{PeerRequest, run_peer_reply};
 
 // Messaging (send + stream).
 pub use messaging::{
