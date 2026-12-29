@@ -13,17 +13,15 @@ pub fn mcp_tools_and_handler(
 ) -> (Vec<ToolDescriptor>, Option<InternalToolHandler>) {
     // Use the strict variant so a turn whose MCP server failed its first
     // `tools/list` surfaces that failure instead of silently proceeding with
-    // a partial tool inventory (idea ref: OpenClaw #176154). On failure the
-    // descriptor list is empty (the agent has no MCP tools to call) and the
-    // startup error is surfaced separately by the turn prepare path through
-    // `crate::mcp::mcp_startup_failure`.
-    let descriptors = match crate::mcp::tool_descriptors_strict(files_dir, account_id) {
-        Ok(descriptors) => descriptors,
-        Err(failure) => {
-            tracing::error!(server = %failure.server, reason = %failure.reason, "{}", failure);
-            Vec::new()
-        }
-    };
+    // a partial tool inventory (idea ref: OpenClaw #176154). A single failing
+    // active server is excluded from the rebuilt descriptor list but does not
+    // zero out the rest of the healthy servers' tools (idea ref: OpenClaw
+    // #0876648c0); the fail-fast itself is surfaced separately by the turn
+    // prepare path through `crate::mcp::mcp_startup_failure`.
+    let (descriptors, failure) = crate::mcp::tool_descriptors_strict(files_dir, account_id);
+    if let Some(failure) = failure {
+        tracing::error!(server = %failure.server, reason = %failure.reason, "{}", failure);
+    }
     let files_dir = files_dir.to_string();
     let account_id = account_id.to_string();
     let handler: InternalToolHandler = Arc::new(move |tool_name, params, _progress| {

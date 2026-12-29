@@ -173,24 +173,46 @@ pub fn mcp_startup_failure(files_dir: &str, account_id: &str) -> Option<McpStart
     startup_failure_in_state(&state, &user_id)
 }
 
-/// Strict variant of [`tool_descriptors`] that returns `Err` when an active
-/// MCP server for `account_id` has failed its first `tools/list` and is in the
-/// `tools_loaded = false` + `tools_error = Some(..)` state in the freshly
-/// lazy-loaded state. Used by the turn preparation path to fail-fast.
+/// Strict variant of [`tool_descriptors`] that rebuilds the unpinned tool
+/// inventory and surfaces a single failing active server, distinguishing two
+/// inventory states:
+///
+/// - Catalog replacement (`server.active = true`): a loaded server
+///   (`tools_loaded = true`, `tools_error = None`) is included in the
+///   rebuilt inventory; a failed server (`tools_loaded = false`,
+///   `tools_error = Some(..)`) is excluded from the schedulable list and
+///   reported as the returned `Option<McpStartupFailure>` so the
+///   turn-prepare path can fail-fast on it (`#176154`), while healthy
+///   servers' tools stay visible (idea ref: OpenClaw `#0876648c0`); a
+///   pending server (`tools_loaded = false`, `tools_error = None`) is
+///   neither included nor reported (lazy-load decides retry inside
+///   `ensure_active_tools_loaded_blocking`).
+/// - Runtime shutdown (`server.active = false`): silently excluded, never
+///   merged into the failure report.
+///
+/// Replaces the previous `Result<Vec<_>, McpStartupFailure>` shape, which on
+/// a single failing active server dropped every healthy server's descriptors
+/// (`Vec::new()` at the caller) and zeroed the persisted preflight snapshot.
 pub fn tool_descriptors_strict(
     files_dir: &str,
     account_id: &str,
-) -> Result<Vec<crate::tool_registry::ToolDescriptor>, McpStartupFailure> {
+) -> (
+    Vec<crate::tool_registry::ToolDescriptor>,
+    Option<McpStartupFailure>,
+) {
     let user_id = default_user(account_id);
     let mut state = load_state(files_dir);
     ensure_active_tools_loaded_blocking(files_dir, &mut state, &user_id, "");
-    if let Some(failure) = startup_failure_in_state(&state, &user_id) {
-        return Err(failure);
-    }
-    Ok(state
+    let failure = startup_failure_in_state(&state, &user_id);
+    let descriptors = state
         .servers
         .iter()
-        .filter(|server| server.user_id == user_id && server.active)
+        .filter(|server| {
+            server.user_id == user_id
+                && server.active
+                && server.tools_loaded
+                && server.tools_error.is_none()
+        })
         .flat_map(|server| {
             server
                 .tools
@@ -207,7 +229,8 @@ pub fn tool_descriptors_strict(
                 })
         })
         .filter(|descriptor| crate::capabilities::admit_tool_descriptor(&descriptor.name).is_ok())
-        .collect())
+        .collect();
+    (descriptors, failure)
 }
 
 pub async fn call_tool(

@@ -59,6 +59,11 @@ use state::{
 pub(crate) use budget::estimate_json_tokens;
 pub(crate) use budget::estimate_messages_tokens;
 pub(crate) use compaction::{ToolMessageCompactionStats, compact_tool_messages};
+// `before_message_write` redaction (OpenClaw #18069804b): the session
+// mutation chokepoint persists non-user transcript lines through the same
+// credential-redaction rules as the compaction preview. `compaction` is a
+// private sibling module, so re-export the entry point `pub(crate)`.
+pub(crate) use compaction::redact_credentials_in_text;
 pub(crate) use state::delete_context_state;
 
 // Mid-turn hard context precheck surface — used by `tools/loop.rs` to guard
