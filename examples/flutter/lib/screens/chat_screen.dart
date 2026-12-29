@@ -989,7 +989,6 @@ class _ChatScreenState extends State<ChatScreen>
     ),
   ];
 
-  @override
   ChatSession get _activeSession {
     return _sessions.firstWhere((session) => session.id == _activeSessionId);
   }

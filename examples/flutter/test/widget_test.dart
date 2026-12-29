@@ -306,6 +306,70 @@ void main() {
     expect(messages[1].toolCalls.single.isComplete, isTrue);
   });
 
+  testWidgets('A2A accepts only the displayed task after local confirmation', (
+    tester,
+  ) async {
+    final client = _NearbyClient();
+    await tester.pumpWidget(
+      _testApp(
+        chatClientFactory: () async => client,
+        configStore: await _storeWithMainModel(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> command(String text) async {
+      final field = find.byKey(const Key('chat_input_field'));
+      await tester.enterText(field, text);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(field).controller!.text, text);
+      await tester.tap(find.byKey(const Key('send_message_button')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(field).controller!.text, isEmpty);
+    }
+
+    await command('/a2a start');
+    expect(client.a2aLocalEvents.hasListener, isTrue);
+    final task = client.inbox.single;
+    final message = sdk.A2APeerMessage.fromJson({
+      'messageId': task.peerMessageId,
+      'sessionId': task.sessionId,
+      'fromPeerId': task.sender.peerId,
+      'toPeerId': 'local',
+      'kind': 'task_request',
+      'payload': {'task': task.request.toJson()},
+    });
+    client.a2aLocalEvents.add(
+      sdk.A2ALocalTransportEvent(
+        action: 'a2aLocalPeerMessage',
+        message: message,
+        messageJson: message.toJsonString(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(client.localA2ADeliveries.single.direction, 'inbound');
+    expect(client.submittedLocalA2AChannelTaskId, isNull);
+    expect(client.ranLocalA2AChannelTaskId, isNull);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await command('/a2a inbox');
+    await command('/a2a answer 1');
+    expect(client.localA2ADeliveries, hasLength(1));
+    // A later arrival cannot claim the first slot by using a numeric ID.
+    client.inbox.insert(0, _NearbyClient.task('1'));
+    client.inbox[1] = _NearbyClient.task(
+      'shown',
+      text: 'changed after display',
+    );
+    await command('/a2a accept 1');
+    expect(client.submittedLocalA2AChannelTaskId, isNull);
+    client.inbox[1] = task;
+    await command('/a2a accept 1');
+    expect(client.submittedLocalA2AChannelTaskId, task.taskId);
+    expect(client.submittedLocalA2AChannelPeerId, task.sender.peerId);
+    expect(client.ranLocalA2AChannelTaskId, task.taskId);
+    expect(client.sentThreadIds, isEmpty);
+  });
+
   testWidgets('renders the chat shell', (tester) async {
     await tester.pumpWidget(_testApp());
 
@@ -9783,6 +9847,67 @@ void main() {
     expect(find.textContaining('print("hello")'), findsOneWidget);
     expect(find.textContaining('print("hi")'), findsOneWidget);
   });
+}
+
+class _NearbyClient extends FakeNapaxiChatClient {
+  final inbox = [task('shown')];
+
+  static sdk.A2ATaskRecord task(String id, {String text = 'hello'}) =>
+      sdk.A2ATaskRecord.fromJson({
+        'taskId': id,
+        'sessionId': 'nearby-session',
+        'peerMessageId': 'message-$id',
+        'sender': {'agentId': 'remote', 'peerId': 'remote'},
+        'request': {
+          'taskId': id,
+          'message': 'nearby request',
+          'riskHint': 'low',
+          'context': {
+            'a2aCollaboration': {
+              'autoAcceptLowRisk': true,
+              'risk': 'low',
+              'message': text,
+            },
+          },
+        },
+        'status': 'pending_user_confirmation',
+        'source': 'local_transport_require_trusted',
+        'trust': 'signed_peer',
+      });
+
+  @override
+  Future<List<sdk.A2ATaskRecord>> listLocalA2ATasks({int limit = 50}) async =>
+      inbox.take(limit).toList();
+
+  @override
+  Future<sdk.A2ATaskRecord?> getLocalA2ATask(String taskId) async =>
+      inbox.where((task) => task.taskId == taskId).firstOrNull;
+
+  @override
+  Future<sdk.A2ALocalTransportStatus> localA2AStatus() async =>
+      const sdk.A2ALocalTransportStatus(
+        supported: true,
+        running: true,
+        peerId: 'local',
+        transport: 'lan_tcp_jsonl',
+      );
+
+  @override
+  Future<List<sdk.A2APeer>> listLocalA2APeers({String agentId = ''}) async =>
+      const [
+        sdk.A2APeer(
+          peerId: 'remote',
+          agentId: 'remote',
+          trustLevel: 'user_confirmed',
+          sharedSecret: 'fixture',
+          endpoints: [
+            sdk.A2APeerEndpoint(
+              transport: 'lan_tcp_jsonl',
+              uri: 'tcp://127.0.0.1:12345',
+            ),
+          ],
+        ),
+      ];
 }
 
 class _FakeWebViewPlatform extends WebViewPlatform {

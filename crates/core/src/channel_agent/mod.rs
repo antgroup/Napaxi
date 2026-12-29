@@ -11,17 +11,20 @@ use uuid::Uuid;
 use crate::channel::{self, ChannelEndpointKind, ChannelInboundMessage, ChannelMedia, ChannelPeer};
 use crate::session::SessionKey;
 
+const LOCAL_A2A_CHANNEL: &str = "local_a2a";
 const ROUTES_FILE: &str = "channel_agent_routes.json";
 const PENDING_FILE: &str = "channel_agent_pending_human.json";
 const DEFAULT_EMPTY_RESPONSE: &str = "napaxi 已收到，但这次没有生成可发送的文本回复。";
 const DEFAULT_HUMAN_ANSWER_REQUIRED: &str = "这条 napaxi 提问需要文本回复，请直接发送文字。";
 const DEFAULT_HUMAN_ANSWER_FAILED: &str = "napaxi 没有找到可继续的人工确认请求，请重新发起。";
 
+mod execution;
 mod media;
 mod state;
 mod text;
 
-use media::{append_tool_result_media, attachments_json_from_channel_media};
+use execution::{is_peer_channel, stream_inbound};
+use media::append_tool_result_media;
 use state::{
     channel_event_json, find_pending_by_request, find_pending_by_session, parse_json_value,
     remove_pending_by_request, remove_pending_by_session, replace_pending, upsert_pending_human,
@@ -521,7 +524,11 @@ pub async fn stream_channel_agent_pump_handle<F>(
             resolved,
             session_key_json,
         };
-        if handle_pending_answer(&files_dir, &config, &context, &mut emit) {
+        // Peer messages must never serve as owner approval, including for
+        // pending questions left behind by earlier versions.
+        if !is_peer_channel(&context.inbound.channel_name)
+            && handle_pending_answer(&files_dir, &config, &context, &mut emit)
+        {
             continue;
         }
         drive_agent_for_inbound(handle, &files_dir, config_json, &config, context, &mut emit).await;
@@ -553,15 +560,10 @@ async fn drive_agent_for_inbound<F>(
             "route_source": context.resolved.route_source,
         }),
     ));
-    let attachments_json = attachments_json_from_channel_media(&context.inbound.media);
-    crate::runtime::stream_to_session_with_display_handle(
+    stream_inbound(
         handle,
         config_json,
-        &context.resolved.agent_id,
-        &context.session_key_json,
-        &context.resolved.agent_input,
-        Some(&context.resolved.display_text),
-        &attachments_json,
+        &context,
         config.max_iterations,
         |chat_event_json| {
             let chat_event =

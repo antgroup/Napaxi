@@ -515,6 +515,12 @@ not fall back to the broad `napaxi.tool.custom_host` gate; turning Nearby off
 should remove both the tool descriptors and the A2A runtime guidance from the
 model request.
 
+Before submitting an inbound task for execution, obtain confirmation on the
+receiving device. Both direct runs and the `local_a2a` channel require the
+host to support and enable `napaxi.a2a.local`. The channel also requires
+normal channel admission. Flutter, Android and iOS share the same Core
+[peer execution policy](local-a2a-xchannel.md#peer-execution-policy).
+
 Core owns the peer/session/message/task ledger, delivery state, nonce and
 idempotency checks, user-confirmation semantics, and remote task safety gates.
 Adapters own discovery, local-network/Bluetooth permissions, socket lifecycle,

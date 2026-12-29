@@ -248,6 +248,25 @@ List<Map<String, dynamic>> _a2aArtifactSummaryList(
     )
     .toList(growable: false);
 
+/// The local picker and file bridge must never resolve a path from the wire.
+/// Only a completed transfer from the receiver's blob store may supply paths.
+sdk.A2AArtifact inlinePeerArtifact(sdk.A2AArtifact artifact) {
+  final data = _a2aStringField(artifact.metadata, [
+    'dataBase64',
+    'data_base64',
+  ]);
+  return sdk.A2AArtifact(
+    artifactId: artifact.artifactId,
+    mimeType: artifact.mimeType,
+    name: artifact.name,
+    text: artifact.text,
+    metadata: {
+      if (data.isNotEmpty && data.length <= _a2aMaxInlineArtifactBase64Chars)
+        'data_base64': data,
+    },
+  );
+}
+
 List<sdk.NapaxiChannelMedia> _a2aChannelMediaFromArtifacts(
   List<sdk.A2AArtifact> artifacts,
 ) => artifacts
@@ -656,6 +675,16 @@ String _a2aDefaultPeerDisplayLabel(String peerId) {
   return '附近 Agent';
 }
 
+// Keep the inbox preview and the actual channel input in sync.
+String _a2aUserFacingTaskMessage(sdk.A2ATaskRecord task) {
+  final collaboration = task.request.context['a2aCollaboration'];
+  if (collaboration is Map) {
+    final message = collaboration['message']?.toString().trim() ?? '';
+    if (message.isNotEmpty) return message;
+  }
+  return _a2aExtractCollaborationMessage(task.request.message);
+}
+
 String _a2aExtractCollaborationMessage(String value) {
   final text = value.trim();
   if (text.isEmpty) return '';
@@ -807,10 +836,6 @@ abstract class NapaxiChatClient {
     required String taskId,
     required String agentId,
   });
-
-  bool claimLocalA2AAutoRunTask(String taskId);
-
-  void releaseLocalA2AAutoRunTask(String taskId, {bool handled = true});
 
   Future<sdk.SessionKey> createSession({
     required String threadId,
@@ -1321,10 +1346,10 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
   sdk.NapaxiChannelAgentBridge? _localA2AChannelBridge;
   StreamSubscription<DemoChannelBridgeEvent>?
   _localA2AChannelBridgeSubscription;
-  StreamSubscription<sdk.A2ALocalTransportEvent>? _localA2AAutoResponder;
-  final Set<String> _localA2AAutoResponderMessageIds = {};
-  final Set<String> _localA2AAutoResponderTaskIds = {};
-  final Set<String> _localA2AAutoResponderHandledTaskIds = {};
+  StreamSubscription<sdk.A2ALocalTransportEvent>? _localA2AInboxListener;
+  // Both listeners receive the same broadcast object. Share its receipt only
+  // for that object's lifetime. A new delivery always goes through Core.
+  final _localA2AInboxReceipts = Expando<sdk.A2ADeliveryRecord>();
   final Map<String, _A2ABlobReceiveManifest> _localA2ABlobManifests = {};
   final Map<String, sdk.A2AArtifact> _localA2AResolvedBlobArtifacts = {};
   final Map<String, Completer<void>> _localA2ABlobWaiters = {};
@@ -1369,6 +1394,7 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
 
   static const String _demoRuntimeGuidanceMarker =
       '[Napaxi demo runtime guidance]';
+  static const String _localA2AServiceId = 'napaxi.a2a.local';
   static const String _localA2AToolCapabilityId = 'napaxi.tool.a2a';
 
   static const String _demoA2ARuntimeGuidance =
@@ -1512,6 +1538,7 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
         sdk.NapaxiChannelCapability.im,
         sdk.NapaxiChannelCapability.device,
         'napaxi.tool.custom_host',
+        _localA2AServiceId,
         _localA2AToolCapabilityId,
         _DemoAutomationToolExecutor.gitCapabilityId,
         sdk.codexAgentEngineId,
@@ -1665,8 +1692,10 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
         .where((capabilityId) => capabilityId != _localA2AToolCapabilityId)
         .toSet();
     if (_localA2AToolsEnabled) {
+      enabled.add(_localA2AServiceId);
       enabled.add(_localA2AToolCapabilityId);
     } else {
+      enabled.remove(_localA2AServiceId);
       enabled.remove(_localA2AToolCapabilityId);
     }
     return sdk.NapaxiCapabilitySelection(
@@ -2894,13 +2923,6 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
       return Map<String, dynamic>.from(collaboration);
     }
     return const <String, dynamic>{};
-  }
-
-  String _a2aUserFacingTaskMessage(sdk.A2ATaskRecord task) {
-    final collaboration = _a2aCollaborationFromTask(task);
-    final message = collaboration['message']?.toString().trim() ?? '';
-    if (message.isNotEmpty) return message;
-    return _a2aExtractCollaborationMessage(task.request.message);
   }
 
   @override
@@ -5403,104 +5425,34 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
     return _handleLocalA2ABlobFrame(event);
   }
 
-  void _ensureLocalA2AAutoResponder(sdk.NapaxiEngine engine) {
-    if (_localA2AAutoResponder != null) return;
-    _localA2AAutoResponder = engine.a2a.localTransportEvents.listen(
+  void _ensureLocalA2AInboxListener(sdk.NapaxiEngine engine) {
+    if (_localA2AInboxListener != null) return;
+    _localA2AInboxListener = engine.a2a.localTransportEvents.listen(
       (event) {
-        unawaited(_handleLocalA2AAutoResponderEvent(event));
+        unawaited(_handleLocalA2AInboxListenerEvent(event));
       },
       onError: (Object error) {
-        debugPrint('[napaxiToolTrace] local A2A auto responder error=$error');
+        debugPrint('[napaxiToolTrace] local A2A inbox error=$error');
       },
     );
   }
 
-  Future<void> _stopLocalA2AAutoResponder() async {
-    final subscription = _localA2AAutoResponder;
-    _localA2AAutoResponder = null;
-    _localA2AAutoResponderMessageIds.clear();
-    _localA2AAutoResponderTaskIds.clear();
-    _localA2AAutoResponderHandledTaskIds.clear();
+  Future<void> _stopLocalA2AInboxListener() async {
+    final subscription = _localA2AInboxListener;
+    _localA2AInboxListener = null;
     await subscription?.cancel();
   }
 
-  @override
-  bool claimLocalA2AAutoRunTask(String taskId) {
-    final normalized = taskId.trim();
-    if (normalized.isEmpty) return false;
-    if (_localA2AAutoResponderHandledTaskIds.contains(normalized)) {
-      return false;
-    }
-    return _localA2AAutoResponderTaskIds.add(normalized);
-  }
-
-  @override
-  void releaseLocalA2AAutoRunTask(String taskId, {bool handled = true}) {
-    final normalized = taskId.trim();
-    if (normalized.isEmpty) return;
-    _localA2AAutoResponderTaskIds.remove(normalized);
-    if (!handled) return;
-    _localA2AAutoResponderHandledTaskIds.add(normalized);
-    if (_localA2AAutoResponderHandledTaskIds.length > 200) {
-      _localA2AAutoResponderHandledTaskIds.remove(
-        _localA2AAutoResponderHandledTaskIds.first,
-      );
-    }
-  }
-
-  Future<void> _handleLocalA2AAutoResponderEvent(
+  Future<void> _handleLocalA2AInboxListenerEvent(
     sdk.A2ALocalTransportEvent event,
   ) async {
     if (await _handleLocalA2ABlobFrame(event)) return;
     final message = event.message;
     if (message == null || message.kind != 'task_request') return;
-    if (!_localA2AAutoResponderMessageIds.add(message.messageId)) return;
-
-    // Give the visible chat page first chance to record, display, and run the
-    // task. If no page listener is mounted, this client-level responder keeps
-    // Agent-to-Agent delivery working.
-    await Future<void>.delayed(const Duration(milliseconds: 450));
-
     try {
-      final delivery = await recordLocalA2AMessage(message);
-      if (delivery.status != 'delivered' && delivery.status != 'duplicate') {
-        debugPrint(
-          '[napaxiToolTrace] local A2A auto responder ignored delivery=${delivery.status} error=${delivery.error}',
-        );
-        return;
-      }
-      final taskId = delivery.taskId ?? _a2aTaskIdFromPeerMessage(message);
-      if (taskId == null || taskId.isEmpty) return;
-      if (!claimLocalA2AAutoRunTask(taskId)) return;
-      var handled = false;
-      try {
-        final task = await getLocalA2ATask(taskId);
-        if (!_isAutoRunnableLocalA2ACollaboration(task)) {
-          handled = true;
-          return;
-        }
-        if (_isFinishedLocalA2ATask(task)) {
-          handled = true;
-          return;
-        }
-        final peer = await _localA2ASavedPeerAdvertisement(message.fromPeerId);
-        if (peer == null) {
-          debugPrint(
-            '[napaxiToolTrace] local A2A auto responder missing saved peer=${message.fromPeerId}',
-          );
-          return;
-        }
-        await _runLocalA2AAutoResponseTask(
-          taskId: taskId,
-          message: message,
-          peer: peer,
-        );
-        handled = true;
-      } finally {
-        releaseLocalA2AAutoRunTask(taskId, handled: handled);
-      }
+      await recordLocalA2AMessage(message);
     } catch (error) {
-      debugPrint('[napaxiToolTrace] local A2A auto responder failed=$error');
+      debugPrint('[napaxiToolTrace] local A2A inbox record failed: $error');
     }
   }
 
@@ -5905,7 +5857,7 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
           artifact.metadata['blobId']?.toString().trim() ??
           artifact.artifactId;
       if (manifestId.isEmpty) {
-        resolved.add(artifact);
+        resolved.add(inlinePeerArtifact(artifact));
         continue;
       }
       final key = _a2aBlobKey(manifestId, blobId);
@@ -5923,7 +5875,16 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
         resolved.add(persisted);
         continue;
       }
-      resolved.add(artifact);
+      // Keep an unresolved transfer pending without falling back to a
+      // sender-supplied local URI or metadata.
+      resolved.add(
+        sdk.A2AArtifact(
+          artifactId: artifact.artifactId,
+          name: artifact.name,
+          mimeType: artifact.mimeType,
+          uri: 'a2a-blob://unresolved',
+        ),
+      );
     }
     return resolved;
   }
@@ -6400,107 +6361,13 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
     return engine.a2a.sendDiagnosticPeerMessage(message, endpoint: endpoint);
   }
 
-  bool _isAutoRunnableLocalA2ACollaboration(sdk.A2ATaskRecord? task) {
-    if (task == null) return false;
-    final collaboration = task.request.context['a2aCollaboration'];
-    if (collaboration is! Map) return false;
-    final autoAccept = collaboration['autoAcceptLowRisk'] == true;
-    final risk = collaboration['risk']?.toString().trim().toLowerCase() ?? '';
-    final sessionId = collaboration['sessionId']?.toString().trim() ?? '';
-    return autoAccept && risk == 'low' && sessionId.isNotEmpty;
-  }
-
-  bool _isFinishedLocalA2ATask(sdk.A2ATaskRecord? task) {
-    final status = task?.status.trim().toLowerCase() ?? '';
-    return status == 'succeeded' ||
-        status == 'failed' ||
-        status == 'rejected' ||
-        status == 'cancelled';
-  }
-
-  Future<sdk.A2ALocalPeerAdvertisement?> _localA2ASavedPeerAdvertisement(
-    String peerId,
-  ) async {
-    final target = peerId.trim();
-    if (target.isEmpty) return null;
-    for (final peer in await listLocalA2APeers()) {
-      if (peer.peerId != target) continue;
-      final endpoint = peer.endpoints.isEmpty ? null : peer.endpoints.first;
-      if (endpoint == null || endpoint.uri.trim().isEmpty) return null;
-      return sdk.A2ALocalPeerAdvertisement(
-        peerId: peer.peerId,
-        agentId: peer.agentId,
-        displayName: peer.displayName,
-        publicKey: peer.publicKey,
-        transport: endpoint.transport,
-        endpoint: endpoint.uri,
-      );
-    }
-    return null;
-  }
-
-  String? _a2aTaskIdFromPeerMessage(sdk.A2APeerMessage message) {
-    for (final key in const ['task', 'progress', 'result']) {
-      final payload = message.payload[key];
-      if (payload is! Map) continue;
-      final taskId =
-          payload['taskId']?.toString().trim() ??
-          payload['task_id']?.toString().trim();
-      if (taskId != null && taskId.isNotEmpty) return taskId;
-    }
-    return null;
-  }
-
-  Future<void> _runLocalA2AAutoResponseTask({
-    required String taskId,
-    required sdk.A2APeerMessage message,
-    required sdk.A2ALocalPeerAdvertisement peer,
-  }) async {
-    final task = await getLocalA2ATask(taskId);
-    if (task == null) return;
-    try {
-      try {
-        final progress = await createLocalA2AProgressMessage(
-          message.sessionId,
-          taskId,
-          '已收到，正在回复。',
-          status: 'running',
-        );
-        await sendLocalA2AMessage(progress, endpoint: peer.endpoint);
-      } catch (_) {
-        // Progress is best-effort; the final result is the user-visible event.
-      }
-
-      await submitLocalA2AChannelTask(task: task, peer: peer);
-      final run = await runLocalA2AChannelTask(
-        taskId: taskId,
-        agentId: _activeRuntimeProfile.agentId,
-      );
-      if (!run.delivered) {
-        debugPrint(
-          '[napaxiToolTrace] local A2A auto response not delivered task=$taskId error=${run.error}',
-        );
-      }
-    } catch (error) {
-      try {
-        final failure = await createLocalA2AResultMessage(
-          message.sessionId,
-          taskId,
-          '这边的 Agent 暂时没能完成回复：$error',
-          status: 'failed',
-        );
-        await sendLocalA2AMessage(failure, endpoint: peer.endpoint);
-      } catch (_) {}
-    }
-  }
-
   @override
   Future<sdk.A2ALocalTransportStatus> localA2AStatus() async {
     final engine = await _ensureManagementEngine();
     final status = await engine.a2a.localTransportStatus();
     _setLocalA2AToolsEnabled(status.supported && status.running);
     if (status.supported && status.running) {
-      _ensureLocalA2AAutoResponder(engine);
+      _ensureLocalA2AInboxListener(engine);
     }
     return status;
   }
@@ -6574,7 +6441,7 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
     );
     _setLocalA2AToolsEnabled(status.supported && status.running);
     if (status.supported && status.running) {
-      _ensureLocalA2AAutoResponder(engine);
+      _ensureLocalA2AInboxListener(engine);
     }
     return status;
   }
@@ -6584,7 +6451,7 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
     final engine = await _ensureManagementEngine();
     final status = await engine.a2a.stopLocalTransport();
     _setLocalA2AToolsEnabled(status.supported && status.running);
-    await _stopLocalA2AAutoResponder();
+    await _stopLocalA2AInboxListener();
     return status;
   }
 
@@ -6701,6 +6568,13 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
     String source = 'local_transport_require_trusted',
   }) async {
     final engine = await _ensureManagementEngine();
+    if (message.kind == 'task_request' &&
+        source == 'local_transport_require_trusted') {
+      return _localA2AInboxReceipts[message] ??= engine.a2a.recordPeerMessage(
+        message,
+        source: source,
+      );
+    }
     return engine.a2a.recordPeerMessage(message, source: source);
   }
 
@@ -6771,7 +6645,7 @@ class NapaxiSdkChatClient implements NapaxiChatClient {
     _automationToolExecutor.detach();
     _localA2AChannelBridgeSubscription?.cancel();
     unawaited(_localA2AChannelBridge?.dispose(stopBackground: false));
-    unawaited(_stopLocalA2AAutoResponder());
+    unawaited(_stopLocalA2AInboxListener());
     _stopAllDemoQqChannelBridges();
     _stopAllDemoHeadsetChannelBridges();
     unawaited(_channelBridgeEvents.close());
@@ -7695,11 +7569,6 @@ class _DemoAutomationToolExecutor extends sdk.McToolExecutor {
             'description':
                 'Collaboration style. Use consult/debate for discussion, delegate for a subtask.',
           },
-          'autoAcceptLowRisk': {
-            'type': 'boolean',
-            'description':
-                'Whether trusted peers may auto-run low-risk collaboration turns. Default true.',
-          },
         },
         'required': ['goal', 'participants'],
       },
@@ -8606,7 +8475,6 @@ class _DemoAutomationToolExecutor extends sdk.McToolExecutor {
       'leaderAgentId': _currentAgentId ?? _runtimeProfile.agentId,
       'safetyBudget': safetyBudget,
       'exchangeCount': 0,
-      'autoAcceptLowRisk': params['autoAcceptLowRisk'] as bool? ?? true,
       'participants': peers
           .map(_a2aPeerParticipantJson)
           .toList(growable: false),
@@ -11158,7 +11026,6 @@ public class MainActivity extends Activity {
       'goal': collaboration['goal'],
       'mode': collaboration['mode'],
       'status': collaboration['status'],
-      'autoAcceptLowRisk': collaboration['autoAcceptLowRisk'],
       'participants': _a2aCollaborationParticipantLabels(collaboration),
       'displayText': _a2aCollaborationDisplayText(collaboration),
       'createdAt': collaboration['createdAt'],
@@ -11233,7 +11100,6 @@ public class MainActivity extends Activity {
       'leaderAgentId': _currentAgentId ?? _runtimeProfile.agentId,
       'safetyBudget': safetyBudget,
       'exchangeCount': 0,
-      'autoAcceptLowRisk': params['autoAcceptLowRisk'] as bool? ?? true,
       'participants': const <Map<String, dynamic>>[],
       'createdAt': now,
       'updatedAt': now,
@@ -11297,7 +11163,6 @@ public class MainActivity extends Activity {
         'message': message,
         'expectsReply': expectsReply,
         if (artifactSummaries.isNotEmpty) 'artifacts': artifactSummaries,
-        'autoAcceptLowRisk': collaboration['autoAcceptLowRisk'] == true,
         'risk': 'low',
         'participants': collaboration['participants'] ?? const [],
         'conversationHistory': conversationHistory,
@@ -11433,7 +11298,9 @@ public class MainActivity extends Activity {
                 task.resultArtifacts,
                 timeout: const Duration(milliseconds: 300),
               ) ??
-              Future.value(task.resultArtifacts));
+              Future.value(
+                task.resultArtifacts.map(inlinePeerArtifact).toList(),
+              ));
       observations.add({
         'kind': 'task',
         'taskId': task.taskId,

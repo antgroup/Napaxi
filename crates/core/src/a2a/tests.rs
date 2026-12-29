@@ -118,29 +118,6 @@ fn a2a_intake_is_rejected_when_capability_not_enabled() {
     crate::runtime::dispose_engine_handle(handle);
 }
 
-#[test]
-fn peer_task_denied_capabilities_cover_workspace_and_egress() {
-    // Confused-deputy guard: a peer-driven task must not be able to read/leak
-    // the owner's workspace or poison memory. The deny list must cover the
-    // egress tools AND the workspace-read / memory-write / fetch surface.
-    let denied = super::peer_task_denied_capabilities();
-    for required in [
-        "napaxi.tool.shell",
-        "napaxi.tool.http",
-        "napaxi.tool.agent_app_action",
-        "napaxi.tool.file",
-        "napaxi.tool.memory",
-        "napaxi.tool.web_fetch",
-        "napaxi.tool.web_search",
-        "napaxi.tool.skill",
-    ] {
-        assert!(
-            denied.contains(&required),
-            "peer task deny list must include {required}"
-        );
-    }
-}
-
 fn task_envelope() -> Value {
     json!({
         "protocolVersion": 1,
@@ -1048,5 +1025,169 @@ fn local_peer_session_creates_progress_and_result_messages() {
     assert_eq!(deliveries.len(), 2);
     assert_eq!(deliveries[0].task_id.as_deref(), Some("task-1"));
     assert_eq!(deliveries[1].task_id.as_deref(), Some("task-1"));
+    crate::runtime::dispose_engine_handle(handle);
+}
+
+#[tokio::test]
+async fn peer_reply_is_tool_free_and_accepts_only_inline_content() {
+    use httpmock::prelude::*;
+
+    let tmp = tempfile::tempdir().unwrap();
+    let files = tmp.path().to_str().unwrap();
+    let handle = engine_handle(files);
+    let server = MockServer::start_async().await;
+    let request = server.mock_async(|when, then| {
+        when.method(POST)
+            .body_includes("Summarize this")
+            .body_includes("inline note")
+            .body_includes("data:image/png;base64,AQID")
+            .body_excludes("\"tools\"")
+            .body_excludes("owner-only")
+            .body_excludes("path-only");
+        then.status(200).json_body(json!({
+            "choices":[{"message":{"role":"assistant","content":"peer response"},"finish_reason":"stop"}]
+        }));
+    }).await;
+    let config = json!({
+        "provider":"openai", "base_url":server.base_url(), "api_key":"test",
+        "model":"test-model", "system_prompt":"owner-only prompt","max_tokens":128
+    });
+    assert!(crate::runtime::update_config_handle(
+        handle,
+        &config.to_string()
+    ));
+    let engine = peer_task_engine(handle).unwrap();
+    engine
+        .tools()
+        .replace_custom_tools(
+            &json!([{
+                "name": "future_host_tool",
+                "description": "owner-only",
+                "parameters": {"type": "object"}
+            }])
+            .to_string(),
+        )
+        .await
+        .unwrap();
+    let path = tmp.path().join("path-only.png");
+    std::fs::write(&path, b"owner-only file").unwrap();
+    let mut envelope = task_envelope();
+    envelope["task"]["sessionMode"] = json!("main");
+    envelope["task"]["artifacts"] = json!([
+        {"artifactId":"text", "text":"inline note"},
+        {
+            "artifactId": "image", "mimeType": "image/png",
+            "metadata": {"dataBase64": "AQID", "sandboxPath": "/workspace/path-only.png"}
+        },
+        {
+            "artifactId": "ref", "mimeType": "image/png", "name": "path-only.png",
+            "uri": format!("file://{}", path.display())
+        },
+        {"artifactId": "workspace", "uri": "/workspace/path-only.png"},
+        {"artifactId": "sandbox", "uri": "napaxi-sandbox:///workspace/path-only.png"}
+    ]);
+    let _ = accept_deep_link_handle(handle, &envelope.to_string(), "deep_link");
+    let result: A2ATaskRecord =
+        serde_json::from_str(&run_task_handle(handle, "task-1", "confirm").await).unwrap();
+    request.assert_async().await;
+    assert_eq!(result.summary.as_deref(), Some("peer response"));
+    assert!(matches!(result.status, A2ATaskStatus::Succeeded));
+    let key: crate::session::SessionKey =
+        serde_json::from_str(result.session_key.as_deref().unwrap()).unwrap();
+    assert_eq!(key.channel_type, "a2a");
+    let history = crate::session::get_history(files, &key.thread_id);
+    assert!(history.contains("peer response"));
+    assert!(!history.contains("path-only"));
+    let workspace = crate::runtime::scoped_workspace_files_dir(
+        files,
+        crate::runtime::DEFAULT_ACCOUNT_ID,
+        &result.agent_id,
+    );
+    let bridge = crate::storage::FileBridge::new_with_workspace_files_dir(files, &workspace);
+    assert!(
+        !bridge
+            .workspace_dir()
+            .join("attachments")
+            .join(&key.thread_id)
+            .exists()
+    );
+    assert_eq!(engine.config().system_prompt, "owner-only prompt");
+    assert!(
+        engine
+            .tools()
+            .list_tools()
+            .await
+            .iter()
+            .any(|t| t.name == "future_host_tool")
+    );
+    crate::runtime::dispose_engine_handle(handle);
+}
+
+#[tokio::test]
+async fn peer_reply_rejects_unsolicited_calls_even_on_forced_retry() {
+    let tmp = tempfile::tempdir().unwrap();
+    let handle = engine_handle(tmp.path().to_str().unwrap());
+    let _ = accept_deep_link_handle(handle, &task_envelope().to_string(), "deep_link");
+    for mode in ["confirm", "force"] {
+        let scripted = crate::llm::LlmTurn {
+            content: "discard this partial response".into(),
+            reasoning_content: None,
+            tool_calls: vec![crate::llm::LlmToolCall {
+                id: "call-1".into(),
+                name: "future_host_tool".into(),
+                arguments: "{}".into(),
+            }],
+            usage: None,
+        };
+        let raw = crate::llm::with_scripted_turns(
+            vec![scripted],
+            run_task_handle(handle, "task-1", mode),
+        )
+        .await;
+        let task: A2ATaskRecord = serde_json::from_str(&raw).unwrap();
+        assert!(matches!(task.status, A2ATaskStatus::Failed));
+        assert!(task.summary.is_none());
+        assert_eq!(
+            task.error.as_deref(),
+            Some("A2A peer tasks cannot invoke tools")
+        );
+    }
+    crate::runtime::dispose_engine_handle(handle);
+}
+
+#[tokio::test]
+async fn peer_task_id_never_selects_an_owner_session_or_a_previous_run() {
+    let tmp = tempfile::tempdir().unwrap();
+    let files = tmp.path().to_str().unwrap();
+    let handle = engine_handle(files);
+    let owner_key = crate::session::create_session(
+        files,
+        "receiver.agent",
+        "app",
+        crate::runtime::DEFAULT_ACCOUNT_ID,
+        None,
+    );
+    let owner: crate::session::SessionKey = serde_json::from_str(&owner_key).unwrap();
+    assert!(crate::session::append_message(
+        files,
+        &owner_key,
+        "user",
+        "owner history"
+    ));
+    let before = crate::session::get_history(files, &owner.thread_id);
+    let mut envelope = task_envelope();
+    envelope["task"]["taskId"] = json!(owner.thread_id);
+    let _ = accept_deep_link_handle(handle, &envelope.to_string(), "deep_link");
+    let mut threads = std::collections::HashSet::from([owner.thread_id.clone()]);
+    for mode in ["confirm", "force"] {
+        let raw = run_task_handle(handle, &owner.thread_id, mode).await;
+        let result: A2ATaskRecord = serde_json::from_str(&raw).unwrap();
+        assert!(matches!(result.status, A2ATaskStatus::Succeeded));
+        let key: crate::session::SessionKey =
+            serde_json::from_str(result.session_key.as_deref().unwrap()).unwrap();
+        assert_eq!(key.channel_type, "a2a");
+        assert!(threads.insert(key.thread_id));
+        assert_eq!(crate::session::get_history(files, &owner.thread_id), before);
+    }
     crate::runtime::dispose_engine_handle(handle);
 }

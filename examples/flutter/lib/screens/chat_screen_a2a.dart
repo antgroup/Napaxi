@@ -51,7 +51,10 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
   late final AnimationController _workbenchDrawerController;
 
   final Map<String, sdk.A2ALocalPeerAdvertisement> _a2aSlashPeers = {};
-  final Map<String, _A2AInboundTask> _a2aInboundTasks = {};
+  // A number must refer to the entry the user actually saw, even if a new
+  // message arrives or a peer chooses a numeric task ID.
+  List<_A2AInboundTask> _displayedA2AInbox = const [];
+  final Set<String> _acceptingA2ATasks = {};
   final Map<String, _A2APendingPairingCompletion>
   _a2aPendingPairingCompletions = {};
   final Map<String, _A2APendingPairingCompletion> _a2aPendingPairingAcks = {};
@@ -116,7 +119,6 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
   set _sessions(List<ChatSession> value);
   int get _nextMessageId;
   set _nextMessageId(int value);
-  ChatSession get _activeSession;
   ChatSessionRunState? get _activeRun;
   DemoAgent get _activeAgent;
   String get _activeAccountId;
@@ -324,11 +326,13 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
       '- `/a2a peers`：查看已配对设备',
       '- `/a2a doctor`：检查连接状态',
       '',
-      '配对后可以直接在聊天里说“让附近的 Agent 问个好”或“让两台设备讨论一下这个问题”。一般不需要手动输入任务编号。',
+      '配对后可以直接在聊天里说“让附近的 Agent 问个好”或“让两台设备讨论一下这个问题”。对方确认后才会回复。',
+      '',
+      '- `/a2a inbox`：查看待处理消息',
+      '- `/a2a accept <编号>`：确认由本机模型回复并回传给对方',
       '',
       '**高级诊断**',
       '- `/a2a preflight`：连接预检',
-      '- `/a2a inbox`：查看待处理消息',
       '- `/a2a tasks`：查看最近协作',
       '- `/a2a trace <编号>`：查看详细链路证据',
       '- `/a2a start`：手动启动附近连接',
@@ -543,24 +547,26 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
 
   Future<String> _slashA2AInboxMessage(NapaxiChatClient client) async {
     final durableTasks = await client.listLocalA2ATasks();
-    for (final record in durableTasks) {
-      final task = _a2aInboundTaskFromRecord(record);
-      if (task != null) _a2aInboundTasks[task.taskId] = task;
-    }
-    if (_a2aInboundTasks.isEmpty) {
+    final tasks =
+        durableTasks
+            .where((record) => _isA2APendingTaskStatus(record.status))
+            .map(_a2aInboundTaskFromRecord)
+            .nonNulls
+            .toList()
+          ..sort((a, b) => a.taskId.compareTo(b.taskId));
+    _displayedA2AInbox = tasks.take(12).toList(growable: false);
+    if (tasks.isEmpty) {
       return [
         '**本地 A2A 收件箱**',
-        '当前没有收到对端任务。',
+        '当前没有待处理的附近消息。',
         '',
         '两台手机完成 `/a2a start`、`/a2a discover`、`/a2a pair` 后，可让对端执行 `/a2a ask <编号> <任务>`。',
       ].join('\n');
     }
-    final tasks = _a2aInboundTasks.values.toList()
-      ..sort((a, b) => a.taskId.compareTo(b.taskId));
     return [
       '**本地 A2A 收件箱**',
       '- 待处理消息：${tasks.length}',
-      for (final entry in tasks.take(12).indexed)
+      for (final entry in _displayedA2AInbox.indexed)
         ['- ${entry.$1 + 1}. 来自：附近 Agent', '  内容：${entry.$2.title}'].join('\n'),
       if (tasks.length > 12) '- 还有 ${tasks.length - 12} 个任务未显示',
       '',
@@ -571,12 +577,6 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
   Future<String> _slashA2ATasksMessage(NapaxiChatClient client) async {
     final durableTasks = await client.listLocalA2ATasks();
     final localPeerId = (await client.localA2AStatus()).peerId;
-    for (final record in durableTasks) {
-      final task = _a2aInboundTaskFromRecord(record);
-      if (task != null && _a2aTaskDirection(record, localPeerId) == '收到') {
-        _a2aInboundTasks[task.taskId] = task;
-      }
-    }
     if (durableTasks.isEmpty) {
       return [
         '**本地 A2A 任务**',
@@ -1143,39 +1143,38 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
   }
 
   _A2AInboundTask? _a2aInboundTaskFromRecord(sdk.A2ATaskRecord record) {
+    if (_a2aTaskBelongsToLocalOutbound(record)) return null;
     final sessionId = record.sessionId ?? '';
     final peerId = record.sender.peerId;
-    final title = record.request.message.trim();
-    if (record.taskId.isEmpty || sessionId.isEmpty || peerId.isEmpty) {
+    final title = _a2aUserFacingTaskMessage(record);
+    if (record.taskId.isEmpty ||
+        sessionId.isEmpty ||
+        peerId.isEmpty ||
+        title.isEmpty) {
       return null;
     }
     return _A2AInboundTask(
       taskId: record.taskId,
       sessionId: sessionId,
       fromPeerId: peerId,
-      title: title.isEmpty ? record.taskId : title,
+      messageId: record.peerMessageId ?? record.envelopeId,
+      title: title,
     );
   }
 
-  Future<_A2AInboundTask?> _resolveA2AInboundTask(String taskId) async {
-    final target = taskId.trim();
-    final cached = _a2aInboundTasks[target];
-    if (cached != null) return cached;
-    final client = await _getChatClient();
-    final tasks = <_A2AInboundTask>[];
-    for (final record in await client.listLocalA2ATasks()) {
-      final task = _a2aInboundTaskFromRecord(record);
-      if (task == null) continue;
-      _a2aInboundTasks[task.taskId] = task;
-      tasks.add(task);
-      if (task.taskId == target) return task;
-    }
+  Future<_A2AInboundTask?> _resolveA2AInboundTask(String reference) async {
+    final target = reference.trim();
     final index = int.tryParse(target);
-    if (index != null && index >= 1 && index <= tasks.length) {
-      tasks.sort((a, b) => a.taskId.compareTo(b.taskId));
-      return tasks[index - 1];
+    if (index != null && (index < 1 || index > _displayedA2AInbox.length)) {
+      return null;
     }
-    return null;
+    final shown = index == null ? null : _displayedA2AInbox[index - 1];
+    final client = await _getChatClient();
+    final record = await client.getLocalA2ATask(shown?.taskId ?? target);
+    if (record == null || (shown != null && !shown.matches(record))) {
+      return null;
+    }
+    return _a2aInboundTaskFromRecord(record);
   }
 
   String _a2aTaskStatusLine(
@@ -1203,7 +1202,11 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
 
   String _a2aTaskStatusLabel(String status) {
     return switch (status.trim().toLowerCase()) {
-      'pending' || 'queued' || 'accepted' || 'received' => '待处理',
+      'pending_user_confirmation' ||
+      'pending' ||
+      'queued' ||
+      'accepted' ||
+      'received' => '待处理',
       'running' || 'in_progress' => '处理中',
       'succeeded' => '已完成',
       'failed' => '失败',
@@ -1223,7 +1226,8 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
 
   bool _isA2APendingTaskStatus(String status) {
     final normalized = status.toLowerCase();
-    return normalized == 'pending' ||
+    return normalized == 'pending_user_confirmation' ||
+        normalized == 'pending' ||
         normalized == 'queued' ||
         normalized == 'accepted' ||
         normalized == 'received';
@@ -1231,7 +1235,8 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
 
   bool _isA2AActiveTaskStatus(String status) {
     final normalized = status.toLowerCase();
-    return normalized == 'pending' ||
+    return normalized == 'pending_user_confirmation' ||
+        normalized == 'pending' ||
         normalized == 'queued' ||
         normalized == 'accepted' ||
         normalized == 'received' ||
@@ -2054,7 +2059,7 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
     }
     _appendSlashCommandResult(commandText, '正在让本机 Agent 处理这条附近消息。');
     final client = await _getChatClient();
-    final record = await client.runLocalA2ATask(taskId);
+    final record = await client.runLocalA2ATask(task.taskId);
     final summary = record.summary?.trim() ?? '';
     _appendA2ANoticeMessage(
       [
@@ -2087,8 +2092,10 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
       );
       return;
     }
-    final answer = await _latestA2AAgentAnswerForTask(taskId);
-    if (answer == null) {
+    final client = await _getChatClient();
+    final record = await client.getLocalA2ATask(task.taskId);
+    final answer = record?.summary?.trim() ?? '';
+    if (record == null || !task.matches(record) || answer.isEmpty) {
       _appendSlashCommandResult(
         commandText,
         '还没有可回传的 Agent 回复。请先执行 `/a2a run $taskId`。',
@@ -2099,6 +2106,7 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
       commandText,
       'result $taskId $answer',
       result: true,
+      expectedTask: task,
     );
   }
 
@@ -2108,19 +2116,36 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
         .split(RegExp(r'\s+'))
         .where((part) => part.isNotEmpty)
         .toList();
-    final taskId = parts.length > 1 ? parts[1].trim() : '';
-    if (taskId.isEmpty) {
+    final reference = parts.length == 2 ? parts[1].trim() : '';
+    if (reference.isEmpty) {
       _appendSlashCommandResult(
         commandText,
         '用法：`/a2a accept <编号>`。\n收到附近消息后，可在 `/a2a inbox` 里查看编号。',
       );
       return;
     }
-    final taskInfo = await _resolveA2AInboundTask(taskId);
+    final taskInfo = await _resolveA2AInboundTask(reference);
     if (taskInfo == null) {
       _appendSlashCommandResult(commandText, '找不到这条附近消息。请先确认对端已经发来消息。');
       return;
     }
+    final taskId = taskInfo.taskId;
+    if (!_acceptingA2ATasks.add(taskId)) {
+      _appendSlashCommandResult(commandText, '正在处理这条附近消息。');
+      return;
+    }
+    try {
+      await _replyToAcceptedA2ATask(commandText, taskInfo);
+    } finally {
+      _acceptingA2ATasks.remove(taskId);
+    }
+  }
+
+  Future<void> _replyToAcceptedA2ATask(
+    String commandText,
+    _A2AInboundTask taskInfo,
+  ) async {
+    final taskId = taskInfo.taskId;
     final run = _activeRun;
     if (run != null && !run.isTerminal) {
       _appendSlashCommandResult(
@@ -2130,7 +2155,7 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
       return;
     }
     final peer = await _resolveA2APairedPeer(taskInfo.fromPeerId);
-    if (peer == null) {
+    if (peer == null || peer.peerId != taskInfo.fromPeerId) {
       _appendSlashCommandResult(
         commandText,
         '找不到对方的可用连接。请确认两台手机都打开“附近”，或重新扫码配对。',
@@ -2158,11 +2183,28 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
     }
     await client.openLocalA2ASession(peer, sharedSecret: sharedSecret);
     final record = await client.getLocalA2ATask(taskId);
-    if (record == null) {
-      _appendSlashCommandResult(commandText, '这条附近消息的记录不完整，暂时无法处理。');
+    if (record == null ||
+        _a2aTaskBelongsToLocalOutbound(record) ||
+        !_isA2APendingTaskStatus(record.status) ||
+        !taskInfo.matches(record)) {
+      _appendSlashCommandResult(commandText, '这条附近消息已变更，请重新查看 /a2a inbox。');
       return;
     }
+    if (!mounted) return;
+    final collaboration = record.request.context['a2aCollaboration'];
+    final conversationSessionId = collaboration is Map
+        ? _a2aConversationSessionIdFromTask(
+            record,
+            collaboration,
+            localOutbound: false,
+          )
+        : taskInfo.sessionId;
     _appendSlashCommandResult(commandText, '正在让本机 Agent 回复这条附近消息。');
+    _appendA2AConversationPendingReply(
+      sessionId: conversationSessionId,
+      peerLabel: _a2aPeerLabel(peer),
+      taskId: taskId,
+    );
     try {
       final progress = await client.createLocalA2AProgressMessage(
         taskInfo.sessionId,
@@ -2185,6 +2227,19 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
         taskId: taskId,
         agentId: _activeAgentId,
       );
+      if (!mounted) return;
+      final summary = run.summary.trim();
+      _appendA2AConversationMessage(
+        !run.delivered
+            ? '我刚才的回复没有送达。'
+            : summary.isEmpty
+            ? '我暂时还没有想好怎么回复。'
+            : summary,
+        sessionId: conversationSessionId,
+        peerLabel: _a2aPeerLabel(peer),
+        messageId: '$taskId-local-reply',
+        role: ChatRole.assistant,
+      );
       if (!run.delivered) {
         final error = (run.error ?? '').trim();
         debugPrint(
@@ -2196,10 +2251,17 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
         );
       }
     } catch (error) {
+      if (mounted) {
+        _removeA2AConversationPendingReply(
+          sessionId: conversationSessionId,
+          taskId: taskId,
+        );
+        _showChatSnackBar('附近消息处理失败。');
+      }
       final failure = await client.createLocalA2AResultMessage(
         taskInfo.sessionId,
         taskInfo.taskId,
-        '本机 Agent 执行失败：$error',
+        '我暂时没能完成回复。',
         status: 'failed',
       );
       try {
@@ -2226,6 +2288,7 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
     String commandText,
     String args, {
     required bool result,
+    _A2AInboundTask? expectedTask,
   }) async {
     final trimmed = args.trim();
     final parts = trimmed.split(RegExp(r'\s+'));
@@ -2243,13 +2306,13 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
     }
     final taskId = rest.substring(0, separator).trim();
     final content = rest.substring(separator).trim();
-    final task = await _resolveA2AInboundTask(taskId);
+    final task = expectedTask ?? await _resolveA2AInboundTask(taskId);
     if (task == null) {
       _appendSlashCommandResult(commandText, '找不到这条附近消息。请先确认对端已经发来消息。');
       return;
     }
     final peer = await _resolveA2APairedPeer(task.fromPeerId);
-    if (peer == null) {
+    if (peer == null || peer.peerId != task.fromPeerId) {
       _appendSlashCommandResult(
         commandText,
         '找不到对方的可用连接。请确认两台手机都打开“附近”，或重新扫码配对。',
@@ -2676,9 +2739,12 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
       return;
     }
     if (!mounted) return;
+    if (route == sdk.A2AInboundRoute.taskRequest &&
+        delivery.status != 'delivered') {
+      return;
+    }
     try {
       final peer = await _resolveA2APairedPeer(message.fromPeerId);
-      var autoRunCollaboration = false;
       sdk.A2ATaskRecord? taskRecord;
       final messageTaskId = delivery.taskId ?? _a2aTaskIdFromMessage(message);
       if (messageTaskId != null && messageTaskId.isNotEmpty) {
@@ -2719,60 +2785,17 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
           message,
           taskRecord,
         );
-        final title =
-            _a2aTaskTitleFromRecord(taskRecord) ?? _a2aTaskTitle(message);
-        _a2aInboundTasks[taskId] = _A2AInboundTask(
-          taskId: taskId,
-          sessionId: message.sessionId,
-          fromPeerId: message.fromPeerId,
-          title: title,
-        );
-        if (delivery.status == 'delivered' && peer != null) {
-          unawaited(
-            _sendA2ATaskReceipt(client, peer, message.sessionId, taskId),
-          );
-        }
-        autoRunCollaboration =
-            peer != null &&
-            _shouldAutoRunA2ACollaboration(taskRecord, delivery);
       }
-      if (peer == null) {
-        _appendA2AInboundChatMessage(
-          client,
-          message,
-          delivery,
-          peer: peer,
-          taskRecord: taskRecord,
-          attachments: visibleAttachments,
-        );
-      } else if (autoRunCollaboration) {
-        final taskId = delivery.taskId ?? message.messageId;
-        _appendA2AInboundChatMessage(
-          client,
-          message,
-          delivery,
-          peer: peer,
-          taskRecord: taskRecord,
-          attachments: visibleAttachments,
-        );
-        unawaited(
-          _autoRunA2ACollaborationTask(
-            client,
-            peer: peer,
-            taskId: taskId,
-            message: message,
-            taskRecord: taskRecord,
-          ),
-        );
-      } else {
-        _appendA2AInboundChatMessage(
-          client,
-          message,
-          delivery,
-          peer: peer,
-          taskRecord: taskRecord,
-          attachments: visibleAttachments,
-        );
+      _appendA2AInboundChatMessage(
+        client,
+        message,
+        delivery,
+        peer: peer,
+        taskRecord: taskRecord,
+        attachments: visibleAttachments,
+      );
+      if (mounted && isTaskRequest && delivery.status == 'delivered') {
+        _showChatSnackBar('收到附近消息。请在 /a2a inbox 中查看并确认回复。');
       }
     } catch (error) {
       if (!mounted) return;
@@ -3438,20 +3461,6 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
     return null;
   }
 
-  bool _shouldAutoRunA2ACollaboration(
-    sdk.A2ATaskRecord? task,
-    sdk.A2ADeliveryRecord delivery,
-  ) {
-    if (task == null) return false;
-    if (delivery.status != 'delivered') return false;
-    final collaboration = task.request.context['a2aCollaboration'];
-    if (collaboration == null) return false;
-    final autoAccept = collaboration['autoAcceptLowRisk'] == true;
-    final risk = collaboration['risk']?.toString().trim().toLowerCase() ?? '';
-    final sessionId = collaboration['sessionId']?.toString().trim() ?? '';
-    return autoAccept && risk == 'low' && sessionId.isNotEmpty;
-  }
-
   Map<String, dynamic>? _a2aCollaborationContext(sdk.A2APeerMessage message) {
     final task = message.payload['task'];
     if (task is! Map) return null;
@@ -3460,200 +3469,6 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
     final collaboration = context['a2aCollaboration'];
     if (collaboration is! Map) return null;
     return Map<String, dynamic>.from(collaboration);
-  }
-
-  Future<void> _autoRunA2ACollaborationTask(
-    NapaxiChatClient client, {
-    required sdk.A2ALocalPeerAdvertisement peer,
-    required String taskId,
-    required sdk.A2APeerMessage message,
-    required sdk.A2ATaskRecord? taskRecord,
-  }) async {
-    final collaboration = taskRecord?.request.context['a2aCollaboration'];
-    final sessionId = collaboration?['sessionId']?.toString().trim() ?? '';
-    if (sessionId.isEmpty) return;
-    if (!client.claimLocalA2AAutoRunTask(taskId)) {
-      unawaited(
-        _projectClaimedA2AAutoRunTask(
-          client,
-          peer: peer,
-          taskId: taskId,
-          message: message,
-          taskRecord: taskRecord,
-        ),
-      );
-      return;
-    }
-    var handled = false;
-    var conversationSessionId = sessionId;
-    try {
-      final status = await _ensureA2ALocalTransportStarted(client);
-      if (status == null || !status.supported || !status.running) {
-        _showChatSnackBar('附近消息暂时无法处理：本地连接不可用。');
-        return;
-      }
-      final sharedSecret = await _a2aSharedSecretForPeer(peer, status: status);
-      if (sharedSecret == null) {
-        _showChatSnackBar('附近消息暂时无法处理：设备信任信息不完整。');
-        return;
-      }
-      await client.openLocalA2ASession(peer, sharedSecret: sharedSecret);
-      final record = await client.getLocalA2ATask(taskId);
-      if (record == null) {
-        _showChatSnackBar('附近消息暂时无法处理：消息记录不完整。');
-        return;
-      }
-      conversationSessionId = _a2aVisibleConversationSessionId(
-        message,
-        null,
-        peer: peer,
-        taskRecord: record,
-      );
-      _appendA2AConversationPendingReply(
-        sessionId: conversationSessionId,
-        peerLabel: _a2aPeerLabel(peer),
-        taskId: taskId,
-      );
-
-      try {
-        final progress = await client.createLocalA2AProgressMessage(
-          message.sessionId,
-          taskId,
-          '已收到，正在回复。',
-          status: 'running',
-        );
-        await _sendA2AMessageToPeerOrThrow(
-          client,
-          progress,
-          peer,
-          purpose: '回传协作进度',
-        );
-      } catch (_) {
-        // Progress is helpful evidence, but failure to send it should not stop
-        // the actual collaboration run.
-      }
-
-      await client.submitLocalA2AChannelTask(task: record, peer: peer);
-      final run = await client.runLocalA2AChannelTask(
-        taskId: taskId,
-        agentId: _activeAgentId,
-      );
-      if (!mounted) return;
-      final completed = await client.getLocalA2ATask(taskId);
-      final summary = run.summary.trim().isNotEmpty
-          ? run.summary.trim()
-          : completed?.summary?.trim() ?? '';
-      final error = (run.error ?? '').trim();
-      if (run.delivered) {
-        handled = true;
-        _appendA2AConversationMessage(
-          summary.isEmpty ? '我暂时还没有想好怎么回复。' : summary,
-          sessionId: conversationSessionId,
-          peerLabel: _a2aPeerLabel(peer),
-          messageId: '$taskId-local-reply',
-          role: ChatRole.assistant,
-        );
-        return;
-      }
-      _appendA2AConversationMessage(
-        '我刚才的回复没有送达。',
-        sessionId: conversationSessionId,
-        peerLabel: _a2aPeerLabel(peer),
-        messageId: '$taskId-local-reply',
-        role: ChatRole.assistant,
-      );
-      debugPrint(
-        '[napaxiToolTrace] local A2A auto response not delivered task=$taskId summary=${summary.isNotEmpty} error=$error',
-      );
-    } catch (error) {
-      try {
-        final failure = await client.createLocalA2AResultMessage(
-          message.sessionId,
-          taskId,
-          '我暂时没能完成回复。',
-          status: 'failed',
-        );
-        await _sendA2AMessageToPeerOrThrow(
-          client,
-          failure,
-          peer,
-          purpose: '回传协作失败结果',
-        );
-        handled = true;
-      } catch (_) {}
-      if (!mounted) return;
-      _appendA2AConversationMessage(
-        '我暂时没能完成回复。',
-        sessionId: conversationSessionId,
-        peerLabel: _a2aPeerLabel(peer),
-        messageId: '$taskId-local-reply',
-        role: ChatRole.assistant,
-      );
-      _showChatSnackBar('附近消息处理失败。');
-    } finally {
-      client.releaseLocalA2AAutoRunTask(taskId, handled: handled);
-    }
-  }
-
-  Future<void> _projectClaimedA2AAutoRunTask(
-    NapaxiChatClient client, {
-    required sdk.A2ALocalPeerAdvertisement peer,
-    required String taskId,
-    required sdk.A2APeerMessage message,
-    required sdk.A2ATaskRecord? taskRecord,
-  }) async {
-    var record = taskRecord ?? await client.getLocalA2ATask(taskId);
-    var conversationSessionId = _a2aVisibleConversationSessionId(
-      message,
-      null,
-      peer: peer,
-      taskRecord: record,
-    );
-    _appendA2AConversationPendingReply(
-      sessionId: conversationSessionId,
-      peerLabel: _a2aPeerLabel(peer),
-      taskId: taskId,
-    );
-
-    final deadline = DateTime.now().add(const Duration(minutes: 3));
-    while (mounted && DateTime.now().isBefore(deadline)) {
-      record = await client.getLocalA2ATask(taskId);
-      if (record != null) {
-        conversationSessionId = _a2aVisibleConversationSessionId(
-          message,
-          null,
-          peer: peer,
-          taskRecord: record,
-        );
-        if (_a2aTaskHasUserVisibleResult(record)) break;
-      }
-      await Future<void>.delayed(const Duration(milliseconds: 700));
-    }
-    if (!mounted) return;
-    final completedRecord = record;
-    if (completedRecord == null ||
-        !_a2aTaskHasUserVisibleResult(completedRecord)) {
-      _removeA2AConversationPendingReply(
-        sessionId: conversationSessionId,
-        taskId: taskId,
-      );
-      return;
-    }
-
-    final summary = completedRecord.summary?.trim() ?? '';
-    final status = completedRecord.status.trim().toLowerCase();
-    final content = summary.isNotEmpty
-        ? summary
-        : status == 'failed' || status == 'rejected' || status == 'cancelled'
-        ? '我暂时没能完成回复。'
-        : '我暂时还没有想好怎么回复。';
-    _appendA2AConversationMessage(
-      content,
-      sessionId: conversationSessionId,
-      peerLabel: _a2aPeerLabel(peer),
-      messageId: '$taskId-local-reply',
-      role: ChatRole.assistant,
-    );
   }
 
   void _removeA2AConversationPendingReply({
@@ -3683,30 +3498,6 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
           })
           .toList(growable: false);
     });
-  }
-
-  Future<void> _sendA2ATaskReceipt(
-    NapaxiChatClient client,
-    sdk.A2ALocalPeerAdvertisement peer,
-    String sessionId,
-    String taskId,
-  ) async {
-    try {
-      final receipt = await client.createLocalA2AProgressMessage(
-        sessionId,
-        taskId,
-        '已收到。',
-        status: 'accepted',
-      );
-      await _sendA2AMessageToPeerOrThrow(
-        client,
-        receipt,
-        peer,
-        purpose: '回传任务接收回执',
-      );
-    } catch (error) {
-      debugPrint('[napaxiToolTrace] local A2A receipt send failed: $error');
-    }
   }
 
   String _a2aVisibleMessageId(String rawMessageId) {
@@ -4662,12 +4453,7 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
 
   String? _a2aTaskTitleFromRecord(sdk.A2ATaskRecord? task) {
     if (task == null) return null;
-    final collaboration = task.request.context['a2aCollaboration'];
-    if (collaboration is Map) {
-      final message = collaboration['message']?.toString().trim();
-      if (message != null && message.isNotEmpty) return message;
-    }
-    final message = _a2aExtractCollaborationMessage(task.request.message);
+    final message = _a2aUserFacingTaskMessage(task);
     if (message.isEmpty) return null;
     return message;
   }
@@ -4739,47 +4525,6 @@ mixin _ChatScreenA2AMixin on State<ChatScreen> {
       return result['status']?.toString().trim().toLowerCase() ?? '';
     }
     return '';
-  }
-
-  String? _latestA2AAgentAnswer() {
-    for (final message in _activeSession.messages.reversed) {
-      if (message.role != ChatRole.assistant || message.id == 'welcome') {
-        continue;
-      }
-      if (message.isStreaming || message.completedAt == null) continue;
-      final content = message.content.trim();
-      if (content.isEmpty) continue;
-      if (_isA2ASystemNotice(content)) continue;
-      return content;
-    }
-    return null;
-  }
-
-  Future<String?> _latestA2AAgentAnswerForTask(String taskId) async {
-    final client = await _getChatClient();
-    final record = await client.getLocalA2ATask(taskId);
-    final summary = record?.summary?.trim();
-    if (summary != null && summary.isNotEmpty) return summary;
-    return _latestA2AAgentAnswer();
-  }
-
-  bool _isA2ASystemNotice(String content) {
-    return content.startsWith('**本地 A2A') ||
-        content.startsWith('**收到本地 A2A') ||
-        content.startsWith('**确认配对') ||
-        content.startsWith('附近设备：') ||
-        content.startsWith('来自 ') ||
-        content.contains(' 回复：') ||
-        content.startsWith('我已回复 ') ||
-        content.startsWith('我已经想好回复') ||
-        content.startsWith('我处理了 ') ||
-        content.startsWith('本地 A2A 已启动') ||
-        content.startsWith('已向 `') ||
-        content.startsWith('用法：`/a2a') ||
-        content.startsWith('找不到收到的任务') ||
-        content.startsWith('设备 `') ||
-        content.startsWith('当前 Agent 还在运行中') ||
-        content.startsWith('还没有可回传的 Agent 回复');
   }
 
   sdk.A2ALocalPeerAdvertisement? _resolveA2ASlashPeer(String target) {
@@ -5015,13 +4760,22 @@ class _A2AInboundTask {
     required this.taskId,
     required this.sessionId,
     required this.fromPeerId,
+    required this.messageId,
     required this.title,
   });
 
   final String taskId;
   final String sessionId;
   final String fromPeerId;
+  final String messageId;
   final String title;
+
+  bool matches(sdk.A2ATaskRecord record) =>
+      record.taskId == taskId &&
+      record.sessionId == sessionId &&
+      record.sender.peerId == fromPeerId &&
+      (record.peerMessageId ?? record.envelopeId) == messageId &&
+      _a2aUserFacingTaskMessage(record) == title;
 }
 
 class _A2ALoopbackCheckResult {

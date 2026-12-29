@@ -1977,12 +1977,6 @@ class FakeNapaxiChatClient implements NapaxiChatClient {
   }
 
   @override
-  bool claimLocalA2AAutoRunTask(String taskId) => true;
-
-  @override
-  void releaseLocalA2AAutoRunTask(String taskId, {bool handled = true}) {}
-
-  @override
   Future<List<sdk.A2ATaskRecord>> listLocalA2ATasks({int limit = 50}) async {
     return const [];
   }

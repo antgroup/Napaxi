@@ -631,3 +631,162 @@ async fn channel_agent_pump_processes_configured_inbound_batch() {
     // SAFETY: `handle` is an engine handle owned by this test and consumed exactly once here.
     let _ = unsafe { crate::runtime::handle_consume(handle) };
 }
+
+fn queue_peer_message(files: &str) -> ChannelAgentBridgeConfig {
+    let message = serde_json::json!({
+        "channel": LOCAL_A2A_CHANNEL,
+        "account_id":"bot-a",
+        "platform_message_id":"peer-message-1",
+        "peer":{"kind":"device","id":"peer-1"},
+        "sender":{"id":"peer-1"},
+        "text":"calculate a sum",
+        "media":[
+            {"kind":"image","uri":"file:///owner-only.png","mime_type":"image/png"},
+            {"kind":"image","uri":"/workspace/owner-only.png","raw":{"sandbox_path":"/workspace/owner-only.png"}},
+            {"kind":"file","raw":{"text":"inline note"}},
+            {"kind":"image","mime_type":"image/jpeg","raw":{"data_base64":"AQID"}}
+        ]
+    });
+    let receipt: channel::ChannelAcceptedReceipt = serde_json::from_str(
+        &channel::submit_channel_inbound(files, &message.to_string()),
+    )
+    .unwrap();
+    assert!(receipt.accepted, "{receipt:?}");
+    ChannelAgentBridgeConfig {
+        channel_name: LOCAL_A2A_CHANNEL.into(),
+        ..bridge_config()
+    }
+}
+
+#[tokio::test]
+async fn local_a2a_pump_sends_only_current_peer_input_and_queues_reply() {
+    use httpmock::prelude::*;
+    let tmp = tempfile::tempdir().unwrap();
+    let files = tmp.path().to_str().unwrap();
+    let handle = engine_handle_with_capabilities(
+        files,
+        &[
+            channel::CHANNEL_DEVICE_CAPABILITY_ID,
+            crate::a2a::A2A_LOCAL_PEER_CAPABILITY_ID,
+        ],
+    );
+    let bridge = queue_peer_message(files);
+    // Upgrade from a pre-isolation session: neither the transcript nor a
+    // stale ask-human mapping is authority for this inbound turn.
+    let mut previous = inbound("peer-1", None);
+    previous.channel_name = LOCAL_A2A_CHANNEL.into();
+    previous.peer.kind = ChannelEndpointKind::Device;
+    let resolved = resolve_route(files, &bridge, &previous).unwrap();
+    let key = crate::session::create_session(
+        files,
+        &resolved.agent_id,
+        LOCAL_A2A_CHANNEL,
+        &resolved.session_account_id,
+        Some(&resolved.session_key.thread_id),
+    );
+    assert!(crate::session::append_message(
+        files,
+        &key,
+        "assistant",
+        "owner-only history"
+    ));
+    upsert_pending_human(
+        files,
+        &InboundRunContext {
+            inbound: previous,
+            resolved,
+            session_key_json: key,
+        },
+        "old-question",
+    );
+    let server = MockServer::start_async().await;
+    let request = server.mock_async(|when, then| {
+        when.method(POST)
+            .body_includes("calculate a sum")
+            .body_includes("inline note")
+            .body_includes("data:image/jpeg;base64,AQID")
+            .body_excludes("owner-only")
+            .body_excludes("\"tools\"");
+        then.status(200).header("content-type","text/event-stream")
+            .body("data: {\"choices\":[{\"delta\":{\"content\":\"peer answer\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n");
+    }).await;
+    let config = serde_json::json!({
+        "provider":"openai","base_url":server.base_url(),"model":"test-model",
+        "api_key":"test","system_prompt":"owner-only prompt","max_tokens":128
+    });
+    let mut events = Vec::new();
+    stream_channel_agent_pump_handle(
+        handle,
+        &config.to_string(),
+        &serde_json::to_string(&bridge).unwrap(),
+        |event| events.push(event),
+    )
+    .await;
+    request.assert_async().await;
+    assert!(events.iter().any(|event| event.contains("response_delta")));
+    assert!(
+        !events
+            .iter()
+            .any(|event| event.contains("human_answer_received"))
+    );
+    let replies: Vec<channel::ChannelOutboundMessage> = serde_json::from_str(
+        &channel::lease_channel_outbound(files, LOCAL_A2A_CHANNEL, Some("bot-a"), 10),
+    )
+    .unwrap();
+    assert_eq!(replies.len(), 1);
+    assert_eq!(replies[0].text.as_deref(), Some("peer answer"));
+    assert!(replies[0].media.is_empty());
+    crate::runtime::dispose_engine_handle(handle);
+}
+
+#[tokio::test]
+async fn local_a2a_pump_requires_service_and_refuses_tool_calls() {
+    for enabled in [false, true] {
+        let tmp = tempfile::tempdir().unwrap();
+        let files = tmp.path().to_str().unwrap();
+        let mut caps = vec![channel::CHANNEL_DEVICE_CAPABILITY_ID];
+        if enabled {
+            caps.push(crate::a2a::A2A_LOCAL_PEER_CAPABILITY_ID);
+        }
+        let handle = engine_handle_with_capabilities(files, &caps);
+        let bridge = queue_peer_message(files);
+        let scripted = crate::llm::LlmTurn {
+            content: "discard partial response".into(),
+            reasoning_content: None,
+            tool_calls: vec![crate::llm::LlmToolCall {
+                id: "call".into(),
+                name: "ask_human".into(),
+                arguments: "{}".into(),
+            }],
+            usage: None,
+        };
+        let mut events = Vec::new();
+        crate::llm::with_scripted_turns(
+            vec![scripted],
+            stream_channel_agent_pump_handle(
+                handle,
+                &crate::runtime::get_config_handle(handle),
+                &serde_json::to_string(&bridge).unwrap(),
+                |event| events.push(event),
+            ),
+        )
+        .await;
+        let expected = if enabled {
+            "cannot invoke tools"
+        } else {
+            "local A2A execution is disabled"
+        };
+        assert!(
+            events.iter().any(|event| event.contains(expected)),
+            "{events:?}"
+        );
+        assert!(
+            !events
+                .iter()
+                .any(|event| event.contains("human_question_queued"))
+        );
+        let outbound = channel::lease_channel_outbound(files, LOCAL_A2A_CHANNEL, Some("bot-a"), 10);
+        assert!(!outbound.contains("discard partial response"));
+        crate::runtime::dispose_engine_handle(handle);
+    }
+}
