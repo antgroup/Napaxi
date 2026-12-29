@@ -1680,8 +1680,9 @@ fn mcp_startup_failure_helper_surfaces_failed_active_server() {
     });
     assert!(save_state(&files_dir, &state));
 
-    let strict = tool_descriptors_strict(&files_dir, "user").expect_err(
-        "tool_descriptors_strict returns Err when the active server fails its tools/list",
+    let (rebuilt, strict) = tool_descriptors_strict(&files_dir, "user");
+    let strict = strict.expect(
+        "tool_descriptors_strict returns a failure when the active server fails its tools/list",
     );
     assert_eq!(strict.server, "broken");
     let display = format!("{}", strict);
@@ -1698,6 +1699,10 @@ fn mcp_startup_failure_helper_surfaces_failed_active_server() {
             // evolve with the transport layer.
             reason: strict.reason.clone(),
         }
+    );
+    assert!(
+        rebuilt.is_empty(),
+        "no healthy server ⇒ rebuilt inventory empty, got: {rebuilt:?}"
     );
 
     // Standalone helper mirrors the strict path so the turn-prepare path can
@@ -1745,5 +1750,141 @@ async fn mcp_tools_and_handler_returns_no_tools_when_startup_failed() {
     assert!(
         handler.is_some(),
         "handler is still populated for tool-call dispatch"
+    );
+}
+
+#[test]
+fn tool_descriptors_strict_rebuilds_healthy_servers_when_one_fails() {
+    use super::tools::tool_descriptors_strict;
+    use crate::tool_registry::ToolEffect;
+
+    // Catalog-replacement 二态区分 (idea ref: OpenClaw #0876648c0): when one
+    // active server fails its `tools/list` while another active server is
+    // already loaded with tools, the rebuilt inventory must include the
+    // healthy server's descriptors and only exclude the failing one; the
+    // failure is reported separately so the turn-prepare path can still
+    // fail-fast on it (#176154). Pre-fix this scenario returned `Err` and
+    // dropped every healthy server's tool from the inventory.
+    let tmp = tempfile::tempdir().unwrap();
+    let files_dir = tmp.path().to_string_lossy().to_string();
+    let mut state = McpState::default();
+
+    // Healthy active server: already loaded with one tool so the lazy-load
+    // retry only targets the broken server below.
+    state.servers.push(McpServer {
+        name: "healthy".to_string(),
+        url: "https://example.com/healthy/mcp".to_string(),
+        transport: McpTransport::Http,
+        headers: HashMap::new(),
+        user_id: "user".to_string(),
+        active: true,
+        tools: vec![McpTool {
+            name: "ping".to_string(),
+            description: "ping tool".to_string(),
+            input_schema: serde_json::json!({"type": "object"}),
+            requires_approval: false,
+        }],
+        tools_loaded: true,
+        tools_error: None,
+        last_tools_attempt_at: None,
+        session_id: None,
+        activation_error: None,
+        oauth: None,
+        oauth_pending: None,
+        oauth_tokens: None,
+    });
+
+    // Broken active server: same unreachable endpoint as the helper-surfaced
+    // test above so the lazy-load records a `tools_error` on the first attempt.
+    state.servers.push(McpServer {
+        name: "broken".to_string(),
+        url: "https://127.0.0.1:1/mcp".to_string(),
+        transport: McpTransport::Http,
+        headers: HashMap::new(),
+        user_id: "user".to_string(),
+        active: true,
+        tools: Vec::new(),
+        tools_loaded: false,
+        // Pre-seed the cached failure so the assertion does not depend on
+        // lazy-load timing: a global per-server tools/list retry backoff can
+        // otherwise leave tools_error None when this test reuses the
+        // ("broken", "user") anchor after another test set the backoff, which
+        // would make `failure.expect(...)` spuriously panic in-suite.
+        tools_error: Some("fixture failure".to_string()),
+        last_tools_attempt_at: None,
+        session_id: None,
+        activation_error: None,
+        oauth: None,
+        oauth_pending: None,
+        oauth_tokens: None,
+    });
+    assert!(save_state(&files_dir, &state));
+
+    let (rebuilt, failure) = tool_descriptors_strict(&files_dir, "user");
+    let failure = failure
+        .expect("tool_descriptors_strict reports the broken active server as a startup failure");
+    assert_eq!(failure.server, "broken");
+    assert!(
+        !rebuilt.is_empty(),
+        "healthy server's descriptors must survive a single failing server, got empty vec"
+    );
+    let ping = rebuilt
+        .iter()
+        .find(|descriptor| descriptor.name == "healthy_ping")
+        .expect("rebuilt inventory contains the healthy server's tool descriptor");
+    assert_eq!(ping.effect, ToolEffect::External);
+    assert!(
+        ping.description.contains("ping tool"),
+        "descriptor description comes from the healthy server's tool: {}",
+        ping.description
+    );
+    assert!(
+        !rebuilt
+            .iter()
+            .any(|descriptor| descriptor.name.starts_with("broken_")),
+        "broken server contributes no descriptors to the rebuilt inventory"
+    );
+}
+
+#[test]
+fn tool_descriptors_strict_silently_excludes_inactive_server_failure() {
+    use super::tools::tool_descriptors_strict;
+
+    // Runtime-shutdown 二态区分 (idea ref: OpenClaw #0876648c0): an inactive
+    // (`active = false`) server, even if it carries a cached `tools_error`,
+    // must not be merged into the failure report — runtime shutdown is silent
+    // exclusion rather than fail-fast. This re-asserts the existing
+    // `startup_failure_in_state_classifies_active_failed_server_only`
+    // behavior on the strict path's tuple return.
+    let tmp = tempfile::tempdir().unwrap();
+    let files_dir = tmp.path().to_string_lossy().to_string();
+    let mut state = McpState::default();
+    state.servers.push(McpServer {
+        name: "off".to_string(),
+        url: "https://example.com/off/mcp".to_string(),
+        transport: McpTransport::Http,
+        headers: HashMap::new(),
+        user_id: "user".to_string(),
+        active: false,
+        tools: Vec::new(),
+        tools_loaded: false,
+        tools_error: Some("offline".to_string()),
+        last_tools_attempt_at: None,
+        session_id: None,
+        activation_error: None,
+        oauth: None,
+        oauth_pending: None,
+        oauth_tokens: None,
+    });
+    assert!(save_state(&files_dir, &state));
+
+    let (rebuilt, failure) = tool_descriptors_strict(&files_dir, "user");
+    assert!(
+        failure.is_none(),
+        "inactive server must not trigger a startup failure, got: {failure:?}"
+    );
+    assert!(
+        rebuilt.is_empty(),
+        "inactive server contributes no descriptors, got: {rebuilt:?}"
     );
 }

@@ -817,3 +817,252 @@ fn history_page_uses_before_cursor() {
     .unwrap();
     assert_eq!(older["messages"].as_array().unwrap().len(), 2);
 }
+
+// ---------------------------------------------------------------------------
+// `before_message_write` redaction (idea ref: OpenClaw #18069804b).
+//
+// Non-`user` transcript lines persisted through `append_messages` /
+// `replace_turn_segment` are run through `redact_for_persistence` before the
+// on-disk `record.messages.push(...)` so credentials never survive the
+// write. `user` role content is preserved verbatim (B1).
+// ---------------------------------------------------------------------------
+
+/// Pull a specific message's `content` (string) out of `get_history` JSON.
+fn history_content_at(history: &Value, role: &str) -> String {
+    let item = history
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|item| item.get("role").and_then(Value::as_str) == Some(role))
+        .unwrap_or_else(|| panic!("no message with role `{role}` in history"));
+    item["content"].as_str().unwrap().to_string()
+}
+
+#[test]
+fn append_messages_redacts_reasoning_role() {
+    // B-AC1: a credential leaked into a `reasoning` line is redacted on write
+    // (compaction-preview semantics), so the persisted transcript carries the
+    // `[REDACTED]` placeholder instead of the raw bearer token.
+    let files_dir = temp_files_dir("redact_reasoning");
+    let key_json = create_session(&files_dir, "agent-a", "app", "user-a", None);
+    let key: SessionKey = serde_json::from_str(&key_json).unwrap();
+
+    assert!(append_message(
+        &files_dir,
+        &key_json,
+        "reasoning",
+        "I will use Authorization: Bearer abc12345xyz to call the upstream API.",
+    ));
+
+    // `get_history()` runs `trim_incomplete_tail`, which drops trailing
+    // `reasoning` rows, so the redacted content is only observable on the
+    // on-disk record directly.
+    let record = super::store::read_record(&files_dir, &key.thread_id).expect("record");
+    let reasoning = record
+        .messages
+        .iter()
+        .find(|message| message.role == "reasoning")
+        .expect("reasoning persisted");
+    let content = &reasoning.content;
+    assert!(
+        content.contains("Bearer [REDACTED]"),
+        "reasoning content redacted: {content}"
+    );
+    assert!(
+        !content.contains("abc12345xyz"),
+        "raw bearer token must not survive write_redact: {content}"
+    );
+}
+
+#[test]
+fn append_messages_redacts_assistant_role() {
+    // B-AC2 (via `append_messages`): a GitHub PAT pattern in an `assistant`
+    // message is replaced with `ghp_[REDACTED]` on the persisted record.
+    let files_dir = temp_files_dir("redact_assistant");
+    let key_json = create_session(&files_dir, "agent-a", "app", "user-a", None);
+    let key: SessionKey = serde_json::from_str(&key_json).unwrap();
+
+    let token = format!("ghp_{}", "a".repeat(16));
+    assert!(append_message(
+        &files_dir,
+        &key_json,
+        "assistant",
+        &format!("Storing token {token} for later use."),
+    ));
+
+    let history: Value = serde_json::from_str(&get_history(&files_dir, &key.thread_id)).unwrap();
+    let content = history_content_at(&history, "assistant");
+    assert!(
+        content.contains("ghp_[REDACTED]"),
+        "assistant content redacted: {content}"
+    );
+    assert!(
+        !content.contains(&token),
+        "raw github PAT must not survive write_redact: {content}"
+    );
+}
+
+#[test]
+fn append_messages_redacts_asking_human_and_turn_aborted_roles() {
+    // Same semantics for `asking_human` and `turn_aborted` (general text
+    // redaction path, B1).
+    let files_dir = temp_files_dir("redact_asking_human_turn_aborted");
+    let key_json = create_session(&files_dir, "agent-a", "app", "user-a", None);
+    let key: SessionKey = serde_json::from_str(&key_json).unwrap();
+
+    assert!(append_messages(
+        &files_dir,
+        &key_json,
+        &[
+            SessionAppendMessage {
+                role: "asking_human".to_string(),
+                content: "Please confirm key=sk-ant-realsuk1234567890123 for the run.".to_string(),
+                interrupted: false,
+                turn_id: None,
+            },
+            SessionAppendMessage {
+                role: "turn_aborted".to_string(),
+                content: "Aborted after leaking Bearer 1234567890abcdef in trace.".to_string(),
+                interrupted: false,
+                turn_id: None,
+            },
+        ]
+    ));
+
+    let history: Value = serde_json::from_str(&get_history(&files_dir, &key.thread_id)).unwrap();
+    let asking = history_content_at(&history, "asking_human");
+    assert!(
+        asking.contains("sk-ant-[REDACTED]"),
+        "asking_human content redacted: {asking}"
+    );
+    assert!(
+        !asking.contains("sk-ant-realsuk1234567890123"),
+        "asking_human must not leak the key: {asking}"
+    );
+    // `turn_aborted` is filtered out of `get_history` (only a subset of roles
+    // is emitted there) — verify it on the on-disk record directly.
+    let record = super::store::read_record(&files_dir, &key.thread_id).expect("record");
+    let aborted = record
+        .messages
+        .iter()
+        .find(|message| message.role == "turn_aborted")
+        .expect("turn_aborted persisted");
+    assert!(
+        aborted.content.contains("Bearer [REDACTED]"),
+        "turn_aborted redacted: {}",
+        aborted.content
+    );
+    assert!(
+        !aborted.content.contains("1234567890abcdef"),
+        "turn_aborted must not leak the bearer: {}",
+        aborted.content
+    );
+}
+
+#[test]
+fn replace_turn_segment_redacts_assistant_role() {
+    // B-AC2 via `replace_turn_segment`: turn-segmented writes also feed
+    // through `redact_for_persistence` at the common write loop.
+    let files_dir = temp_files_dir("redact_replace_turn");
+    let key_json = create_session(&files_dir, "agent-a", "app", "user-a", None);
+    let key: SessionKey = serde_json::from_str(&key_json).unwrap();
+
+    let token = format!("ghp_{}", "b".repeat(16));
+    assert!(replace_turn_segment(
+        &files_dir,
+        &key_json,
+        "turn-a",
+        &[SessionAppendMessage {
+            role: "assistant".to_string(),
+            content: format!("Persisted credential: {token}"),
+            interrupted: false,
+            turn_id: None,
+        }],
+    ));
+
+    let history: Value = serde_json::from_str(&get_history(&files_dir, &key.thread_id)).unwrap();
+    let content = history_content_at(&history, "assistant");
+    assert!(
+        content.contains("ghp_[REDACTED]"),
+        "replace_turn_segment assistant content redacted: {content}"
+    );
+    assert!(
+        !content.contains(&token),
+        "replace_turn_segment must not leak the raw PAT: {content}"
+    );
+}
+
+#[test]
+fn append_messages_preserves_user_role_verbatim() {
+    // B-AC3: user-supplied content is NOT redacted on write (B1 keeps user
+    // intent verbatim even if the user pasted a credential into the prompt).
+    let files_dir = temp_files_dir("preserve_user");
+    let key_json = create_session(&files_dir, "agent-a", "app", "user-a", None);
+    let key: SessionKey = serde_json::from_str(&key_json).unwrap();
+
+    let original = "Authorization: Bearer xyzabc12345 from the user";
+    assert!(append_message(&files_dir, &key_json, "user", original));
+
+    let history: Value = serde_json::from_str(&get_history(&files_dir, &key.thread_id)).unwrap();
+    let content = history_content_at(&history, "user");
+    assert_eq!(
+        content, original,
+        "user role must persist verbatim, got: {content}"
+    );
+}
+
+#[test]
+fn append_message_redacts_tool_calls_sensitive_keys() {
+    // B-AC4: `tool_calls` transcript JSON is passed through
+    // `redact_sensitive_json` so any sensitive key still present at the
+    // outer object tree is replaced with `[REDACTED]`. `arguments` is
+    // already redacted by the `ChatEvent::ToolCall` emit path
+    // (`redact_tool_arguments_json`), so this belt-and-suspenders pass focuses
+    // on the outer call dict: e.g. a stray `api_key` field on a call entry is
+    // redacted by `redact_sensitive_json`'s recursive key match.
+    let files_dir = temp_files_dir("redact_tool_calls");
+    let key_json = create_session(&files_dir, "agent-a", "app", "user-a", None);
+    let key: SessionKey = serde_json::from_str(&key_json).unwrap();
+
+    let payload = serde_json::json!({
+        "calls": [{
+            "call_id": "c1",
+            "name": "shell",
+            "arguments": "{}",
+            "api_key": "sk-realsuk123456789012345678901"
+        }]
+    })
+    .to_string();
+    assert!(append_message(
+        &files_dir,
+        &key_json,
+        "tool_calls",
+        &payload
+    ));
+
+    // `get_history()` runs `trim_incomplete_tail`, which drops trailing
+    // `tool_calls` rows, so parse the redacted content off the on-disk record
+    // directly rather than the trimmed history view.
+    let record = super::store::read_record(&files_dir, &key.thread_id).expect("record");
+    let tool_calls = record
+        .messages
+        .iter()
+        .find(|message| message.role == "tool_calls")
+        .expect("tool_calls persisted");
+    let parsed: Value = serde_json::from_str(&tool_calls.content).unwrap();
+    let call = &parsed["calls"][0];
+    assert_eq!(
+        call["api_key"].as_str(),
+        Some("[REDACTED]"),
+        "api_key field on tool_calls call entry must be redacted: {call}"
+    );
+    assert!(
+        !call["api_key"].as_str().unwrap().contains("sk-realsuk"),
+        "raw sk- key body must not survive: {call}"
+    );
+    assert_eq!(
+        call["arguments"].as_str(),
+        Some("{}"),
+        "non-sensitive arguments field is preserved untouched"
+    );
+}
